@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Assistant - LawConnect Advocate Portal</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#1B2A41',
+              dark: '#111D2E',
+              offwhite: '#FAF8F4',
+              surface: '#FFFFFF',
+              card: '#FDFCF9',
+              gold: '#B08D57',
+              goldlight: '#F5EEDB',
+              gray: '#777779',
+              border: '#E7E2D9',
+              subtle: '#F4EFEA',
+            }
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['Cinzel', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F4;
+      color: #1B2A41;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .tool-tab.active {
+      border-color: #1B2A41;
+      background-color: #FFFFFF;
+      box-shadow: 0 4px 12px -2px rgba(27, 42, 65, 0.08);
+      border-width: 1.5px;
+    }
+    .tool-panel {
+      display: none;
+    }
+    .tool-panel.active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="h-full flex overflow-hidden antialiased selection:bg-amber-100 selection:text-brand-navy">
+
+  <!-- LEFT PERSISTENT SIDEBAR (Exact match to Advocate Portal) -->
+  <aside class="w-64 bg-brand-surface border-r border-brand-border flex flex-col justify-between h-screen shrink-0 z-20">
+    <div>
+      <!-- Brand Header -->
+      <div class="p-6 pb-5 border-b border-brand-border/70 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-md bg-brand-navy flex items-center justify-center text-brand-gold shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17m-8-8l8-8 8 8M4 12h16M3 20h18" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-lg tracking-tight text-brand-navy block leading-none">LawConnect</span>
+          <span class="text-[10px] uppercase tracking-widest text-brand-gold font-semibold block mt-1">Advocate Chambers</span>
+        </div>
+      </div>
+
+      <!-- Section Label -->
+      <div class="px-6 pt-5 pb-2">
+        <p class="text-[11px] font-semibold tracking-wider text-brand-gray/80 uppercase">Chambers Practice</p>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="px-3 space-y-1">
+        <!-- 1. Home -->
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-brand-navy/80 hover:bg-brand-subtle transition-colors group">
+          <svg class="w-4 h-4 text-brand-gray group-hover:text-brand-navy" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          Home
+        </a>
+
+        <!-- 2. Clients -->
+        <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-brand-navy/80 hover:bg-brand-subtle transition-colors group">
+          <div class="flex items-center gap-3">
+            <svg class="w-4 h-4 text-brand-gray group-hover:text-brand-navy" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            Clients
+          </div>
+          <span class="text-xs bg-brand-border/60 text-brand-navy font-semibold px-2 py-0.5 rounded-full">18</span>
+        </a>
+
+        <!-- 3. Cases -->
+        <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-brand-navy/80 hover:bg-brand-subtle transition-colors group">
+          <div class="flex items-center gap-3">
+            <svg class="w-4 h-4 text-brand-gray group-hover:text-brand-navy" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+            </svg>
+            Cases
+          </div>
+          <span class="text-xs bg-brand-border/60 text-brand-navy font-semibold px-2 py-0.5 rounded-full">24</span>
+        </a>
+
+        <!-- 4. Appointments -->
+        <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-brand-navy/80 hover:bg-brand-subtle transition-colors group">
+          <div class="flex items-center gap-3">
+            <svg class="w-4 h-4 text-brand-gray group-hover:text-brand-navy" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Appointments
+          </div>
+          <span class="text-xs bg-brand-goldlight text-brand-gold font-semibold px-2 py-0.5 rounded-full">3 today</span>
+        </a>
+
+        <!-- 5. AI Assistant (ACTIVE) -->
+        <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold bg-brand-navy text-white shadow-sm transition-colors">
+          <div class="flex items-center gap-3">
+            <svg class="w-4 h-4 text-brand-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            AI Assistant
+          </div>
+          <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Chambers Credentials & Profile -->
+    <div class="p-4 border-t border-brand-border/70 space-y-3">
+      <!-- Statutory Enrollment Pill -->
+      <div class="bg-brand-subtle/80 border border-brand-border rounded-lg p-2.5 text-xs text-brand-gray flex items-center gap-2">
+        <svg class="w-3.5 h-3.5 text-brand-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        <div class="truncate">
+          <p class="text-[10px] uppercase font-bold tracking-wider text-brand-navy/70">Bar Council Reg.</p>
+          <p class="font-medium text-brand-navy truncate">MAH/2012/0942</p>
+        </div>
+      </div>
+
+      <!-- Profile Links -->
+      <div class="space-y-0.5 pt-1">
+        <a href="#" class="flex items-center gap-2.5 px-2 py-1.5 rounded-md text-xs font-medium text-brand-navy/70 hover:bg-brand-subtle transition-colors">
+          <svg class="w-3.5 h-3.5 text-brand-gray" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          Chamber Profile
+        </a>
+        <a href="#" class="flex items-center gap-2.5 px-2 py-1.5 rounded-md text-xs font-medium text-brand-navy/70 hover:bg-brand-subtle transition-colors">
+          <svg class="w-3.5 h-3.5 text-brand-gray" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Chamber Settings
+        </a>
+        <a href="#" class="flex items-center gap-2.5 px-2 py-1.5 rounded-md text-xs font-medium text-red-600/80 hover:bg-red-50 transition-colors">
+          <svg class="w-3.5 h-3.5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          Logout
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN VIEWPORT -->
+  <div class="flex-1 flex flex-col h-screen overflow-hidden">
+
+    <!-- TOP CHAMBER HEADER -->
+    <header class="h-16 bg-brand-surface border-b border-brand-border px-8 flex items-center justify-between shrink-0 z-10">
+      <!-- Breadcrumb & Page Identity -->
+      <div class="flex items-center gap-3 text-sm">
+        <span class="text-brand-gray font-normal">Chambers Docket</span>
+        <span class="text-brand-border text-xs">/</span>
+        <span class="font-semibold text-brand-navy flex items-center gap-2">
+          AI Assistant
+          <span class="text-[10px] font-semibold tracking-wide bg-brand-goldlight text-brand-navy border border-brand-gold/30 px-2 py-0.5 rounded-full">Chambers Aide</span>
+        </span>
+      </div>
+
+      <!-- Right Header Actions (Ashutosh Minde Profile + Notifications) -->
+      <div class="flex items-center gap-5">
+        <!-- AI Safety Quick Status -->
+        <div class="hidden lg:flex items-center gap-2 text-xs text-brand-gray border-r border-brand-border pr-5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Advocate Review Mandatory</span>
+        </div>
+
+        <!-- Notification Bell -->
+        <button class="relative text-brand-gray hover:text-brand-navy transition-colors p-1" title="Chamber Alerts">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+          </svg>
+          <span class="absolute top-0.5 right-0.5 w-2 h-2 bg-brand-gold rounded-full ring-2 ring-white"></span>
+        </button>
+
+        <!-- Profile Pill -->
+        <div class="flex items-center gap-3 pl-2">
+          <div class="text-right">
+            <p class="text-sm font-semibold text-brand-navy leading-tight">Adv. Ashutosh Minde</p>
+            <p class="text-[11px] text-brand-gray">High Court & Civil Chambers</p>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-brand-navy text-brand-gold font-bold text-xs flex items-center justify-center border border-brand-border shadow-sm">
+            AM
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN SCROLLABLE CONTENT AREA -->
+    <main class="flex-1 overflow-y-auto p-8 lg:p-10 max-w-7xl mx-auto w-full space-y-8">
+
+      <!-- HERO INTRO: "How can I help you today?" -->
+      <div class="border-b border-brand-border/70 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-brand-subtle border border-brand-border text-xs text-brand-gray mb-2">
+            <svg class="w-3.5 h-3.5 text-brand-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" />
+            </svg>
+            <span>LawConnect Digital Legal Chambers • Internal Aide</span>
+          </div>
+          <h1 class="font-serif text-3xl md:text-4xl text-brand-navy font-normal tracking-tight">
+            AI Assistant
+          </h1>
+          <p class="text-sm md:text-base text-brand-gray mt-1.5">
+            Get help with documents, drafts and routine legal work.
+          </p>
+        </div>
+
+        <!-- Mandatory Subtle AI Safety Notice Badge -->
+        <div class="bg-brand-subtle border border-brand-border rounded-lg px-4 py-2.5 max-w-md text-xs text-brand-navy/80 flex items-start gap-2.5 shadow-sm">
+          <svg class="w-4 h-4 text-brand-gold shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <p class="leading-relaxed">
+            <strong class="font-semibold text-brand-navy">Chamber Notice:</strong> AI provides general information and drafting assistance. All AI-generated content must be reviewed by the advocate before use.
+          </p>
+        </div>
+      </div>
+
+      <!-- 6 ESSENTIAL AI ACTIONS (The ONLY 6 tools) -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-brand-gray">
+            How can I help you today?
+          </h2>
+          <span class="text-xs text-brand-gray">Select an assistant workflow</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="toolTabs">
+          
+          <!-- Card 1: Analyze Document (Default Active Preview) -->
+          <button onclick="switchTab('analyze')" id="tab-analyze" class="tool-tab active text-left p-5 rounded-xl border border-brand-border bg-brand-surface hover:border-brand-navy/60 transition-all group relative">
+            <div class="w-10 h-10 rounded-lg bg-brand-subtle text-brand-navy flex items-center justify-center mb-3 group-hover:bg-brand-navy group-hover:text-brand-gold transition-colors">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-semibold text-brand-navy group-hover:text-brand-navy">Analyze Document</h3>
+            <p class="text-xs text-brand-gray mt-1 leading-relaxed">
+              Check documents for important details and missing information.
+            </p>
+            <div class="mt-3 flex items-center gap-1.5 text-xs font-semibold text-brand-navy">
+              <span>Open Tool</span>
+              <span class="text-brand-gold">→</span>
+            </div>
+          </button>
+
+          <!-- Card 2: Generate Draft -->
+          <button onclick="switchTab('draft')" id="tab-draft" class="tool-tab text-left p-5 rounded-xl border border-brand-border bg-brand-surface hover:border-brand-navy/60 transition-all group relative">
+            <div class="w-10 h-10 rounded-lg bg-brand-subtle text-brand-navy flex items-center justify-center mb-3 group-hover:bg-brand-navy group-hover:text-brand-gold transition-colors">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-semibold text-brand-navy group-hover:text-brand-navy">Generate Draft</h3>
+            <p class="text-xs text-brand-gray mt-1 leading-relaxed">
+              Create a first draft from the information you provide.
+            </p>
+            <div class="mt-3 flex items-center gap-1.5 text-xs font-semibold text-brand-navy">
+              <span>Open Tool</span>
+              <span class="text-brand-gold">→</span>
+            </div>
+          </button>
+
+          <!-- Card 3: Create Checklist -->
+          <button onclick="switchTab('checklist')" id="tab-checklist" class="tool-tab text-left p-5 rounded-xl border border-brand-border bg-brand-surface hover:border-brand-navy/60 transition-all group relative">
+            <div class="w-10 h-10 rounded-lg bg-brand-subtle text-brand-navy flex items-center justify-center mb-3 group-hover:bg-brand-navy group-hover:text-brand-gold transition-colors">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+              </svg>
+            </div>
+            <h3 class="text-base font-semibold text-brand-navy group-hover:text-brand-navy">Create Checklist</h3>
+            <p class="text-xs text-brand-gray mt-1 leading-relaxed">
+              Generate a document checklist for a matter.
+            </p>
+            <div class="mt-3 flex items-center gap-1.5 text-xs font-semibold text-brand-navy">
+              <span>Open Tool</span>
+              <span class="text-brand-gold">→</span>
+            </div>
+          </button>
+
+          <!-- Card 4: Summarize Case -->
+          <button onclick="switchTab('summary')" id="tab-summary" class="tool-tab text-left p-5 rounded-xl border border-brand-border bg-brand-surface hover:border-brand-navy/60 transition-all group relative">
+            <div class="w-10 h-10 rounded-lg bg-brand-subtle text-brand-navy flex items-center justify-center mb-3 group-hover:bg-brand-navy group-hover:text-brand-gold transition-colors">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h7" />
+              </svg>
+            </div>
+            <h3 class="text-base font-semibold text-brand-navy group-hover:text-brand-navy">Summarize Case</h3>
+            <p class="text-xs text-brand-gray mt-1 leading-relaxed">
+              Get a quick summary of a legal matter.
+            </p>
+            <div class="mt-3 flex items-center gap-1.5 text-xs font-semibold text-brand-navy">
+              <span>Open Tool</span>
+              <span class="text-brand-gold">→</span>
+            </div>
+          </button>
+
+          <!-- Card 5: Translate -->
+          <button onclick="switchTab('translate')" id="tab-translate" class="tool-tab text-left p-5 rounded-xl border border-brand-border bg-brand-surface hover:border-brand-navy/60 transition-all group relative">
+            <div class="w-10 h-10 rounded-lg bg-brand-subtle text-brand-navy flex items-center justify-center mb-3 group-hover:bg-brand-navy group-hover:text-brand-gold transition-colors">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+              </svg>
+            </div>
+            <h3 class="text-base font-semibold text-brand-navy group-hover:text-brand-navy">Translate</h3>
+            <p class="text-xs text-brand-gray mt-1 leading-relaxed">
+              Translate between Marathi and English.
+            </p>
+            <div class="mt-3 flex items-center gap-1.5 text-xs font-semibold text-brand-navy">
+              <span>Open Tool</span>
+              <span class="text-brand-gold">→</span>
+            </div>
+          </button>
+
+          <!-- Card 6: Ask Legal Information -->
+          <button onclick="switchTab('ask')" id="tab-ask" class="tool-tab text-left p-5 rounded-xl border border-brand-border bg-brand-surface hover:border-brand-navy/60 transition-all group relative">
+            <div class="w-10 h-10 rounded-lg bg-brand-subtle text-brand-navy flex items-center justify-center mb-3 group-hover:bg-brand-navy group-hover:text-brand-gold transition-colors">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-semibold text-brand-navy group-hover:text-brand-navy">Ask Legal Information</h3>
+            <p class="text-xs text-brand-gray mt-1 leading-relaxed">
+              Ask general legal information questions.
+            </p>
+            <div class="mt-3 flex items-center gap-1.5 text-xs font-semibold text-brand-navy">
+              <span>Open Tool</span>
+              <span class="text-brand-gold">→</span>
+            </div>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- ACTIVE WORKSPACE CONTAINER (FOCUSED CONTENT WIDTH) -->
+      <div class="bg-brand-surface rounded-2xl border border-brand-border shadow-sm overflow-hidden">
+        
+        <!-- ======================================================== -->
+        <!-- TOOL 1: ANALYZE DOCUMENT PANEL (Active State Demo) -->
+        <!-- ======================================================== -->
+        <section id="panel-analyze" class="tool-panel active">
+          <!-- Top Tool Bar -->
+          <div class="p-6 border-b border-brand-border bg-brand-card/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-navy"></span>
+                <h2 class="font-serif text-xl font-semibold text-brand-navy">Analyze Document</h2>
+              </div>
+              <p class="text-xs text-brand-gray mt-0.5">Upload a document for AI-assisted review and extraction.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="px-3.5 py-1.5 border border-brand-border rounded-lg text-xs font-medium text-brand-navy hover:bg-brand-subtle transition-colors">
+                Select from Case Files
+              </button>
+            </div>
+          </div>
+
+          <div class="p-6 lg:p-8 space-y-8">
+            <!-- 2-Column Split: Upload Form + Document Analysis Result -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              
+              <!-- Left Column: Upload Dropzone & Selected File (5 cols) -->
+              <div class="lg:col-span-5 space-y-4">
+                <label class="block text-xs font-bold uppercase tracking-wider text-brand-gray">Upload Document</label>
+                
+                <!-- Dropzone Box -->
+                <div class="border-2 border-dashed border-brand-border rounded-xl p-6 text-center hover:border-brand-navy/60 transition-colors bg-brand-subtle/30 cursor-pointer">
+                  <div class="w-12 h-12 mx-auto rounded-full bg-brand-subtle flex items-center justify-center text-brand-navy mb-3">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                    </svg>
+                  </div>
+                  <p class="text-sm font-semibold text-brand-navy">Drop your document here</p>
+                  <p class="text-xs text-brand-gray mt-1">or <span class="text-brand-navy font-semibold underline underline-offset-2">Choose File</span> from your computer</p>
+                  <p class="text-[11px] text-brand-gray/80 mt-3">Supports PDF, JPG, PNG (up to 25 MB)</p>
+                </div>
+
+                <!-- Current Uploaded File Pill -->
+                <div class="bg-brand-subtle/60 border border-brand-border rounded-xl p-4 flex items-center justify-between">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-lg bg-red-50 text-red-700 border border-red-200/60 flex items-center justify-center font-bold text-xs shrink-0">
+                      PDF
+                    </div>
+                    <div class="truncate">
+                      <p class="text-xs font-semibold text-brand-navy truncate">7_12_Extract_Survey123_4A.pdf</p>
+                      <p class="text-[11px] text-brand-gray">Uploaded · 1.4 MB · Matter P-204</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    Analyzed
+                  </span>
+                </div>
+
+                <!-- Analyze Button -->
+                <button class="w-full py-2.5 rounded-lg bg-brand-navy text-white text-xs font-semibold tracking-wide hover:bg-brand-dark transition-colors shadow-sm flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4 text-brand-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                  </svg>
+                  Re-Analyze Document
+                </button>
+              </div>
+
+              <!-- Right Column: Document Analysis Result (7 cols) -->
+              <div class="lg:col-span-7 bg-brand-card rounded-xl border border-brand-border p-6 space-y-6">
+                
+                <!-- Result Header -->
+                <div class="flex items-start justify-between border-b border-brand-border/70 pb-4">
+                  <div>
+                    <span class="text-[10px] font-bold tracking-wider uppercase text-brand-gold">Extracted Intelligence</span>
+                    <h3 class="font-serif text-lg font-semibold text-brand-navy">Document Analysis</h3>
+                    <p class="text-xs text-brand-gray">Document: <strong class="text-brand-navy font-semibold">7/12 Extract (Satbara Utara)</strong></p>
+                  </div>
+                  <span class="text-xs text-brand-gray bg-brand-surface border border-brand-border px-2.5 py-1 rounded-md">
+                    Confidence: High (94%)
+                  </span>
+                </div>
+
+                <!-- Extracted Key Information Grid -->
+                <div>
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-brand-navy mb-3">
+                    Confirmed Extracted Information
+                  </h4>
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div class="bg-brand-surface p-3 rounded-lg border border-brand-border">
+                      <p class="text-[11px] text-brand-gray">Owner Name</p>
+                      <p class="text-xs font-bold text-brand-navy mt-0.5">Rahul Patil</p>
+                    </div>
+                    <div class="bg-brand-surface p-3 rounded-lg border border-brand-border">
+                      <p class="text-[11px] text-brand-gray">Survey Number</p>
+                      <p class="text-xs font-bold text-brand-navy mt-0.5">123/4A</p>
+                    </div>
+                    <div class="bg-brand-surface p-3 rounded-lg border border-brand-border">
+                      <p class="text-[11px] text-brand-gray">Total Area</p>
+                      <p class="text-xs font-bold text-brand-navy mt-0.5">1.25 Hectares</p>
+                    </div>
+                    <div class="bg-brand-surface p-3 rounded-lg border border-brand-border">
+                      <p class="text-[11px] text-brand-gray">Registration Date</p>
+                      <p class="text-xs font-bold text-brand-navy mt-0.5">12 March 2024</p>
+                    </div>
+                    <div class="bg-brand-surface p-3 rounded-lg border border-brand-border col-span-2">
+                      <p class="text-[11px] text-brand-gray">Document Type & Taluka</p>
+                      <p class="text-xs font-bold text-brand-navy mt-0.5">7/12 Extract • Haveli Taluka, Pune</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Review Flags (Separated from Confirmed Data) -->
+                <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-4 space-y-2.5">
+                  <div class="flex items-center gap-2 text-amber-900">
+                    <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900">Review Flags (Advocate Attention Needed)</h4>
+                  </div>
+                  <ul class="text-xs text-amber-950 space-y-1.5 pl-6 list-disc">
+                    <li><strong class="font-semibold">Page 7 may be missing:</strong> Index page indicates annexures up to page 7, but only 6 pages detected.</li>
+                    <li><strong class="font-semibold">Signature not detected on page 4:</strong> Talathi digital seal present, but primary holder sign field is vacant.</li>
+                    <li><strong class="font-semibold">One field may require verification:</strong> Ferfar mutation entry No. 1422 has a faint handwritten margin note.</li>
+                  </ul>
+                </div>
+
+                <!-- Mandatory Disclaimer on Screen -->
+                <p class="text-[11px] text-brand-gray italic border-l-2 border-brand-gold pl-3">
+                  "AI output is for assistance only. Advocate review is required before relying on the result."
+                </p>
+
+                <!-- Actions: Save to Case / Analyze Another / Back -->
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-brand-border/60">
+                  <div class="flex items-center gap-2">
+                    <button class="px-4 py-2 bg-brand-navy text-white text-xs font-semibold rounded-lg hover:bg-brand-dark transition-colors flex items-center gap-1.5">
+                      <svg class="w-3.5 h-3.5 text-brand-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                      </svg>
+                      Save to Case
+                    </button>
+                    <button class="px-3.5 py-2 border border-brand-border bg-white text-brand-navy text-xs font-medium rounded-lg hover:bg-brand-subtle transition-colors">
+                      Analyze Another
+                    </button>
+                  </div>
+                  <button class="px-3 py-2 text-xs font-medium text-brand-gray hover:text-brand-navy transition-colors">
+                    Back to Assistant
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- TOOL 2: GENERATE DRAFT PANEL -->
+        <!-- ======================================================== -->
+        <section id="panel-draft" class="tool-panel">
+          <div class="p-6 border-b border-brand-border bg-brand-card/60 flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-navy"></span>
+                <h2 class="font-serif text-xl font-semibold text-brand-navy">Generate Draft</h2>
+              </div>
+              <p class="text-xs text-brand-gray mt-0.5">Create a first legal draft from provided client information and terms.</p>
+            </div>
+          </div>
+
+          <div class="p-6 lg:p-8 space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              
+              <!-- Left: Form -->
+              <div class="lg:col-span-5 space-y-4">
+                <div class="bg-brand-card rounded-xl border border-brand-border p-6 space-y-4">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-brand-navy">Draft Parameters</h3>
+                  
+                  <div>
+                    <label class="block text-xs font-medium text-brand-navy mb-1.5">Document Type</label>
+                    <select class="w-full text-xs bg-white border border-brand-border rounded-lg p-2.5 text-brand-navy focus:outline-none focus:border-brand-navy">
+                      <option selected>Sale Deed</option>
+                      <option>Gift Deed</option>
+                      <option>Lease Agreement</option>
+                      <option>Partition Deed</option>
+                      <option>Legal Notice</option>
+                      <option>Power of Attorney</option>
+                      <option>Affidavit</option>
+                      <option>Will</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-medium text-brand-navy mb-1.5">Client & Matter</label>
+                    <select class="w-full text-xs bg-white border border-brand-border rounded-lg p-2.5 text-brand-navy focus:outline-none focus:border-brand-navy">
+                      <option selected>Rahul Patil (CL-1024) — Property Verification (P-204)</option>
+                      <option>Amit Shah (CL-1025) — Sale Deed (D-118)</option>
+                      <option>Sneha Kulkarni (CL-1026) — Partition Deed (PD-087)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-medium text-brand-navy mb-1.5">Important Details</label>
+                    <textarea rows="4" class="w-full text-xs bg-white border border-brand-border rounded-lg p-2.5 text-brand-navy placeholder:text-brand-gray/60 focus:outline-none focus:border-brand-navy" placeholder="Property: Plot No. 12, Baner, Haveli Taluka (450 sq. mtrs). Consideration: ₹85,00,000 paid via RTGS. Vendor: Kishore Govind Kulkarni. Purchaser: Rahul Patil. Clear title confirmation required."></textarea>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-medium text-brand-navy mb-1.5">Special Instructions (Optional)</label>
+                    <input type="text" class="w-full text-xs bg-white border border-brand-border rounded-lg p-2.5 text-brand-navy placeholder:text-brand-gray/60 focus:outline-none focus:border-brand-navy" placeholder="Include indemnification clause for prior municipal dues." value="Include indemnification clause for prior municipal dues.">
+                  </div>
+
+                  <button class="w-full py-2.5 rounded-lg bg-brand-navy text-white text-xs font-semibold tracking-wide hover:bg-brand-dark transition-colors shadow-sm flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4 text-brand-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                    </svg>
+                    Generate Draft
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right: Generated Draft Preview -->
+              <div class="lg:col-span-7 bg-brand-card rounded-xl border border-brand-border p-6 space-y-4">
+                <!-- Draft Status Pill -->
+                <div class="bg-amber-50 border border-amber-200/90 rounded-lg p-2.5 text-center">
+                  <span class="text-[11px] font-bold tracking-widest text-amber-900 uppercase">
+                    AI DRAFT — REQUIRES ADVOCATE REVIEW
+                  </span>
+                </div>
+
+                <!-- Clean Document-like Reading Area -->
+                <div class="bg-white border border-brand-border rounded-xl p-6 font-serif text-xs leading-relaxed text-brand-navy space-y-4 shadow-sm max-h-96 overflow-y-auto">
+                  <div class="text-center border-b border-brand-border pb-3">
+                    <h4 class="font-bold text-sm tracking-wide uppercase">DEED OF ABSOLUTE SALE</h4>
+                    <p class="text-[11px] text-brand-gray font-sans mt-0.5">Registration District Pune • Sub-Registrar Haveli No. 12</p>
+                  </div>
+
+                  <p>
+                    THIS DEED OF SALE is executed at Pune on this <strong>15th day of September, 2026</strong>, by and between:
+                  </p>
+                  <p>
+                    <strong>SHRI. KISHORE GOVIND KULKARNI</strong>, residing at Baner Road, Pune (hereinafter referred to as the <em>"VENDOR"</em> which expression shall include his heirs, executors, and administrators) of the ONE PART;
+                  </p>
+                  <p class="text-center font-bold text-[10px] text-brand-gray font-sans uppercase">AND</p>
+                  <p>
+                    <strong>SHRI. RAHUL PATIL</strong>, residing at Shivshanti Heights, Baner, Pune (hereinafter referred to as the <em>"PURCHASER"</em> of the OTHER PART).
+                  </p>
+                  <p>
+                    <strong>WHEREAS</strong> the Vendor is the absolute and lawful owner of all that piece and parcel of residential land bearing <strong>City Survey No. 142/8, Plot No. 12</strong>, situated within the village limits of Baner, Taluka Haveli, District Pune, admeasuring <strong>450.00 Sq. Mtrs.</strong>...
+                  </p>
+                  <p>
+                    <strong>NOW THIS DEED WITNESSETH:</strong> In consideration of the sum of ₹85,00,000 (Rupees Eighty-Five Lakhs only) paid by the Purchaser to the Vendor... the Vendor hereby covenants that the property is free from all encumbrances, charges, lis pendens, and municipal dues...
+                  </p>
+                </div>
+
+                <!-- Actions: Edit / Regenerate / Save Draft / Download -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                  <div class="flex items-center gap-2">
+                    <button class="px-3.5 py-1.5 bg-brand-navy text-white text-xs font-semibold rounded-lg hover:bg-brand-dark transition-colors">
+                      Edit Draft
+                    </button>
+                    <button class="px-3 py-1.5 border border-brand-border bg-white text-brand-navy text-xs font-medium rounded-lg hover:bg-brand-subtle transition-colors">
+                      Regenerate
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button class="px-3 py-1.5 border border-brand-border bg-white text-brand-navy text-xs font-medium rounded-lg hover:bg-brand-subtle transition-colors">
+                      Download (.docx)
+                    </button>
+                    <button class="px-3.5 py-1.5 bg-brand-gold text-brand-navy text-xs font-bold rounded-lg hover:brightness-95 transition-all shadow-sm">
+                      Save to Case
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- TOOL 3: CREATE CHECKLIST PANEL -->
+        <!-- ======================================================== -->
+        <section id="panel-checklist" class="tool-panel">
+          <div class="p-6 border-b border-brand-border bg-brand-card/60 flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-navy"></span>
+                <h2 class="font-serif text-xl font-semibold text-brand-navy">Document Checklist</h2>
+              </div>
+              <p class="text-xs text-brand-gray mt-0.5">Generate matter-specific regulatory and scrutiny document checklists.</p>
+            </div>
+          </div>
+
+          <div class="p-6 lg:p-8 space-y-6">
+            <div class="max-w-3xl mx-auto space-y-6">
+              <!-- Select Matter Type -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div class="flex-1">
+                  <label class="block text-xs font-medium text-brand-navy mb-1">Select Matter Type</label>
+                  <select class="w-full text-xs bg-white border border-brand-border rounded-lg p-2.5 text-brand-navy focus:outline-none focus:border-brand-navy">
+                    <option selected>Property Verification</option>
+                    <option>Sale Deed</option>
+                    <option>Gift Deed</option>
+                    <option>Partition Deed</option>
+                    <option>Lease Agreement</option>
+                    <option>Mutation & Ferfar</option>
+                    <option>Title Search (30-Year)</option>
+                    <option>Legal Notice</option>
+                    <option>Succession & Legal Heir</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="sm:pt-5">
+                  <button class="w-full sm:w-auto px-5 py-2.5 bg-brand-navy text-white text-xs font-semibold rounded-lg hover:bg-brand-dark transition-colors">
+                    Create Checklist
+                  </button>
+                </div>
+              </div>
+
+              <!-- Checklist Container -->
+              <div class="bg-brand-card rounded-xl border border-brand-border p-6 space-y-5">
+                <div class="flex items-center justify-between border-b border-brand-border/70 pb-3">
+                  <div>
+                    <h3 class="font-serif text-base font-semibold text-brand-navy">Required Documents: Property Verification</h3>
+                    <p class="text-xs text-brand-gray">Maharashtra Revenue & Title Clearance Standards</p>
+                  </div>
+                  <button class="text-xs font-semibold text-brand-navy hover:text-brand-gold flex items-center gap-1">
+                    <span>+ Add Item</span>
+                  </button>
+                </div>
+
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between p-3 bg-white border border-brand-border rounded-lg text-xs">
+                    <div class="flex items-center gap-3">
+                      <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">✓</span>
+                      <div>
+                        <p class="font-semibold text-brand-navy">7/12 Extract (Satbara Utara)</p>
+                        <p class="text-[11px] text-brand-gray">Recent certified copy with mutation entries</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 text-brand-gray">
+                      <button class="hover:text-brand-navy">Edit</button>
+                      <span>•</span>
+                      <button class="hover:text-red-600">Remove</button>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between p-3 bg-white border border-brand-border rounded-lg text-xs">
+                    <div class="flex items-center gap-3">
+                      <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">✓</span>
+                      <div>
+                        <p class="font-semibold text-brand-navy">Property Card (Milkat Patrak / CTS Card)</p>
+                        <p class="text-[11px] text-brand-gray">Issued by CTSO Haveli Division</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 text-brand-gray">
+                      <button class="hover:text-brand-navy">Edit</button>
+                      <span>•</span>
+                      <button class="hover:text-red-600">Remove</button>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between p-3 bg-white border border-brand-border rounded-lg text-xs">
+                    <div class="flex items-center gap-3">
+                      <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">✓</span>
+                      <div>
+                        <p class="font-semibold text-brand-navy">Identity Proof of All Parties (Aadhaar & PAN)</p>
+                        <p class="text-[11px] text-brand-gray">Self-attested KYC documents</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 text-brand-gray">
+                      <button class="hover:text-brand-navy">Edit</button>
+                      <span>•</span>
+                      <button class="hover:text-red-600">Remove</button>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between p-3 bg-white border border-brand-border rounded-lg text-xs">
+                    <div class="flex items-center gap-3">
+                      <span class="w-5 h-5 rounded-full bg-brand-subtle text-brand-gray flex items-center justify-center font-bold text-xs">○</span>
+                      <div>
+                        <p class="font-semibold text-brand-navy">Encumbrance Certificate (30-Year Search)</p>
+                        <p class="text-[11px] text-brand-gray">Sub-Registrar office search receipt</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 text-brand-gray">
+                      <button class="hover:text-brand-navy">Edit</button>
+                      <span>•</span>
+                      <button class="hover:text-red-600">Remove</button>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between p-3 bg-white border border-brand-border rounded-lg text-xs">
+                    <div class="flex items-center gap-3">
+                      <span class="w-5 h-5 rounded-full bg-brand-subtle text-brand-gray flex items-center justify-center font-bold text-xs">○</span>
+                      <div>
+                        <p class="font-semibold text-brand-navy">Prior Predecessor Sale Agreement / Title Deeds</p>
+                        <p class="text-[11px] text-brand-gray">Registered conveyance deeds from 1998 onwards</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 text-brand-gray">
+                      <button class="hover:text-brand-navy">Edit</button>
+                      <span>•</span>
+                      <button class="hover:text-red-600">Remove</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-brand-border/60">
+                  <span class="text-xs text-brand-gray">3 of 5 documents confirmed</span>
+                  <div class="flex items-center gap-2">
+                    <button class="px-4 py-2 bg-brand-navy text-white text-xs font-semibold rounded-lg hover:bg-brand-dark transition-colors">
+                      Save Checklist
+                    </button>
+                    <button class="px-3.5 py-2 border border-brand-border bg-white text-brand-navy text-xs font-medium rounded-lg hover:bg-brand-subtle transition-colors">
+                      Attach to Case
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- TOOL 4: SUMMARIZE CASE PANEL -->
+        <!-- ======================================================== -->
+        <section id="panel-summary" class="tool-panel">
+          <div class="p-6 border-b border-brand-border bg-brand-card/60 flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-navy"></span>
+                <h2 class="font-serif text-xl font-semibold text-brand-navy">Summarize Case</h2>
+              </div>
+              <p class="text-xs text-brand-gray mt-0.5">Instant matter briefing: received records, pending blockers, and next steps.</p>
+            </div>
+          </div>
+
+          <div class="p-6 lg:p-8">
+            <div class="max-w-3xl mx-auto space-y-6">
+              <!-- Select Case Selector -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div class="flex-1">
+                  <label class="block text-xs font-medium text-brand-navy mb-1">Select Active Legal Matter</label>
+                  <select class="w-full text-xs bg-white border border-brand-border rounded-lg p-2.5 text-brand-navy focus:outline-none focus:border-brand-navy">
+                    <option selected>Property Verification — Rahul Patil — P-204</option>
+                    <option>Sale Deed Documentation — Amit Shah — D-118</option>
+                    <option>Ancestral Partition Deed — Sneha Kulkarni — PD-087</option>
+                  </select>
+                </div>
+                <div class="sm:pt-5">
+                  <button class="w-full sm:w-auto px-5 py-2.5 bg-brand-navy text-white text-xs font-semibold rounded-lg hover:bg-brand-dark transition-colors">
+                    Summarize
+                  </button>
+                </div>
+              </div>
+
+              <!-- Case Summary Clean Card -->
+              <div class="bg-brand-card rounded-xl border border-brand-border p-6 space-y-5">
+                <div class="flex items-center justify-between border-b border-brand-border/70 pb-3">
+                  <div>
+                    <span class="text-[10px] font-bold tracking-wider uppercase text-brand-gold">Concise Chamber Brief</span>
+                    <h3 class="font-serif text-lg font-semibold text-brand-navy">Case Summary</h3>
+                  </div>
+                  <span class="text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 px-2.5 py-1 rounded-full">
+                    Verification in Progress
+                  </span>
+                </div>
+
+                <!-- Structured Facts -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                  <div class="bg-brand-surface p-3 rounded-lg border border-brand-border">
+                    <p class="text-brand-gray text-[11px]">Client</p>
+                    <p class="font-bold text-brand-navy mt-0.5">Rahul Patil (CL-1024)</p>
+                  </div>
+                  <div class="bg-brand-surface p-3 rounded-lg border border-brand-border">
+                    <p class="text-brand-gray text-[11px]">Matter</p>
+                    <p class="font-bold text-brand-navy mt-0.5">Property Verification (P-204)</p>
+                  </div>
+                  <div class="bg-brand-surface p-3 rounded-lg border border-brand-border">
+                    <p class="text-brand-gray text-[11px]">Jurisdiction</p>
+                    <p class="font-bold text-brand-navy mt-0.5">Baner, Haveli Taluka</p>
+                  </div>
+                </div>
+
+                <!-- Documents Breakdown -->
+                <div class="space-y-2">
+                  <p class="text-xs font-bold text-brand-navy uppercase tracking-wider">Documents Received</p>
+                  <div class="flex flex-wrap gap-2 text-xs">
+                    <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-md font-medium">✓ 7/12 Extract</span>
+                    <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-md font-medium">✓ Sale Agreement (1998)</span>
+                    <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-md font-medium">✓ Identity Proof (Aadhaar/PAN)</span>
+                  </div>
+                </div>
+
+                <!-- Missing / Pending -->
+                <div class="space-y-1.5">
+                  <p class="text-xs font-bold text-brand-navy uppercase tracking-wider">Missing / Pending</p>
+                  <p class="text-xs text-red-700 bg-red-50 border border-red-200/80 p-2 rounded-lg font-medium">
+                    ⚠ Property Card (Milkat Patrak) — Uploaded today, requires advocate review before title certificate.
+                  </p>
+                </div>
+
+                <!-- Important Information -->
+                <div class="space-y-1">
+                  <p class="text-xs font-bold text-brand-navy uppercase tracking-wider">Important Information</p>
+                  <p class="text-xs text-brand-navy leading-relaxed bg-brand-surface p-3 rounded-lg border border-brand-border">
+                    Property documents are currently under verification. Chain of title established up to 2012. Haveli Taluka revenue records show minor inheritance notation in Ferfar No. 1422.
+                  </p>
+                </div>
+
+                <!-- Next Action -->
+                <div class="p-3 bg-brand-goldlight border border-brand-gold/40 rounded-lg flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-brand-navy">Next Action</span>
+                    <p class="text-xs font-bold text-brand-navy">Review Property Card and execute Title Search Report.</p>
+                  </div>
+                  <button class="px-3 py-1.5 bg-brand-navy text-white text-xs font-semibold rounded hover:bg-brand-dark transition-colors">
+                    Take Action
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2">
+                  <button class="px-4 py-2 bg-brand-navy text-white text-xs font-semibold rounded-lg hover:bg-brand-dark transition-colors">
+                    Save to Case Docket
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- TOOL 5: TRANSLATE PANEL -->
+        <!-- ======================================================== -->
+        <section id="panel-translate" class="tool-panel">
+          <div class="p-6 border-b border-brand-border bg-brand-card/60 flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-navy"></span>
+                <h2 class="font-serif text-xl font-semibold text-brand-navy">Legal Translation</h2>
+              </div>
+              <p class="text-xs text-brand-gray mt-0.5">Accurate legal terminology translation between Marathi and English.</p>
+            </div>
+          </div>
+
+          <div class="p-6 lg:p-8 space-y-6">
+            <div class="max-w-4xl mx-auto space-y-6">
+              
+              <!-- Language Switcher Bar -->
+              <div class="flex items-center justify-between bg-brand-subtle border border-brand-border rounded-xl p-3">
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-bold text-brand-navy px-3 py-1 bg-white border border-brand-border rounded-md shadow-sm">
+                    Marathi (मराठी)
+                  </span>
+                  <button class="p-1.5 rounded-full bg-white border border-brand-border hover:bg-brand-subtle text-brand-navy transition-colors" title="Swap languages">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                    </svg>
+                  </button>
+                  <span class="text-xs font-bold text-brand-navy px-3 py-1 bg-white border border-brand-border rounded-md shadow-sm">
+                    English
+                  </span>
+                </div>
+                <span class="text-[11px] text-brand-gray hidden sm:inline">Maharashtra Land Revenue Terminology Enabled</span>
+              </div>
+
+              <!-- Translation Input & Output Boxes -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Left Input -->
+                <div class="bg-brand-card rounded-xl border border-brand-border p-4 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-gray">Marathi Input</span>
+                    <button class="text-[11px] text-brand-gray hover:text-brand-navy">Clear</button>
+                  </div>
+                  <textarea rows="6" class="w-full text-xs bg-white border border-brand-border rounded-lg p-3 text-brand-navy focus:outline-none focus:border-brand-navy" placeholder="Enter or paste legal text here...">सदर मिळकत ही सर्व प्रकारच्या बोजा, गहाणवट, न्यायालयीन वाद व लीस पेंडन्स यांपासून पूर्णपणे मुक्त असून, खरेदीदारास निर्वेध मालकी हक्क प्रदान करण्यात येत आहेत.</textarea>
+                  <div class="flex items-center justify-between pt-1">
+                    <span class="text-[11px] text-brand-gray">22 words</span>
+                    <button class="px-4 py-2 bg-brand-navy text-white text-xs font-semibold rounded-lg hover:bg-brand-dark transition-colors">
+                      Translate
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Right Output -->
+                <div class="bg-brand-card rounded-xl border border-brand-border p-4 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-gray">English Legal Translation</span>
+                    <span class="text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded font-semibold">Ready</span>
+                  </div>
+                  <div class="w-full min-h-[144px] text-xs bg-white border border-brand-border rounded-lg p-3 text-brand-navy leading-relaxed">
+                    "The subject property is entirely free from all encumbrances, mortgages, court litigations, and lis pendens, and an unencumbered, clear, and marketable freehold title is hereby transferred to the Purchaser."
+                  </div>
+                  <div class="flex items-center justify-between pt-1">
+                    <span class="text-[11px] text-brand-gray">Certified Legal Register Style</span>
+                    <div class="flex items-center gap-2">
+                      <button class="px-3 py-1.5 border border-brand-border bg-white text-brand-navy text-xs font-medium rounded-lg hover:bg-brand-subtle transition-colors flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        Copy
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mandatory AI Notice -->
+              <p class="text-[11px] text-brand-gray italic text-center">
+                "AI-generated translation — review before official use."
+              </p>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- TOOL 6: ASK LEGAL INFORMATION PANEL -->
+        <!-- ======================================================== -->
+        <section id="panel-ask" class="tool-panel">
+          <div class="p-6 border-b border-brand-border bg-brand-card/60 flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-navy"></span>
+                <h2 class="font-serif text-xl font-semibold text-brand-navy">Legal Information</h2>
+              </div>
+              <p class="text-xs text-brand-gray mt-0.5">Ask a general legal information question.</p>
+            </div>
+          </div>
+
+          <div class="p-6 lg:p-8 space-y-6">
+            <div class="max-w-3xl mx-auto space-y-5">
+              
+              <!-- Minimal Clean Chat Thread -->
+              <div class="space-y-4">
+                <!-- User Question Bubble -->
+                <div class="flex justify-end">
+                  <div class="max-w-xl bg-brand-navy text-white rounded-2xl rounded-tr-none px-4 py-3 text-xs leading-relaxed shadow-sm">
+                    <p class="font-semibold text-brand-gold text-[11px] mb-1">Adv. Ashutosh Minde</p>
+                    What documents are generally required for a property sale in Maharashtra?
+                  </div>
+                </div>
+
+                <!-- AI Response Bubble -->
+                <div class="flex justify-start">
+                  <div class="max-w-2xl bg-brand-card border border-brand-border text-brand-navy rounded-2xl rounded-tl-none p-5 text-xs leading-relaxed shadow-sm space-y-3">
+                    <div class="flex items-center justify-between border-b border-brand-border pb-2">
+                      <span class="font-semibold text-brand-navy flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+                        Chambers AI Assistant
+                      </span>
+                      <span class="text-[10px] text-brand-gray">Statutory Reference</span>
+                    </div>
+
+                    <p>Under the Maharashtra Land Revenue Code, 1966 and Registration Act, 1908, a standard real estate conveyance generally necessitates:</p>
+                    
+                    <ul class="space-y-1.5 pl-4 list-disc text-brand-navy/90">
+                      <li><strong>Revenue Title Records:</strong> Recent 7/12 Extract (Satbara Utara) or City Survey Property Register Card (Milkat Patrak) confirming seller's title.</li>
+                      <li><strong>Chain of Conveyance:</strong> Registered predecessor sale deeds, partition deeds, or probate orders covering a 30-year search period.</li>
+                      <li><strong>Search Report & Nil Encumbrance:</strong> Sub-Registrar office search report certifying absence of existing registered mortgage charges.</li>
+                      <li><strong>Statutory Approvals:</strong> N.A. (Non-Agricultural) order, building commencement & occupancy certificates (if residential construction).</li>
+                      <li><strong>Statutory KYC:</strong> Aadhaar Card, PAN, and payment of requisite Maharashtra Stamp Duty and Registration Fees.</li>
+                    </ul>
+
+                    <div class="pt-2 border-t border-brand-border/60 flex items-center justify-between text-[11px] text-brand-gray">
+                      <span>General legal information only. Not a formal legal opinion.</span>
+                      <button class="text-brand-navy font-semibold hover:underline">Copy Response</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Input Composer -->
+              <div class="pt-2">
+                <div class="relative">
+                  <input type="text" class="w-full text-xs bg-white border border-brand-border rounded-xl pl-4 pr-24 py-3 text-brand-navy placeholder:text-brand-gray/60 focus:outline-none focus:border-brand-navy shadow-sm" placeholder="Ask another question (e.g., standard clause for power of attorney)..." value="What is the limitation period for challenging a mutation entry in Maharashtra?">
+                  <button class="absolute right-2 top-1.5 px-4 py-1.5 bg-brand-navy text-white text-xs font-semibold rounded-lg hover:bg-brand-dark transition-colors">
+                    Ask AI
+                  </button>
+                </div>
+                <p class="text-[11px] text-brand-gray text-center mt-2">
+                  Chambers AI assists with statutory legal lookup and routine queries.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RECENT AI WORK (SMALL REPOSITORY: ONLY 3-5 ITEMS) -->
+      <div class="border-t border-brand-border/70 pt-6">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-brand-gray">
+            Recent AI Work
+          </h3>
+          <span class="text-xs text-brand-gray">Last 4 items</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          
+          <!-- Item 1 -->
+          <div class="bg-brand-surface border border-brand-border rounded-xl p-3.5 hover:border-brand-navy/60 transition-colors cursor-pointer group">
+            <div class="flex items-center justify-between text-[11px] text-brand-gray mb-1.5">
+              <span class="font-medium text-brand-navy">Document Analysis</span>
+              <span>Today, 10:45 AM</span>
+            </div>
+            <p class="text-xs font-bold text-brand-navy truncate group-hover:text-brand-gold transition-colors">Property Card (Milkat Patrak)</p>
+            <p class="text-[11px] text-brand-gray mt-0.5">Matter: Rahul Patil (P-204)</p>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="bg-brand-surface border border-brand-border rounded-xl p-3.5 hover:border-brand-navy/60 transition-colors cursor-pointer group">
+            <div class="flex items-center justify-between text-[11px] text-brand-gray mb-1.5">
+              <span class="font-medium text-brand-navy">Draft Generated</span>
+              <span>Yesterday</span>
+            </div>
+            <p class="text-xs font-bold text-brand-navy truncate group-hover:text-brand-gold transition-colors">Sale Deed (Absolute Conveyance)</p>
+            <p class="text-[11px] text-brand-gray mt-0.5">Matter: Amit Shah (D-118)</p>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="bg-brand-surface border border-brand-border rounded-xl p-3.5 hover:border-brand-navy/60 transition-colors cursor-pointer group">
+            <div class="flex items-center justify-between text-[11px] text-brand-gray mb-1.5">
+              <span class="font-medium text-brand-navy">Checklist Created</span>
+              <span>Yesterday</span>
+            </div>
+            <p class="text-xs font-bold text-brand-navy truncate group-hover:text-brand-gold transition-colors">Property Verification Checklist</p>
+            <p class="text-[11px] text-brand-gray mt-0.5">5 Required Revenue Records</p>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="bg-brand-surface border border-brand-border rounded-xl p-3.5 hover:border-brand-navy/60 transition-colors cursor-pointer group">
+            <div class="flex items-center justify-between text-[11px] text-brand-gray mb-1.5">
+              <span class="font-medium text-brand-navy">Translation</span>
+              <span>12 Sep 2026</span>
+            </div>
+            <p class="text-xs font-bold text-brand-navy truncate group-hover:text-brand-gold transition-colors">Ferfar Mutation Entry (Marathi → Eng)</p>
+            <p class="text-[11px] text-brand-gray mt-0.5">Matter: Vijay More (M-142)</p>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- INTERACTIVE TAB SWITCHING SCRIPT -->
+  <script>
+    function switchTab(toolId) {
+      // Deactivate all tabs
+      document.querySelectorAll('.tool-tab').forEach(el => {
+        el.classList.remove('active');
+      });
+      // Deactivate all panels
+      document.querySelectorAll('.tool-panel').forEach(el => {
+        el.classList.remove('active');
+      });
+
+      // Activate clicked tab
+      const activeTab = document.getElementById('tab-' + toolId);
+      if (activeTab) {
+        activeTab.classList.add('active');
+      }
+
+      // Activate corresponding panel
+      const activePanel = document.getElementById('panel-' + toolId);
+      if (activePanel) {
+        activePanel.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>

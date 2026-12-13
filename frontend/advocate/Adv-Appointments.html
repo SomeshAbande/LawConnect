@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointments - LawConnect Advocate Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif_4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#1B2A41',
+              cream: '#FAF8F4',
+              gold: '#B08D57',
+              gray: '#777779',
+              border: '#E5DFD5',
+              surface: '#FFFFFF',
+              surfaceAlt: '#F4F0E8'
+            }
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            cinzel: ['Cinzel', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F4;
+      color: #1B2A41;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-serif-title {
+      font-family: 'Source Serif 4', Georgia, serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #E5DFD5;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex bg-brand-cream text-brand-navy antialiased selection:bg-brand-gold/20 selection:text-brand-navy">
+
+  <!-- Persistent Advocate Portal Sidebar -->
+  <aside class="w-64 border-r border-brand-border bg-brand-cream flex flex-col shrink-0 min-h-screen justify-between z-20">
+    <div>
+      <!-- Brand Header -->
+      <div class="p-6 border-b border-brand-border/60">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-sm bg-brand-navy text-brand-gold flex items-center justify-center font-cinzel font-bold text-lg shadow-sm border border-brand-gold/30">
+            ⚖
+          </div>
+          <div>
+            <span class="font-serif-title text-xl font-bold tracking-tight text-brand-navy block leading-none">LawConnect</span>
+            <span class="text-[10px] uppercase tracking-widest text-brand-gold font-semibold mt-1 block">Advocate Chambers</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Navigation -->
+      <nav class="p-4 space-y-1.5">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-brand-gray px-3 py-2">Chambers Practice</div>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-sm font-medium text-brand-gray hover:text-brand-navy hover:bg-brand-surfaceAlt/60 transition-colors">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span>Home</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-sm font-medium text-brand-gray hover:text-brand-navy hover:bg-brand-surfaceAlt/60 transition-colors">
+          <span class="material-symbols-outlined text-[20px]">group</span>
+          <span>Clients</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-sm font-medium text-brand-gray hover:text-brand-navy hover:bg-brand-surfaceAlt/60 transition-colors">
+          <span class="material-symbols-outlined text-[20px]">folder_open</span>
+          <span>Cases</span>
+        </a>
+        <!-- Appointments (ACTIVE) -->
+        <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded text-sm font-semibold bg-brand-navy text-brand-cream shadow-sm">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-brand-gold">calendar_month</span>
+            <span>Appointments</span>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-sm font-medium text-brand-gray hover:text-brand-navy hover:bg-brand-surfaceAlt/60 transition-colors">
+          <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+          <span>AI Assistant</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="p-4 border-t border-brand-border/60 space-y-1 bg-brand-cream/80">
+      <!-- Compliance Registry -->
+      <div class="px-3 py-2 mb-2 bg-brand-surfaceAlt/70 border border-brand-border rounded text-[11px] text-brand-gray">
+        <span class="block text-[9px] uppercase font-bold text-brand-navy tracking-wider">Bar Council Reg.</span>
+        MAH/2012/0942
+      </div>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-xs font-medium text-brand-gray hover:text-brand-navy hover:bg-brand-surfaceAlt transition-colors">
+        <span class="material-symbols-outlined text-[18px]">account_circle</span>
+        <span>Profile</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-xs font-medium text-brand-gray hover:text-brand-navy hover:bg-brand-surfaceAlt transition-colors">
+        <span class="material-symbols-outlined text-[18px]">settings</span>
+        <span>Settings</span>
+      </a>
+      <button class="w-full flex items-center gap-3 px-3 py-2 rounded text-xs font-medium text-red-700/80 hover:text-red-800 hover:bg-red-50/50 transition-colors">
+        <span class="material-symbols-outlined text-[18px]">logout</span>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Work Area -->
+  <main class="flex-1 flex flex-col min-w-0 bg-brand-cream">
+    <!-- Top Header -->
+    <header class="h-16 border-b border-brand-border px-8 flex items-center justify-between bg-brand-cream sticky top-0 z-10">
+      <div class="flex items-center gap-3 text-xs">
+        <span class="text-brand-gray">Chambers Docket</span>
+        <span class="text-brand-border font-bold">/</span>
+        <span class="font-semibold text-brand-navy">Appointments</span>
+      </div>
+
+      <div class="flex items-center gap-5">
+        <button class="relative p-1.5 rounded text-brand-gray hover:text-brand-navy transition-colors" title="Notifications">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+        </button>
+
+        <div class="h-4 w-px bg-brand-border"></div>
+
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-brand-navy text-brand-cream text-xs font-semibold flex items-center justify-center border border-brand-gold/40">
+            AM
+          </div>
+          <div class="text-left leading-tight hidden sm:block">
+            <div class="text-xs font-bold text-brand-navy">Adv. Ashutosh Minde</div>
+            <div class="text-[10px] text-brand-gray">High Court & Civil Chambers</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content Container -->
+    <div class="p-8 max-w-7xl mx-auto w-full space-y-6">
+
+      <!-- Header & Action Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-brand-border/60">
+        <div>
+          <h1 class="font-serif-title text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight">Appointments</h1>
+          <p class="text-xs sm:text-sm text-brand-gray mt-1">Manage your consultations and meetings.</p>
+        </div>
+
+        <button onclick="document.getElementById('new-appointment-modal').classList.remove('hidden')" class="inline-flex items-center justify-center gap-2 bg-brand-navy text-brand-cream px-4 py-2.5 rounded text-xs font-semibold shadow-sm hover:bg-brand-navy/90 hover:ring-1 hover:ring-brand-gold/50 transition-all">
+          <span class="material-symbols-outlined text-[18px] text-brand-gold">add</span>
+          <span>+ New Appointment</span>
+        </button>
+      </div>
+
+      <!-- Main Layout: Left Column (Tabs + List) & Right Column (Detail Drawer / Focused Item) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Column Left: Tabs & Appointments Feed (7 Cols) -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- 3 Simple Filter Tabs -->
+          <div class="flex items-center gap-2 border-b border-brand-border pb-1">
+            <button class="px-4 py-2 text-xs font-bold text-brand-navy border-b-2 border-brand-navy transition-colors flex items-center gap-2">
+              <span>Today</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-brand-navy/10 text-[10px] font-semibold">3</span>
+            </button>
+            <button class="px-4 py-2 text-xs font-medium text-brand-gray hover:text-brand-navy transition-colors flex items-center gap-2">
+              <span>Upcoming</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-brand-surfaceAlt text-brand-gray text-[10px]">2</span>
+            </button>
+            <button class="px-4 py-2 text-xs font-medium text-brand-gray hover:text-brand-navy transition-colors flex items-center gap-2">
+              <span>Past</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-brand-surfaceAlt text-brand-gray text-[10px]">24</span>
+            </button>
+          </div>
+
+          <!-- Section 1: TODAY (Selected / Highlighted View) -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-brand-gray uppercase tracking-wider px-1">
+              <span>Today • Tuesday, 12 September 2026</span>
+              <span class="text-brand-gold">3 Consultations Scheduled</span>
+            </div>
+
+            <!-- Card 1: 10:30 AM (ACTIVE / OPENED) -->
+            <div class="bg-brand-surface border-2 border-brand-navy/80 rounded-md p-4 shadow-sm relative overflow-hidden transition-all">
+              <div class="absolute left-0 top-0 bottom-0 w-1 bg-brand-gold"></div>
+              <div class="flex items-start justify-between gap-4">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-bold text-brand-navy tracking-tight">10:30 AM</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-medium bg-brand-surfaceAlt border border-brand-border text-brand-navy">
+                      Offline Consultation
+                    </span>
+                    <span class="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Active Focus</span>
+                  </div>
+                  <h3 class="font-serif-title text-base font-bold text-brand-navy">Rahul Patil</h3>
+                  <p class="text-xs text-brand-gray">Property Verification • Chamber No. 4</p>
+                </div>
+                <button class="text-xs font-semibold text-brand-navy bg-brand-surfaceAlt hover:bg-brand-border/60 px-3 py-1.5 rounded transition-colors">
+                  Viewing
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 2: 2:00 PM -->
+            <div class="bg-brand-surface border border-brand-border rounded-md p-4 shadow-sm hover:border-brand-navy/40 transition-all">
+              <div class="flex items-start justify-between gap-4">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-bold text-brand-navy tracking-tight">2:00 PM</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-medium bg-blue-50 border border-blue-100 text-blue-800">
+                      Online Consultation
+                    </span>
+                  </div>
+                  <h3 class="font-serif-title text-base font-bold text-brand-navy">Amit Shah</h3>
+                  <p class="text-xs text-brand-gray">Sale Deed Consultation • Secure Video Link</p>
+                </div>
+                <button class="text-xs font-medium text-brand-navy hover:text-brand-gold px-3 py-1.5 border border-brand-border rounded hover:bg-brand-surfaceAlt transition-colors">
+                  View
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 3: 4:30 PM -->
+            <div class="bg-brand-surface border border-brand-border rounded-md p-4 shadow-sm hover:border-brand-navy/40 transition-all">
+              <div class="flex items-start justify-between gap-4">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-bold text-brand-navy tracking-tight">4:30 PM</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-medium bg-brand-surfaceAlt border border-brand-border text-brand-navy">
+                      Offline Consultation
+                    </span>
+                  </div>
+                  <h3 class="font-serif-title text-base font-bold text-brand-navy">Sneha Kulkarni</h3>
+                  <p class="text-xs text-brand-gray">Partition Deed • Chamber No. 4</p>
+                </div>
+                <button class="text-xs font-medium text-brand-navy hover:text-brand-gold px-3 py-1.5 border border-brand-border rounded hover:bg-brand-surfaceAlt transition-colors">
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: UPCOMING APPOINTMENTS PREVIEW -->
+          <div class="pt-4 border-t border-brand-border/60 space-y-3">
+            <div class="text-[11px] font-semibold text-brand-gray uppercase tracking-wider px-1">
+              Upcoming Schedule (Chronological)
+            </div>
+
+            <div class="bg-brand-surface border border-brand-border rounded-md divide-y divide-brand-border/70 text-xs">
+              <div class="p-3.5 flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-brand-navy">Tomorrow • 10:30 AM</div>
+                  <div class="text-brand-gray mt-0.5">Rahul Patil — Property Verification (CTSO Follow-up)</div>
+                </div>
+                <span class="px-2 py-0.5 rounded text-[10px] font-medium bg-brand-surfaceAlt text-brand-gray border border-brand-border">Offline</span>
+              </div>
+              <div class="p-3.5 flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-brand-navy">13 September • 2:00 PM</div>
+                  <div class="text-brand-gray mt-0.5">Amit Shah — Sale Deed Consultation (Draft Review)</div>
+                </div>
+                <span class="px-2 py-0.5 rounded text-[10px] font-medium bg-blue-50 text-blue-800 border border-blue-100">Online</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: PAST APPOINTMENTS RECORD -->
+          <div class="pt-2 space-y-2">
+            <div class="text-[11px] font-semibold text-brand-gray uppercase tracking-wider px-1">
+              Recent Past Consultations
+            </div>
+            <div class="bg-brand-surface border border-brand-border rounded-md divide-y divide-brand-border/70 text-xs">
+              <div class="p-3 flex items-center justify-between">
+                <div>
+                  <span class="font-medium text-brand-navy">08 September</span> — Rahul Patil • Property Verification
+                </div>
+                <span class="text-[11px] text-emerald-800 font-medium bg-emerald-50 px-2 py-0.5 rounded">Completed</span>
+              </div>
+              <div class="p-3 flex items-center justify-between">
+                <div>
+                  <span class="font-medium text-brand-navy">07 September</span> — Amit Shah • Sale Deed Consultation
+                </div>
+                <span class="text-[11px] text-emerald-800 font-medium bg-emerald-50 px-2 py-0.5 rounded">Completed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column Right: Appointment Detail Card (5 Cols) -->
+        <div class="lg:col-span-5">
+          <div class="bg-brand-surface border border-brand-border rounded-md p-6 shadow-sm space-y-5 sticky top-24">
+            <div class="flex items-center justify-between border-b border-brand-border pb-3">
+              <div>
+                <span class="text-[10px] uppercase font-bold text-brand-gold tracking-wider">Matter Dossier</span>
+                <h2 class="font-serif-title text-lg font-bold text-brand-navy">Appointment Detail</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                Confirmed
+              </span>
+            </div>
+
+            <!-- Detail Grid -->
+            <div class="space-y-3.5 text-xs">
+              <div class="flex justify-between py-1 border-b border-brand-border/50">
+                <span class="text-brand-gray font-medium">Client</span>
+                <span class="font-bold text-brand-navy">Rahul Patil</span>
+              </div>
+
+              <div class="flex justify-between py-1 border-b border-brand-border/50">
+                <span class="text-brand-gray font-medium">Date</span>
+                <span class="font-semibold text-brand-navy">12 September 2026</span>
+              </div>
+
+              <div class="flex justify-between py-1 border-b border-brand-border/50">
+                <span class="text-brand-gray font-medium">Time</span>
+                <span class="font-semibold text-brand-navy">10:30 AM (45 Mins)</span>
+              </div>
+
+              <div class="flex justify-between py-1 border-b border-brand-border/50">
+                <span class="text-brand-gray font-medium">Purpose</span>
+                <span class="font-semibold text-brand-navy">Property Verification</span>
+              </div>
+
+              <div class="flex justify-between py-1 border-b border-brand-border/50">
+                <span class="text-brand-gray font-medium">Consultation Type</span>
+                <span class="font-semibold text-brand-navy flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[15px] text-brand-gold">apartment</span>
+                  Offline (Chamber No. 4)
+                </span>
+              </div>
+
+              <div class="py-1">
+                <span class="text-brand-gray font-medium block mb-1.5">Advocate & Client Notes</span>
+                <div class="p-3 bg-brand-surfaceAlt/80 border border-brand-border rounded text-brand-navy leading-relaxed text-[11px]">
+                  "Client wants to discuss property documents, specifically CTSO mutation verification and Ferfar 1422 notes."
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-2 border-t border-brand-border space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <button class="w-full bg-brand-navy text-brand-cream py-2 rounded text-xs font-semibold hover:bg-brand-navy/90 transition-colors">
+                  Confirm
+                </button>
+                <button class="w-full bg-brand-surface border border-brand-border text-brand-navy py-2 rounded text-xs font-semibold hover:bg-brand-surfaceAlt transition-colors">
+                  Reschedule
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button class="w-full bg-brand-surface border border-brand-border text-brand-navy py-2 rounded text-xs font-semibold hover:bg-brand-surfaceAlt transition-colors flex items-center justify-center gap-1.5">
+                  <span class="material-symbols-outlined text-[15px]">chat</span>
+                  Message Client
+                </button>
+                <button class="w-full bg-brand-surface border border-red-200 text-red-700 py-2 rounded text-xs font-semibold hover:bg-red-50 transition-colors">
+                  Cancel
+                </button>
+              </div>
+            </div>
+
+            <!-- Helper disclaimer -->
+            <p class="text-[10px] text-brand-gray text-center pt-1">
+              Synchronized with client portal notifications & SMS calendar alerts.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Simple New Appointment Modal (Hidden by Default, toggleable) -->
+  <div id="new-appointment-modal" class="hidden fixed inset-0 bg-brand-navy/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-brand-surface border border-brand-border rounded-md shadow-xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-brand-border pb-3">
+        <div>
+          <h3 class="font-serif-title text-lg font-bold text-brand-navy">Schedule New Appointment</h3>
+          <p class="text-[11px] text-brand-gray">Create an advocate consultation slot.</p>
+        </div>
+        <button onclick="document.getElementById('new-appointment-modal').classList.add('hidden')" class="text-brand-gray hover:text-brand-navy text-xl leading-none">
+          ✕
+        </button>
+      </div>
+
+      <form class="space-y-3 text-xs" onsubmit="event.preventDefault(); document.getElementById('new-appointment-modal').classList.add('hidden'); alert('Appointment scheduled successfully.');">
+        <div>
+          <label class="block font-semibold text-brand-navy mb-1">Client</label>
+          <select class="w-full border border-brand-border rounded px-3 py-2 bg-brand-cream text-brand-navy focus:outline-none focus:border-brand-navy">
+            <option>Rahul Patil (CL-1024)</option>
+            <option>Amit Shah (CL-1025)</option>
+            <option>Sneha Kulkarni (CL-1026)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-brand-navy mb-1">Date</label>
+            <input type="date" value="2026-09-14" class="w-full border border-brand-border rounded px-3 py-2 bg-brand-cream text-brand-navy focus:outline-none focus:border-brand-navy">
+          </div>
+          <div>
+            <label class="block font-semibold text-brand-navy mb-1">Time</label>
+            <input type="time" value="11:00" class="w-full border border-brand-border rounded px-3 py-2 bg-brand-cream text-brand-navy focus:outline-none focus:border-brand-navy">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-brand-navy mb-1">Purpose / Matter</label>
+          <input type="text" value="Property Verification & Title Search" placeholder="e.g. Sale Deed Discussion" class="w-full border border-brand-border rounded px-3 py-2 bg-brand-cream text-brand-navy focus:outline-none focus:border-brand-navy">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-brand-navy mb-1">Consultation Type</label>
+          <div class="grid grid-cols-2 gap-3 pt-0.5">
+            <label class="flex items-center gap-2 p-2 border border-brand-navy bg-brand-surfaceAlt/60 rounded cursor-pointer">
+              <input type="radio" name="ctype" checked class="text-brand-navy accent-brand-navy">
+              <span class="font-medium text-brand-navy">Offline (Chambers)</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 border border-brand-border rounded cursor-pointer hover:bg-brand-surfaceAlt/40">
+              <input type="radio" name="ctype" class="text-brand-navy accent-brand-navy">
+              <span class="font-medium text-brand-navy">Online (Video)</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-brand-navy mb-1">Consultation Notes (Optional)</label>
+          <textarea rows="2" placeholder="Brief context or documents required from client..." class="w-full border border-brand-border rounded px-3 py-2 bg-brand-cream text-brand-navy focus:outline-none focus:border-brand-navy"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-brand-border flex items-center justify-end gap-2">
+          <button type="button" onclick="document.getElementById('new-appointment-modal').classList.add('hidden')" class="px-4 py-2 border border-brand-border rounded text-xs font-medium text-brand-gray hover:text-brand-navy hover:bg-brand-surfaceAlt transition-colors">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 bg-brand-navy text-brand-cream rounded text-xs font-semibold hover:bg-brand-navy/90 transition-colors">
+            Schedule Appointment
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>
