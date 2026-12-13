@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Cases - LawConnect (Digital Legal Office)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/styles.css') }}"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#1B2A41",
+              secondary: "#FAF8F4",
+              tertiary: "#B08D57",
+              neutralGray: "#777779",
+              surface: "#FFFFFF",
+              borderSubtle: "#EAE6DF",
+              badgeBg: "#F3EFEA",
+            },
+            fontFamily: {
+              serif: ['"Source Serif 4"', "Georgia", "serif"],
+              sans: [
+                '"Plus Jakarta Sans"',
+                "system-ui",
+                "-apple-system",
+                "sans-serif",
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #faf8f4;
+        color: #1b2a41;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 350,
+          "GRAD" 0,
+          "opsz" 22;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col antialiased">
+    <div class="flex min-h-screen w-full">
+      <!-- LEFT SIDEBAR -->
+      <aside
+        class="w-64 bg-white border-r border-[#EAE6DF] flex flex-col justify-between p-6 shrink-0 hidden md:flex"
+      >
+        <div>
+          <!-- Brand Logo & Chamber Name -->
+          <div class="flex items-center gap-3 mb-10">
+            <div
+              class="w-10 h-10 bg-primary text-secondary rounded flex items-center justify-center font-serif text-xl font-bold tracking-tight shadow-sm"
+            >
+              L
+            </div>
+            <div>
+              <span
+                class="font-serif text-lg font-bold tracking-tight text-primary block leading-none"
+                >LawConnect</span
+              >
+              <span
+                class="text-[10px] tracking-wider uppercase text-neutralGray font-semibold block mt-1"
+                >Client Portal</span
+              >
+            </div>
+          </div>
+
+          <!-- Navigation Menu -->
+          <nav class="space-y-1.5">
+            <a
+              href="{{ url_for('client.dashboard') }}"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-neutralGray hover:text-primary hover:bg-[#FAF8F4] text-sm font-medium transition-colors"
+            >
+              <span class="material-symbols-outlined text-[20px]">home</span>
+              Home
+            </a>
+            <!-- Active Nav Item -->
+            <a
+              href="{{ url_for('client.cases') }}"
+              class="flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-[#FAF8F4] text-primary text-sm font-semibold transition-colors border border-borderSubtle/60"
+            >
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[20px] text-primary"
+                  >folder_open</span
+                >
+                My Cases
+              </div>
+              <span
+                class="text-xs bg-white text-primary border border-borderSubtle px-2 py-0.5 rounded-full font-semibold"
+                >3</span
+              >
+            </a>
+            <a
+              href="{{ url_for('client.documents') }}"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-neutralGray hover:text-primary hover:bg-[#FAF8F4] text-sm font-medium transition-colors"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >description</span
+              >
+              Documents
+            </a>
+            <a
+              href="{{ url_for('client.appointments') }}"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-neutralGray hover:text-primary hover:bg-[#FAF8F4] text-sm font-medium transition-colors"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >calendar_today</span
+              >
+              Appointments
+            </a>
+
+            <!-- Divider -->
+            <div class="py-4">
+              <div class="h-px bg-borderSubtle"></div>
+            </div>
+
+            <a
+              href="{{ url_for('client.messages') }}"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-neutralGray hover:text-primary hover:bg-[#FAF8F4] text-sm font-medium transition-colors"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >chat_bubble_outline</span
+              >
+              Messages
+            </a>
+            <a
+              href="{{ url_for('client.payments') }}"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-neutralGray hover:text-primary hover:bg-[#FAF8F4] text-sm font-medium transition-colors"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >account_balance_wallet</span
+              >
+              Payments
+            </a>
+            <a
+              href="#"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-neutralGray hover:text-primary hover:bg-[#FAF8F4] text-sm font-medium transition-colors"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >person_outline</span
+              >
+              Profile
+            </a>
+          </nav>
+        </div>
+
+        <!-- Bottom Logout -->
+        <div>
+          <a
+            href="{{ url_for('client.login') }}"
+            class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-neutralGray hover:text-primary text-sm font-medium transition-colors"
+          >
+            <span class="material-symbols-outlined text-[20px]">logout</span>
+            Logout
+          </a>
+        </div>
+      </aside>
+
+      <!-- MAIN WRAPPER -->
+      <div class="flex-1 flex flex-col min-w-0">
+        <!-- TOP HEADER -->
+        <header
+          class="h-18 bg-white border-b border-borderSubtle px-6 md:px-10 py-4 flex items-center justify-between sticky top-0 z-10"
+        >
+          <div class="flex items-center gap-4">
+            <!-- Mobile Menu Toggle Button -->
+            <button class="md:hidden text-neutralGray hover:text-primary p-1">
+              <span class="material-symbols-outlined">menu</span>
+            </button>
+            <div class="md:hidden flex items-center gap-2">
+              <div
+                class="w-8 h-8 bg-primary text-secondary rounded flex items-center justify-center font-serif text-base font-bold"
+              >
+                L
+              </div>
+              <span class="font-serif text-base font-bold text-primary"
+                >LawConnect</span
+              >
+            </div>
+            <div
+              class="hidden md:flex items-center gap-2 text-xs text-neutralGray"
+            >
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              <span
+                >Chambers of Adv. Ashutosh Minde </span
+              >
+            </div>
+          </div>
+
+          <div class="flex items-center gap-6">
+            <button
+              class="relative text-neutralGray hover:text-primary transition-colors p-1"
+              aria-label="Notifications"
+            >
+              <span class="material-symbols-outlined text-[22px]"
+                >notifications</span
+              >
+              <span
+                class="absolute top-1 right-1 w-2 h-2 bg-tertiary rounded-full"
+              ></span>
+            </button>
+
+            <div class="h-6 w-px bg-borderSubtle hidden sm:block"></div>
+
+            <div class="flex items-center gap-3">
+              <div class="text-right hidden sm:block">
+                <div class="text-sm font-semibold text-primary leading-snug">
+                  Rahul Patil
+                </div>
+                <div class="text-[11px] text-neutralGray leading-none">
+                  Client ID: P-204
+                </div>
+              </div>
+              <div
+                class="w-9 h-9 rounded-full bg-primary text-secondary flex items-center justify-center text-xs font-semibold tracking-wider"
+              >
+                RP
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="flex-1 p-6 md:p-10 max-w-6xl w-full mx-auto">
+          <!-- Page Title & Header -->
+          <div class="mb-8">
+            <h1
+              class="font-serif text-3xl md:text-4xl text-primary font-normal tracking-tight"
+            >
+              My Cases
+            </h1>
+            <p class="text-neutralGray text-sm md:text-base mt-1">
+              View and track your legal matters.
+            </p>
+          </div>
+
+          <!-- Search & Simple Filter Bar -->
+          <div
+            class="bg-white border border-borderSubtle rounded-xl p-4 md:p-5 mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 shadow-sm"
+          >
+            <!-- Search field -->
+            <div class="relative flex-1 max-w-md">
+              <span
+                class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-neutralGray text-[20px]"
+                >search</span
+              >
+              <input
+                type="text"
+                placeholder="Search by case ID or matter"
+                class="w-full bg-[#FAF8F4] border border-borderSubtle rounded-lg pl-10 pr-4 py-2.5 text-sm text-primary placeholder-neutralGray focus:outline-none focus:border-tertiary focus:bg-white transition-colors"
+              />
+            </div>
+
+            <!-- Small Filter tabs -->
+            <div
+              class="flex items-center gap-1.5 p-1 bg-[#FAF8F4] border border-borderSubtle rounded-lg self-start md:self-auto"
+            >
+              <button
+                class="px-4 py-1.5 rounded-md text-xs font-semibold bg-white text-primary shadow-xs border border-borderSubtle/60"
+              >
+                All (3)
+              </button>
+              <button
+                class="px-4 py-1.5 rounded-md text-xs font-medium text-neutralGray hover:text-primary transition-colors"
+              >
+                Active (2)
+              </button>
+              <button
+                class="px-4 py-1.5 rounded-md text-xs font-medium text-neutralGray hover:text-primary transition-colors"
+              >
+                Completed (1)
+              </button>
+            </div>
+          </div>
+
+          <!-- CASE LIST CARDS -->
+          <div class="space-y-4">
+            <!-- CARD 1: Property Verification -->
+            <div
+              class="bg-white border border-borderSubtle rounded-xl p-6 hover:border-tertiary/60 transition-all shadow-sm"
+            >
+              <div
+                class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-borderSubtle/80"
+              >
+                <div>
+                  <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
+                    <h2 class="font-serif text-xl font-bold text-primary">
+                      Property Verification
+                    </h2>
+                    <span
+                      class="text-xs px-2.5 py-0.5 rounded-md bg-[#FAF8F4] text-neutralGray border border-borderSubtle font-mono font-medium"
+                      >Case ID: P-204</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-2 text-xs text-neutralGray">
+                    <span
+                      >Assigned Advocate:
+                      <strong class="font-medium text-primary"
+                        >Adv. Ashutosh Minde</strong
+                      ></span
+                    >
+                    <span>&bull;</span>
+                    <span>Chandrashree Complex, Chakan–Shikrapur Road, Chakan, Taluka Khed, Pune</span>
+                  </div>
+                </div>
+
+                <!-- Status Badge & CTA -->
+                <div class="flex items-center gap-4">
+                  <div class="text-right">
+                    <div
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#F6F1E9] text-tertiary border border-tertiary/20"
+                    >
+                      <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                      Verification Started
+                    </div>
+                    <div class="text-[11px] text-neutralGray mt-1">
+                      Last Updated:
+                      <span class="font-medium text-primary">Today</span>
+                    </div>
+                  </div>
+                  <a
+                    href="{{ url_for('client.case_details', case_id='P-204') }}"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary hover:bg-[#131F31] text-secondary text-sm font-semibold transition-all shadow-sm"
+                  >
+                    <span>View Case</span>
+                    <span class="material-symbols-outlined text-[18px]"
+                      >chevron_right</span
+                    >
+                  </a>
+                </div>
+              </div>
+
+              <!-- Mini Summary / Key Note -->
+              <div
+                class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-neutralGray gap-2"
+              >
+                <div class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-[16px] text-tertiary"
+                    >info</span
+                  >
+                  <span
+                    >Current Phase:
+                    <strong>Survey No. 48/2A Haveli Taluka title search</strong>
+                    in progress with Sub-Registrar.</span
+                  >
+                </div>
+                <div class="text-tertiary font-medium">
+                  2 documents requested by office
+                </div>
+              </div>
+            </div>
+
+            <!-- CARD 2: Sale Deed -->
+            <div
+              class="bg-white border border-borderSubtle rounded-xl p-6 hover:border-tertiary/60 transition-all shadow-sm"
+            >
+              <div
+                class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-borderSubtle/80"
+              >
+                <div>
+                  <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
+                    <h2 class="font-serif text-xl font-bold text-primary">
+                      Sale Deed
+                    </h2>
+                    <span
+                      class="text-xs px-2.5 py-0.5 rounded-md bg-[#FAF8F4] text-neutralGray border border-borderSubtle font-mono font-medium"
+                      >Case ID: P-205</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-2 text-xs text-neutralGray">
+                    <span
+                      >Assigned Advocate:
+                      <strong class="font-medium text-primary"
+                        >Adv. Ashutosh Minde</strong
+                      ></span
+                    >
+                    <span>&bull;</span>
+                    <span>Chandrashree Complex, Chakan–Shikrapur Road, Chakan, Taluka Khed, Pune</span>
+                  </div>
+                </div>
+
+                <!-- Status Badge & CTA -->
+                <div class="flex items-center gap-4">
+                  <div class="text-right">
+                    <div
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#FAF8F4] text-primary border border-borderSubtle"
+                    >
+                      <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      Draft Ready
+                    </div>
+                    <div class="text-[11px] text-neutralGray mt-1">
+                      Last Updated:
+                      <span class="font-medium text-primary">Yesterday</span>
+                    </div>
+                  </div>
+                  <a
+                    href="{{ url_for('client.case_details', case_id='P-205') }}"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary hover:bg-[#131F31] text-secondary text-sm font-semibold transition-all shadow-sm"
+                  >
+                    <span>View Case</span>
+                    <span class="material-symbols-outlined text-[18px]"
+                      >chevron_right</span
+                    >
+                  </a>
+                </div>
+              </div>
+
+              <!-- Mini Summary / Key Note -->
+              <div
+                class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-neutralGray gap-2"
+              >
+                <div class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-[16px] text-primary"
+                    >description</span
+                  >
+                  <span
+                    >Sale deed draft has been finalized by advocate and verified
+                    for legal compliance.</span
+                  >
+                </div>
+                <div class="text-primary font-medium">
+                  Ready for client review
+                </div>
+              </div>
+            </div>
+
+            <!-- CARD 3: Gift Deed -->
+            <div
+              class="bg-white border border-borderSubtle rounded-xl p-6 hover:border-tertiary/60 transition-all shadow-sm opacity-95"
+            >
+              <div
+                class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-borderSubtle/80"
+              >
+                <div>
+                  <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
+                    <h2 class="font-serif text-xl font-bold text-primary">
+                      Gift Deed
+                    </h2>
+                    <span
+                      class="text-xs px-2.5 py-0.5 rounded-md bg-[#FAF8F4] text-neutralGray border border-borderSubtle font-mono font-medium"
+                      >Case ID: P-206</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-2 text-xs text-neutralGray">
+                    <span
+                      >Assigned Advocate:
+                      <strong class="font-medium text-primary"
+                        >Adv. Ashutosh Minde</strong
+                      ></span
+                    >
+                    <span>&bull;</span>
+                    <span>Chandrashree Complex, Chakan–Shikrapur Road, Chakan, Taluka Khed, Pune</span>
+                  </div>
+                </div>
+
+                <!-- Status Badge & CTA -->
+                <div class="flex items-center gap-4">
+                  <div class="text-right">
+                    <div
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#F2F1F0] text-neutralGray border border-borderSubtle"
+                    >
+                      <span class="material-symbols-outlined text-[14px]"
+                        >check</span
+                      >
+                      Completed
+                    </div>
+                    <div class="text-[11px] text-neutralGray mt-1">
+                      Last Updated:
+                      <span class="font-medium text-primary">5 Sept 2026</span>
+                    </div>
+                  </div>
+                  <a
+                    href="{{ url_for('client.case_details', case_id='P-206') }}"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-borderSubtle bg-white hover:bg-[#FAF8F4] text-primary text-sm font-semibold transition-all"
+                  >
+                    <span>View Case</span>
+                    <span class="material-symbols-outlined text-[18px]"
+                      >chevron_right</span
+                    >
+                  </a>
+                </div>
+              </div>
+
+              <!-- Mini Summary / Key Note -->
+              <div
+                class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-neutralGray gap-2"
+              >
+                <div class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-[16px] text-neutralGray"
+                    >task_alt</span
+                  >
+                  <span
+                    >Registration completed at Sub-Registrar Office Pune. Signed
+                    certified copy archived.</span
+                  >
+                </div>
+                <div class="text-neutralGray font-medium">
+                  Matter archived & closed
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- REASSURANCE & PRIVACY FOOTNOTE -->
+          <div
+            class="mt-12 p-5 bg-[#FAF8F4] border border-borderSubtle rounded-xl flex items-center justify-between gap-4 text-xs text-neutralGray"
+          >
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px] text-primary"
+                >shield</span
+              >
+              <span
+                >All matter records and uploaded files are protected under
+                Section 126 of the Indian Evidence Act (Attorney-Client
+                Privilege) and 256-bit SSL encryption.</span
+              >
+            </div>
+            <a
+              href="{{ url_for('client.messages') }}"
+              class="text-primary hover:underline font-semibold shrink-0"
+              >Need Help? Contact Office</a
+            >
+          </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer
+          class="mt-auto border-t border-borderSubtle bg-white py-6 px-6 md:px-10 text-center text-xs text-neutralGray"
+        >
+          <p class="leading-relaxed">
+            &copy; 2024 LawConnect &bull; Chambers of Adv. Ashutosh Minde &bull;
+            Enrolment No: MAH/0000/2012<br />
+            Bar Council of India Rule 36 compliant. Privileged and confidential
+            client communication portal.
+          </p>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,352 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Client Portal Login | Adv. Sthirata Law Chambers</title>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;family=Source+Sans+3:ital,wght@0,200..900;1,200..900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="{{ url_for('static', filename='css/styles.css') }}"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-low": "#f5f3f5",
+              "tertiary-container": "#3b2600",
+              "on-surface": "#1b1b1d",
+              "surface-container-high": "#eae7ea",
+              "on-primary-container": "#8291ad",
+              "on-background": "#1b1b1d",
+              "inverse-on-surface": "#f2f0f2",
+              "error-container": "#ffdad6",
+              "primary-container": "#1b2a41",
+              "surface-container-lowest": "#ffffff",
+              "inverse-surface": "#303032",
+              "primary-fixed": "#d5e3ff",
+              "secondary-fixed-dim": "#c8c6c3",
+              "on-surface-variant": "#44474d",
+              "surface-tint": "#505f79",
+              "on-secondary-fixed-variant": "#474744",
+              "on-tertiary-fixed": "#281800",
+              "on-tertiary": "#ffffff",
+              tertiary: "#201300",
+              surface: "#fbf9fb",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#ffdeae",
+              "on-primary-fixed-variant": "#394760",
+              "surface-container-highest": "#e4e2e4",
+              "primary-fixed-dim": "#b8c7e5",
+              "on-primary-fixed": "#0c1c32",
+              primary: "#05152b",
+              outline: "#75777e",
+              "secondary-container": "#e1dfdc",
+              background: "#fbf9fb",
+              "on-tertiary-fixed-variant": "#5d4213",
+              "on-secondary-container": "#636360",
+              error: "#ba1a1a",
+              "on-secondary": "#ffffff",
+              "surface-variant": "#e4e2e4",
+              secondary: "#5e5e5c",
+              "inverse-primary": "#b8c7e5",
+              "on-error-container": "#93000a",
+              "surface-bright": "#fbf9fb",
+              "secondary-fixed": "#e4e2de",
+              "on-secondary-fixed": "#1b1c1a",
+              "tertiary-fixed-dim": "#e8c086",
+              "surface-dim": "#dbd9dc",
+              "on-tertiary-container": "#ae8b55",
+              "outline-variant": "#c5c6ce",
+              "surface-container": "#efedef",
+              "on-error": "#ffffff",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              "container-max": "1200px",
+              unit: "8px",
+              "margin-mobile": "20px",
+              gutter: "24px",
+              "margin-desktop": "64px",
+              "section-gap": "80px",
+            },
+            fontFamily: {
+              "headline-lg": ["Source Serif 4"],
+              "headline-xl": ["Source Serif 4"],
+              caption: ["Source Sans 3"],
+              "body-lg": ["Source Sans 3"],
+              "headline-md": ["Source Serif 4"],
+              "label-caps": ["Source Sans 3"],
+              "headline-lg-mobile": ["Source Serif 4"],
+              "body-md": ["Source Sans 3"],
+            },
+            fontSize: {
+              "headline-lg": [
+                "32px",
+                { lineHeight: "40px", fontWeight: "600" },
+              ],
+              "headline-xl": [
+                "48px",
+                {
+                  lineHeight: "60px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              caption: ["12px", { lineHeight: "16px", fontWeight: "400" }],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+              "label-caps": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.1em",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg-mobile": [
+                "28px",
+                { lineHeight: "36px", fontWeight: "600" },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #faf8f4; /* Warm Cream background as per Style Guidance */
+        color: #1b2a41; /* Navy text */
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .bento-card {
+        background: #ffffff;
+        border: 1px solid rgba(176, 141, 87, 0.2); /* Muted Gold at 20% opacity */
+      }
+      .accent-top {
+        border-top: 2px solid #b08d57; /* Gold-Leaf top border */
+      }
+      input:focus {
+        outline: none;
+        border-color: #1b2a41 !important;
+        ring: 0;
+      }
+    </style>
+  </head>
+  <body
+    class="flex flex-col min-h-screen font-body-md text-body-md selection:bg-primary-fixed selection:text-on-primary-fixed"
+  >
+    <!-- Top Navigation Header (Suppressed as per rules: Transactional screens exclude full Nav) -->
+    <header
+      class="w-full top-0 sticky border-b border-outline-variant/20 bg-surface/95 backdrop-blur-sm z-50"
+    >
+      <div
+        class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-4"
+      >
+        <a
+          href="{{ url_for('public.home') }}"
+          class="font-headline-md text-headline-md text-primary italic tracking-tight"
+          >Adv. Ashutosh Vasantrao Minde</a
+        >
+        <div class="flex items-center gap-4">
+          <span
+            class="material-symbols-outlined text-primary cursor-pointer"
+            data-icon="language"
+            >language</span
+          >
+        </div>
+      </div>
+    </header>
+    <main
+      class="flex-grow flex items-center justify-center px-margin-mobile md:px-0 py-section-gap"
+    >
+      <div class="relative w-full max-w-md">
+        <!-- Atmospheric micro-interaction element: subtle glow -->
+        <div
+          class="absolute -top-20 -left-20 w-64 h-64 bg-primary-fixed/20 rounded-full blur-3xl opacity-50"
+        ></div>
+        <div
+          class="absolute -bottom-20 -right-20 w-64 h-64 bg-tertiary-fixed/20 rounded-full blur-3xl opacity-50"
+        ></div>
+        <!-- Main Login Card -->
+        <div
+          class="bento-card accent-top relative p-8 md:p-12 shadow-sm flex flex-col items-center"
+        >
+          <!-- Branding & Security Icon -->
+          <div class="mb-8 text-center">
+            <div
+              class="w-16 h-16 bg-surface-container-low rounded-full flex items-center justify-center mb-6 mx-auto"
+            >
+              <span
+                class="material-symbols-outlined text-primary text-3xl"
+                data-icon="lock"
+                style="font-variation-settings: &quot;FILL&quot; 1"
+                >lock</span
+              >
+            </div>
+            <h1 class="font-headline-md text-headline-md text-primary mb-2">
+              Client Portal
+            </h1>
+            <p class="text-secondary font-body-md">
+              Verify your identity to access legal documents and case status.
+            </p>
+          </div>
+          <!-- Login Form -->
+          <form class="w-full space-y-6" onsubmit="event.preventDefault()">
+            <div class="space-y-2">
+              <label
+                class="font-label-caps text-label-caps text-on-surface-variant block uppercase tracking-widest"
+                for="phone"
+                >Registered Phone Number</label
+              >
+              <div class="relative">
+                <span
+                  class="absolute left-4 top-1/2 -translate-y-1/2 text-secondary font-medium"
+                  >+91</span
+                >
+                <input
+                  class="w-full pl-14 pr-4 py-4 bg-white border border-outline-variant rounded-lg text-body-lg focus:border-primary transition-all duration-300"
+                  id="phone"
+                  name="phone"
+                  placeholder="98765 43210"
+                  required=""
+                  type="tel"
+                />
+              </div>
+            </div>
+            <button
+              class="w-full py-4 px-6 bg-primary text-on-primary font-bold rounded-lg hover:bg-primary-container transition-all duration-300 transform active:scale-[0.98]"
+              type="submit"
+            >
+              Send OTP
+            </button>
+            <div
+              class="flex items-center justify-center gap-2 text-on-surface-variant py-2"
+            >
+              <span
+                class="material-symbols-outlined text-sm"
+                data-icon="verified_user"
+                >verified_user</span
+              >
+              <span class="font-caption text-caption uppercase tracking-wider"
+                >Secure OTP login - no passwords needed.</span
+              >
+            </div>
+          </form>
+          <!-- Help Link -->
+          <div
+            class="mt-12 pt-8 border-t border-outline-variant/30 w-full flex flex-col items-center gap-4"
+          >
+            <p class="font-body-md text-secondary">
+              Having trouble logging in?
+            </p>
+            <a
+              class="flex items-center gap-2 text-primary font-bold hover:text-on-primary-fixed-variant transition-colors"
+              href="#"
+            >
+              <span class="material-symbols-outlined" data-icon="chat"
+                >chat</span
+              >
+              <span>Support via WhatsApp</span>
+            </a>
+          </div>
+        </div>
+        <!-- Regulatory/Compliance Footer (Inside centered layout) -->
+        <div class="mt-8 text-center px-4">
+          <p
+            class="font-caption text-caption text-secondary/60 leading-relaxed"
+          >
+            This portal is intended for registered clients of Adv. Sthirata Law
+            Chambers. <br />
+            In compliance with Bar Council of India Rule 36.
+          </p>
+        </div>
+      </div>
+    </main>
+    <!-- Footer (The Anchor) -->
+    <footer
+      class="w-full py-12 px-margin-desktop bg-surface-container-highest border-t border-outline-variant/30"
+    >
+      <div
+        class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-6"
+      >
+        <div class="text-secondary font-body-md text-center md:text-left">
+          © 2024 Adv. Chambers | Enrolment No: MAH/0000/2024.
+        </div>
+        <div class="flex gap-8">
+          <a
+            class="font-label-caps text-label-caps text-secondary hover:text-primary transition-colors"
+            href="#"
+            >Privacy Policy</a
+          >
+          <a
+            class="font-label-caps text-label-caps text-secondary hover:text-primary transition-colors"
+            href="#"
+            >Disclaimer</a
+          >
+          <a
+            class="font-label-caps text-label-caps text-secondary hover:text-primary transition-colors"
+            href="#"
+            >Terms of Service</a
+          >
+        </div>
+      </div>
+    </footer>
+    <!-- Interactive Layer: Input Formatting and Submit Feedback -->
+    <script>
+      const phoneInput = document.getElementById("phone");
+
+      // Simple visual validation/formatting
+      phoneInput.addEventListener("input", (e) => {
+        let val = e.target.value.replace(/\D/g, "");
+        if (val.length > 10) val = val.slice(0, 10);
+        e.target.value = val;
+      });
+
+      // Form Submission visual micro-interaction
+      document.querySelector("form").addEventListener("submit", (e) => {
+        const btn = e.target.querySelector("button");
+        const originalText = btn.innerText;
+        btn.disabled = true;
+        btn.innerHTML =
+          '<span class="flex items-center justify-center gap-2"><svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Sending OTP...</span>';
+
+        setTimeout(() => {
+          alert("OTP sent successfully to the registered number.");
+          btn.disabled = false;
+          btn.innerText = originalText;
+          window.location.href = "{{ url_for('client.dashboard') }}";
+        }, 1500);
+      });
+    </script>
+  </body>
+</html>

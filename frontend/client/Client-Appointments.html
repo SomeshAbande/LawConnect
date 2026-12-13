@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-surface": "#303032", "on-surface": "#1b1b1d", "error-container": "#ffdad6", "on-secondary": "#ffffff", "error": "#ba1a1a", "on-tertiary-fixed": "#281800", "on-secondary-fixed": "#1b1c1a", "tertiary-fixed-dim": "#e8c086", "primary-container": "#1b2a41", "on-error": "#ffffff", "on-surface-variant": "#44474d", "surface": "#fbf9fb", "surface-tint": "#505f79", "on-error-container": "#93000a", "on-background": "#1b1b1d", "surface-container": "#efedef", "background": "#fbf9fb", "on-primary-container": "#8291ad", "outline": "#75777e", "surface-bright": "#fbf9fb", "on-secondary-container": "#636360", "primary-fixed": "#d5e3ff", "on-primary": "#ffffff", "tertiary": "#201300", "secondary": "#5e5e5c", "surface-container-high": "#eae7ea", "inverse-on-surface": "#f2f0f2", "surface-container-highest": "#e4e2e4", "inverse-primary": "#b8c7e5", "secondary-fixed-dim": "#c8c6c3", "on-tertiary-fixed-variant": "#5d4213", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#b8c7e5", "primary": "#05152b", "tertiary-fixed": "#ffdeae", "surface-container-low": "#f5f3f5", "secondary-container": "#e1dfdc", "surface-dim": "#dbd9dc", "on-primary-fixed": "#0c1c32", "on-tertiary": "#ffffff", "tertiary-container": "#3b2600", "on-primary-fixed-variant": "#394760", "outline-variant": "#c5c6ce", "surface-variant": "#e4e2e4", "on-tertiary-container": "#ae8b55", "secondary-fixed": "#e4e2de", "on-secondary-fixed-variant": "#474744" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "gutter": "24px", "margin-mobile": "20px", "container-max": "1200px", "margin-desktop": "64px", "section-gap": "80px", "unit": "8px" }, "fontFamily": { "caption": [ "\"Source Sans 3\"" ], "body-lg": [ "\"Source Sans 3\"" ], "headline-md": [ "\"Source Serif 4\"" ], "headline-lg": [ "\"Source Serif 4\"" ], "headline-xl": [ "\"Source Serif 4\"" ], "headline-lg-mobile": [ "\"Source Serif 4\"" ], "body-md": [ "\"Source Sans 3\"" ], "label-caps": [ "\"Source Sans 3\"" ] }, "fontSize": { "caption": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ], "body-lg": [ "18px", { "lineHeight": "28px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "600" } ], "headline-xl": [ "48px", { "lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "headline-lg-mobile": [ "28px", { "lineHeight": "36px", "fontWeight": "600" } ], "body-md": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "label-caps": [ "14px", { "lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "700" } ] } } } }</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen"><aside class="fixed left-0 top-0 h-screen w-[260px] bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 overflow-y-auto"><div class="p-6 flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-headline-md text-headline-md">L</div><div class="flex flex-col"><span class="font-headline-md text-headline-md tracking-tight text-primary leading-tight">LawConnect</span><span class="font-caption text-caption uppercase tracking-wider text-on-tertiary-container font-semibold">Client Portal</span></div></div><nav class="flex flex-col gap-1 px-4 mt-2" data-active-classes="bg-primary-container text-on-primary font-semibold"><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" data-path="home" href="{{ url_for('client.dashboard') }}"><span class="material-symbols-outlined text-[20px]">home</span><span>Home</span></a><a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" data-path="my-cases" href="{{ url_for('client.cases') }}"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">folder</span><span>My Cases</span></div><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed text-caption font-caption font-semibold">3</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" data-path="documents" href="{{ url_for('client.documents') }}"><span class="material-symbols-outlined text-[20px]">description</span><span>Documents</span></a><a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors bg-primary-container text-on-primary font-semibold" data-path="appointments" href="{{ url_for('client.appointments') }}"><span class="material-symbols-outlined text-[20px]">calendar_today</span><span>Appointments</span></a><div class="my-3 h-[1px] bg-outline-variant/30 mx-2"></div><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" data-path="messages" href="{{ url_for('client.messages') }}"><span class="material-symbols-outlined text-[20px]">chat_bubble</span><span>Messages</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" data-path="payments" href="{{ url_for('client.payments') }}"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span>Payments</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" data-path="profile" href="#"><span class="material-symbols-outlined text-[20px]">person</span><span>Profile</span></a></nav></div><div class="p-4"><div class="h-[1px] bg-outline-variant/30 mb-3 mx-2"></div><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors font-body-md text-body-md" data-path="logout" href="{{ url_for('client.login') }}"><span class="material-symbols-outlined text-[20px]">logout</span><span>Logout</span></a></div></aside><div class="pl-[260px] flex flex-col min-h-screen"><header class="fixed top-0 left-[260px] right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-8 flex items-center justify-between"><div class="flex items-center gap-2 text-on-surface-variant font-caption text-caption"><span class="inline-block w-2 h-2 rounded-full bg-[#2F4858]"></span><span class="font-medium text-on-surface">Chambers of Adv. Ashutosh Minde</span><span class="text-outline-variant">•</span><span></span></div><div class="flex items-center gap-4"><div class="relative flex items-center justify-center cursor-pointer p-1 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-on-tertiary-container"></span></div><div class="h-4 w-[1px] bg-outline-variant/40"></div><div class="flex items-center gap-3"><div class="flex flex-col text-right"><span class="font-semibold font-body-md text-caption text-on-surface leading-tight">Rahul Patil</span><span class="font-caption text-caption text-on-surface-variant">Client ID: P-204</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-caption text-caption font-bold">RP</div></div></div></header><main class="flex-1 pt-16 bg-surface px-8 py-8"><div class="max-w-container-max mx-auto"><div class="flex flex-col w-full">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-on-tertiary-container">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+<span class="font-label-caps text-caption uppercase tracking-wider font-semibold">Chamber Engagements</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-primary tracking-tight">Appointments</h1>
+<p class="font-body-lg text-body-md text-on-surface-variant max-w-2xl">
+        View your upcoming and previous consultations. Privileged consultations are strictly scheduled to ensure undisturbed legal review.
+      </p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-5 py-3 rounded-lg bg-primary-container text-on-primary font-body-md text-body-md font-semibold hover:bg-primary transition-all shadow-sm active:scale-[0.99]" id="requestBtn">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Request Consultation</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-3 mb-8 bg-surface-container-low px-4 rounded-xl">
+<div class="flex items-center gap-2">
+<button class="tab-btn active px-4 py-2 rounded-lg bg-surface-container-lowest text-primary font-body-md text-body-md font-semibold shadow-sm flex items-center gap-2 transition-all" id="tabUpcoming" onclick="switchTab('upcoming')">
+<span>Upcoming</span>
+<span class="w-5 h-5 rounded-full bg-primary-container text-on-primary font-caption text-caption flex items-center justify-center font-bold">2</span>
+</button>
+<button class="tab-btn px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface font-body-md text-body-md font-medium flex items-center gap-2 transition-all" id="tabPrevious" onclick="switchTab('previous')">
+<span>Previous</span>
+<span class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-fixed font-caption text-caption flex items-center justify-center font-medium">2</span>
+</button>
+</div>
+<div class="flex items-center gap-4 text-caption font-caption text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+        Confirmed Booking
+      </span>
+<span class="text-outline-variant">•</span>
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-surface-tint">schedule</span>
+        Indian Standard Time (IST)
+      </span>
+</div>
+</div>
+<div class="flex flex-col gap-8" id="upcomingSection">
+<div class="relative bg-surface-container-lowest rounded-xl shadow-sm p-7 sm:p-9 overflow-hidden flex flex-col gap-6">
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-on-tertiary-container via-tertiary-fixed-dim to-on-tertiary-container"></div>
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 rounded-full bg-primary-container text-on-primary font-label-caps text-caption font-bold tracking-wider uppercase flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+            Confirmed
+          </span>
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-caption text-caption font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">timelapse</span>
+            In 3 Days
+          </span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-caption text-caption">
+<span class="font-semibold text-on-surface">Docket:</span>
+<span>CV-2026-P204</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<div class="lg:col-span-8 flex flex-col gap-4">
+<div class="flex flex-col gap-1">
+<span class="font-caption text-caption uppercase tracking-wider text-on-tertiary-container font-semibold">Scheduled Proceeding</span>
+<h2 class="font-headline-lg text-headline-lg text-primary leading-snug">Property Verification Consultation (Case P-204)</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+<div class="flex items-start gap-3.5 p-4 rounded-xl bg-surface-container-low">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[22px]">calendar_month</span>
+</div>
+<div class="flex flex-col">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Date &amp; Time</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">15 September 2026</span>
+<span class="font-caption text-caption text-on-surface-variant">11:00 AM – 11:45 AM IST</span>
+</div>
+</div>
+<div class="flex items-start gap-3.5 p-4 rounded-xl bg-surface-container-low">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[22px]">account_balance</span>
+</div>
+<div class="flex flex-col">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Consultation Mode</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Offline Chamber Hearing</span>
+<span class="font-caption text-caption text-on-surface-variant">In-person counsel</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3 p-4 rounded-xl bg-surface-container-low">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-on-tertiary-container shrink-0 mt-0.5">location_on</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Chamber No. 4, Civil Court Premises</span>
+<span class="font-caption text-caption text-on-surface-variant">Near Family Court Wing, Shivajinagar, Pune, Maharashtra 411005</span>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-1 font-caption text-caption text-secondary">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<span>Please arrive 15 minutes early for security clearance at Gate 2.</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-4 flex flex-col gap-4">
+<div class="p-5 rounded-xl bg-surface-container-low flex flex-col gap-4">
+<span class="font-caption text-caption uppercase tracking-wider text-on-surface-variant font-semibold">Presiding Advocate</span>
+<div class="flex items-center gap-3.5">
+<div class="relative w-14 h-14 rounded-full overflow-hidden shadow-sm shrink-0 bg-primary-container">
+<img class="w-full h-full object-cover" data-alt="Distinguished senior Indian advocate in professional judicial black coat and white legal bands, serene warm natural office illumination, dignified expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVZn84AmsmqRY_rEP6WwjRtEtT1d0hiF9ZHQd2fb95s6zh7kOzYvJDi-H9Txk5xjnp-jcRQEQaBO1z7uB7WqKt0EPgvaqPOjR7fIeCmiXQKBH1IdYp71rQzPPrl9yhXozGG4JyAAyTvErqJE6K6vMjBQnae5i3LbJdvp5JyGlHLkR4P532wd57MCfNGzdocB63AMm0NF-MpuzyzCXtwoFvqPTNx42hQpqcAY7tBVTbe8C-jEPjw4rU"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-md text-body-lg text-primary font-semibold truncate">Adv. Ashutosh Minde</span>
+<span class="font-caption text-caption text-on-tertiary-container font-semibold mt-0.5">Bar Enrolment: MAH/2012</span>
+</div>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-secondary-container/40 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[20px] text-primary">security</span>
+<div class="flex flex-col">
+<span class="font-caption text-caption font-semibold text-primary">BCI Privileged Access</span>
+<span class="font-caption text-caption text-on-secondary-container">Encrypted case record notes</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-primary">lock</span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-4 pt-4 bg-surface-container-low -mx-7 -mb-7 sm:-mx-9 sm:-mb-9 p-6">
+<div class="flex flex-wrap items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary font-body-md text-body-md font-semibold hover:bg-primary transition-colors" onclick="toggleInstructions()">
+<span class="material-symbols-outlined text-[18px]" id="expandIcon">expand_more</span>
+<span id="expandBtnText">View Preparation &amp; Notes</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest text-primary hover:bg-surface-container-high font-body-md text-body-md font-medium transition-colors">
+<span class="material-symbols-outlined text-[18px]">event</span>
+<span>Add to Calendar</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-2 rounded-lg text-on-surface-variant hover:text-on-surface font-body-md text-body-md transition-colors">
+            Reschedule
+          </button>
+<span class="text-outline-variant">•</span>
+<button class="px-3 py-2 rounded-lg text-error hover:bg-error-container/40 font-body-md text-body-md transition-colors">
+            Cancel
+          </button>
+</div>
+</div>
+<div class="hidden flex flex-col gap-4 p-6 mt-2 rounded-xl bg-surface-container-low animate-fadeIn" id="instructionsDrawer">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-primary font-headline-md text-body-lg">
+<span class="material-symbols-outlined text-[20px] text-on-tertiary-container">assignment</span>
+<span>Appointment Details &amp; Preparation Instructions</span>
+</div>
+<span class="font-caption text-caption px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-on-surface-variant font-medium">Important Legal Notice</span>
+</div>
+<div class="flex flex-col gap-3 font-body-md text-body-md text-on-surface-variant">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-tertiary-container mt-1 shrink-0">check_circle</span>
+<p>Please carry <strong class="text-on-surface">original title documents</strong> including Registered Sale Deed (2018), Property Tax Receipts (2020–2026), and certified 7/12 extract from Haveli Sub-Registrar if already collected.</p>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-on-tertiary-container mt-1 shrink-0">check_circle</span>
+<p>Chamber security demands valid photo identification (Aadhaar or Voter ID) for entry authorization at the Shivajinagar Court Complex main registrar gate.</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-4 pt-3 mt-2 bg-surface-container-lowest p-4 rounded-lg">
+<div class="flex items-center gap-2 text-caption font-caption text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-surface-tint">support_agent</span>
+<span>Assigned Case Coordinator: Vinayak Deshmukh (Chamber Associate)</span>
+</div>
+<a class="flex items-center gap-2 text-primary font-body-md text-body-md font-semibold hover:underline" href="{{ url_for('client.messages') }}">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>Message Office Regarding this Consultation</span>
+</a>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+<div class="flex items-start sm:items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[26px]">videocam</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-caption text-caption font-semibold">Virtual Session</span>
+<span class="font-caption text-caption text-on-surface-variant">Case P-204</span>
+</div>
+<h3 class="font-headline-md text-body-lg text-primary font-semibold">Preliminary Property Documentation Sync</h3>
+<div class="flex flex-wrap items-center gap-3 text-caption font-caption text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+              24 September 2026
+            </span>
+<span>•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+              04:30 PM – 05:00 PM IST
+            </span>
+<span>•</span>
+<span>Adv. Ashutosh Minde</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-high text-on-surface font-body-md text-body-md font-semibold hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[18px]">video_call</span>
+<span>Join Video Consultation</span>
+</button>
+<button class="p-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" title="Options">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-6 mt-12" id="previousSection">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<h3 class="font-headline-md text-headline-md text-primary">Previous Consultations</h3>
+<p class="font-caption text-caption text-on-surface-variant">Archived records, session logs, and chamber minutes.</p>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">2 Recorded Sessions</span>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6 hover:shadow transition-shadow">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[22px]">history_edu</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2.5">
+<span class="font-body-md text-body-md font-semibold text-primary">General Consultation &amp; Case Formalisation</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-caption text-caption font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-on-tertiary-container">check_circle</span>
+                Completed
+              </span>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-caption font-caption text-on-surface-variant">
+<span>8 September 2026 • 03:00 PM IST</span>
+<span>•</span>
+<span>In-Person Chamber</span>
+<span>•</span>
+<span class="text-on-surface font-medium">Adv. Ashutosh Minde</span>
+</div>
+<p class="font-body-md text-caption text-secondary mt-1">
+              Case narrative documented. Instructed to obtain encumbrance certificate for the period 2012-2024 from sub-registrar office.
+            </p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0 self-end sm:self-center">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-low text-primary hover:bg-surface-container-high font-body-md text-body-md font-semibold transition-colors">
+<span class="material-symbols-outlined text-[18px]">notes</span>
+<span>View Summary &amp; Notes</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6 hover:shadow transition-shadow">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[22px]">task_alt</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2.5">
+<span class="font-body-md text-body-md font-semibold text-primary">Preliminary Property Documentation Review</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-caption text-caption font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-on-tertiary-container">check_circle</span>
+                Completed
+              </span>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-caption font-caption text-on-surface-variant">
+<span>12 August 2026 • 11:30 AM IST</span>
+<span>•</span>
+<span>Online Tele-conference</span>
+<span>•</span>
+<span class="text-on-surface font-medium">Adv. Ashutosh Minde</span>
+</div>
+<p class="font-body-md text-caption text-secondary mt-1">
+              Initial scrutiny of inherited land records and survey numbers in Haveli Taluka.
+            </p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0 self-end sm:self-center">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-low text-primary hover:bg-surface-container-high font-body-md text-body-md font-semibold transition-colors">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+<span>View Summary</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">contact_phone</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md font-semibold text-primary">Need urgent legal assistance or date rearrangement?</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-caption text-caption font-medium">Registry Desk</span>
+</div>
+<p class="font-body-md text-caption text-on-surface-variant mt-0.5 max-w-2xl">
+          Please contact the LawConnect office directly at <span class="font-semibold text-primary">+91 20 2553 4100</span> or send an urgent dispatch through privileged Messages. Chamber hours are 10:00 AM to 06:30 PM (Mon–Sat).
+        </p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<a class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-high text-primary hover:bg-surface-container-highest font-body-md text-body-md font-semibold transition-colors" href="tel:+912025534100">
+<span class="material-symbols-outlined text-[18px]">phone</span>
+<span>Call Office</span>
+</a>
+<a class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-body-md text-body-md font-semibold transition-colors" href="{{ url_for('client.messages') }}">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span>Chamber Desk</span>
+</a>
+</div>
+</div>
+<div class="fixed inset-0 z-50 hidden bg-inverse-surface/40 backdrop-blur-sm flex items-center justify-center p-4" id="bookingModal">
+<div class="bg-surface-container-lowest w-full max-w-xl rounded-xl shadow-xl p-8 flex flex-col gap-6 relative">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-caption text-caption uppercase tracking-wider text-on-tertiary-container font-semibold">Chambers of Adv. Ashutosh Minde</span>
+<h3 class="font-headline-lg text-headline-md text-primary mt-1">Request a Consultation</h3>
+<p class="font-body-md text-caption text-on-surface-variant">Submit preferred slot for scrutiny and judicial clearance.</p>
+</div>
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" onclick="closeModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="flex flex-col gap-4" onsubmit="handleRequestSubmit(event)">
+<div class="flex flex-col gap-1.5">
+<label class="font-caption text-caption font-semibold text-on-surface uppercase tracking-wider">Associated Matter</label>
+<div class="px-3.5 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md">
+            Case P-204: Property Title Verification (Shivajinagar)
+          </div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="font-caption text-caption font-semibold text-on-surface uppercase tracking-wider">Consultation Type</label>
+<select class="px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md outline-none focus:ring-2 focus:ring-primary shadow-sm">
+<option>In-Person Chamber Hearing</option>
+<option>Virtual Secured Video Sync</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-caption text-caption font-semibold text-on-surface uppercase tracking-wider">Preferred Time Window</label>
+<select class="px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md outline-none focus:ring-2 focus:ring-primary shadow-sm">
+<option>Morning (10:30 AM – 01:00 PM)</option>
+<option>Afternoon (03:00 PM – 06:00 PM)</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-caption text-caption font-semibold text-on-surface uppercase tracking-wider">Purpose / Key Queries for Counsel</label>
+<textarea class="px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md outline-none focus:ring-2 focus:ring-primary shadow-sm resize-none" placeholder="Briefly specify newly gathered registry extracts, tax receipts, or urgent court summons..." rows="3"></textarea>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low text-caption font-caption text-secondary flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-tertiary-container mt-0.5">verified_user</span>
+<span>Submissions are acknowledged by Chamber Registry within 4 working hours.</span>
+</div>
+<div class="flex items-center justify-end gap-3 pt-4">
+<button class="px-4 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface font-body-md text-body-md font-medium" onclick="closeModal()" type="button">
+            Dismiss
+          </button>
+<button class="px-6 py-2.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-body-md text-body-md font-semibold transition-colors" type="submit">
+            Confirm Request
+          </button>
+</div>
+</form>
+</div>
+</div>
+<div class="fixed bottom-6 right-6 z-50 hidden bg-primary text-on-primary px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 animate-fadeIn" id="toastNotification">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim">check_circle</span>
+<span class="font-body-md text-body-md" id="toastMessage">Consultation request registered. Registry will confirm date shortly.</span>
+</div>
+<script>
+    function toggleInstructions() {
+      const drawer = document.getElementById('instructionsDrawer');
+      const icon = document.getElementById('expandIcon');
+      const text = document.getElementById('expandBtnText');
+      if (drawer.classList.contains('hidden')) {
+        drawer.classList.remove('hidden');
+        icon.innerText = 'expand_less';
+        text.innerText = 'Hide Preparation & Notes';
+      } else {
+        drawer.classList.add('hidden');
+        icon.innerText = 'expand_more';
+        text.innerText = 'View Preparation & Notes';
+      }
+    }
+
+    function switchTab(type) {
+      const tabUpcoming = document.getElementById('tabUpcoming');
+      const tabPrevious = document.getElementById('tabPrevious');
+      const upSec = document.getElementById('upcomingSection');
+      const prevSec = document.getElementById('previousSection');
+
+      if (type === 'upcoming') {
+        tabUpcoming.classList.add('bg-surface-container-lowest', 'text-primary', 'font-semibold', 'shadow-sm');
+        tabUpcoming.classList.remove('text-on-surface-variant', 'font-medium');
+        tabPrevious.classList.remove('bg-surface-container-lowest', 'text-primary', 'font-semibold', 'shadow-sm');
+        tabPrevious.classList.add('text-on-surface-variant', 'font-medium');
+
+        upSec.classList.remove('hidden');
+        prevSec.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        tabPrevious.classList.add('bg-surface-container-lowest', 'text-primary', 'font-semibold', 'shadow-sm');
+        tabPrevious.classList.remove('text-on-surface-variant', 'font-medium');
+        tabUpcoming.classList.remove('bg-surface-container-lowest', 'text-primary', 'font-semibold', 'shadow-sm');
+        tabUpcoming.classList.add('text-on-surface-variant', 'font-medium');
+
+        prevSec.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    const modal = document.getElementById('bookingModal');
+    const reqBtn = document.getElementById('requestBtn');
+    
+    if (reqBtn) {
+      reqBtn.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+      });
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+    }
+
+    function handleRequestSubmit(e) {
+      e.preventDefault();
+      closeModal();
+      const toast = document.getElementById('toastNotification');
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4500);
+    }
+  </script>
+</div></div></main><footer class="bg-surface-container-low py-8 px-8"><div class="max-w-container-max mx-auto flex flex-col items-center justify-center gap-1.5 text-center"><p class="font-caption text-caption text-on-surface-variant">© 2024 LawConnect • Chambers of Adv. Ashutosh Minde • Enrolment No: MAH/0000/2012</p><p class="font-caption text-caption text-secondary">Bar Council of India Rule 36 compliant. Privileged and confidential client communication portal.</p></div></footer></div></body></html>

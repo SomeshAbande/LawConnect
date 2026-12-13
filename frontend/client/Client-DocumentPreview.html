@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document Preview: Sale Deed - LawConnect</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons & Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                navy: "#1B2A41",
+                bg: "#FAF8F4",
+                gold: "#B08D57",
+                "gold-light": "#F4EFE6",
+                neutral: "#777779",
+                border: "#E8E5DF",
+                card: "#FFFFFF",
+                sidebar: "#FFFFFF",
+                "sidebar-hover": "#F5F2EC",
+              },
+            },
+            fontFamily: {
+              serif: ['"Source Serif 4"', "Georgia", "serif"],
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+              cinzel: ['"Cinzel"', "serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #faf8f4;
+        color: #1b2a41;
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex antialiased selection:bg-[#B08D57]/20">
+    <!-- Left Sidebar (Consistent with Screens 2, 3, 4, 19, 20) -->
+    <aside
+      class="w-64 bg-white border-r border-[#E8E5DF] flex flex-col justify-between fixed inset-y-0 left-0 z-30"
+    >
+      <div>
+        <div
+          class="h-20 flex items-center px-6 gap-3 border-b border-[#E8E5DF]/60"
+        >
+          <div
+            class="w-10 h-10 rounded-lg bg-[#1B2A41] flex items-center justify-center text-white font-serif font-bold text-xl shadow-sm tracking-wide"
+          >
+            L
+          </div>
+          <div>
+            <h1
+              class="font-serif font-bold text-[#1B2A41] text-lg tracking-tight leading-none"
+            >
+              LawConnect
+            </h1>
+            <p
+              class="text-[10px] text-[#777779] font-medium tracking-wider uppercase mt-1"
+            >
+              CLIENT PORTAL
+            </p>
+          </div>
+        </div>
+
+        <nav class="p-4 space-y-1">
+          <a
+            href="{{ url_for('client.dashboard') }}"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <i
+              class="ph ph-house text-lg text-[#777779] group-hover:text-[#1B2A41]"
+            ></i>
+            <span>Home</span>
+          </a>
+          <a
+            href="{{ url_for('client.cases') }}"
+            class="flex items-center justify-between px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <div class="flex items-center gap-3">
+              <i
+                class="ph ph-folder text-lg text-[#777779] group-hover:text-[#1B2A41]"
+              ></i>
+              <span>My Cases</span>
+            </div>
+            <span
+              class="text-xs bg-[#FAF8F4] text-[#777779] font-semibold px-2 py-0.5 rounded-full border border-[#E8E5DF]"
+              >3</span
+            >
+          </a>
+          <!-- Active Tab: Documents -->
+          <a
+            href="{{ url_for('client.documents') }}"
+            class="flex items-center justify-between px-3 py-2.5 rounded-lg bg-[#FAF8F4] text-[#1B2A41] border border-[#E8E5DF]/70 font-semibold text-sm shadow-2xs"
+          >
+            <div class="flex items-center gap-3">
+              <i class="ph-bold ph-file-text text-lg text-[#1B2A41]"></i>
+              <span>Documents</span>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-[#B08D57]"></span>
+          </a>
+          <a
+            href="{{ url_for('client.appointments') }}"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <i
+              class="ph ph-calendar text-lg text-[#777779] group-hover:text-[#1B2A41]"
+            ></i>
+            <span>Appointments</span>
+          </a>
+
+          <div class="pt-4 pb-2">
+            <div class="h-px bg-[#E8E5DF]/80 mx-2"></div>
+          </div>
+
+          <a
+            href="{{ url_for('client.messages') }}"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <i
+              class="ph ph-chat-teardrop-dots text-lg text-[#777779] group-hover:text-[#1B2A41]"
+            ></i>
+            <span>Messages</span>
+          </a>
+          <a
+            href="{{ url_for('client.payments') }}"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <i
+              class="ph ph-credit-card text-lg text-[#777779] group-hover:text-[#1B2A41]"
+            ></i>
+            <span>Payments</span>
+          </a>
+          <a
+            href="#"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <i
+              class="ph ph-user text-lg text-[#777779] group-hover:text-[#1B2A41]"
+            ></i>
+            <span>Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-[#E8E5DF]/60">
+        <a
+          href="{{ url_for('client.login') }}"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+        >
+          <i
+            class="ph ph-sign-out text-lg text-[#777779] group-hover:text-[#1B2A41]"
+          ></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Container -->
+    <div class="pl-64 flex-1 flex flex-col min-h-screen">
+      <!-- Header -->
+      <header
+        class="h-20 bg-white border-b border-[#E8E5DF] px-8 flex items-center justify-between sticky top-0 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+          <span class="text-xs text-[#777779] font-medium"
+            >Chambers of Adv. Ashutosh Minde &bull; High Court of Bombay &amp;
+            Pune District Courts</span
+          >
+        </div>
+
+        <div class="flex items-center gap-6">
+          <button
+            class="relative p-2 text-[#777779] hover:text-[#1B2A41] rounded-full hover:bg-[#FAF8F4] transition-colors"
+          >
+            <i class="ph ph-bell text-xl"></i>
+            <span
+              class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#B08D57]"
+            ></span>
+          </button>
+
+          <div class="h-8 w-px bg-[#E8E5DF]"></div>
+
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div class="text-sm font-semibold text-[#1B2A41] leading-none">
+                Rahul Patil
+              </div>
+              <div class="text-[11px] text-[#777779] mt-1 font-medium">
+                Client ID: P-204
+              </div>
+            </div>
+            <div
+              class="w-9 h-9 rounded-full bg-[#1B2A41] text-white flex items-center justify-center text-xs font-semibold tracking-wide shadow-2xs"
+            >
+              RP
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-8 max-w-6xl w-full mx-auto space-y-6">
+        <!-- Top Back Navigation & Action Bar -->
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <div>
+            <a
+              href="{{ url_for('client.documents') }}"
+              class="inline-flex items-center gap-2 text-xs font-semibold text-[#777779] hover:text-[#1B2A41] transition-colors"
+            >
+              <i class="ph ph-arrow-left"></i>
+              <span>Back to Documents</span>
+            </a>
+            <div class="flex items-center gap-3 mt-2">
+              <h2
+                class="font-serif text-2xl md:text-3xl font-bold text-[#1B2A41] tracking-tight"
+              >
+                Sale Deed (Primary Registered Deed)
+              </h2>
+              <span
+                class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B2A41] bg-white px-3 py-1 rounded-md border border-[#E8E5DF] shadow-2xs"
+              >
+                <i class="ph-bold ph-check text-xs"></i> Verified by Office
+              </span>
+            </div>
+          </div>
+
+          <!-- Relevant Quick Document Actions -->
+          <div class="flex items-center gap-2.5">
+            <button
+              class="px-4 py-2 rounded-xl bg-white border border-[#E8E5DF] hover:bg-[#FAF8F4] text-xs font-semibold text-[#1B2A41] transition-all shadow-2xs inline-flex items-center gap-1.5"
+            >
+              <i class="ph-bold ph-download-simple text-sm"></i>
+              <span>Download</span>
+            </button>
+            <button
+              type="button"
+              onclick="window.location.href='{{ url_for('client.upload_document') }}'"
+              class="px-4 py-2 rounded-xl bg-[#1B2A41] hover:bg-[#1B2A41]/90 text-white text-xs font-semibold transition-all shadow-2xs inline-flex items-center gap-1.5"
+            >
+              <i class="ph-bold ph-arrow-counter-clockwise text-sm"></i>
+              <span>Upload New Version</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Layout: 2 Columns (Document Viewer + Metadata / Chamber Office Notes) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Column 1 (Left 7 Cols): Legal Document Viewer -->
+          <div
+            class="lg:col-span-7 bg-white border border-[#E8E5DF] rounded-2xl p-6 shadow-2xs space-y-4"
+          >
+            <!-- Viewer Chrome / Controls -->
+            <div
+              class="flex items-center justify-between pb-3 border-b border-[#E8E5DF]/70 text-xs text-[#777779]"
+            >
+              <div class="flex items-center gap-2">
+                <span class="font-medium text-[#1B2A41]"
+                  >Sale_Deed_Registered_Baner_2018.pdf</span
+                >
+                <span
+                  class="text-[10px] bg-[#FAF8F4] px-1.5 py-0.5 rounded border border-[#E8E5DF]"
+                  >Page 1 of 18</span
+                >
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  class="p-1 hover:text-[#1B2A41] hover:bg-[#FAF8F4] rounded transition-colors"
+                  title="Zoom Out"
+                >
+                  <i class="ph ph-magnifying-glass-minus text-base"></i>
+                </button>
+                <span class="text-[11px] font-semibold text-[#1B2A41]"
+                  >100%</span
+                >
+                <button
+                  class="p-1 hover:text-[#1B2A41] hover:bg-[#FAF8F4] rounded transition-colors"
+                  title="Zoom In"
+                >
+                  <i class="ph ph-magnifying-glass-plus text-base"></i>
+                </button>
+                <div class="h-4 w-px bg-[#E8E5DF] mx-1"></div>
+                <button
+                  class="p-1 hover:text-[#1B2A41] hover:bg-[#FAF8F4] rounded transition-colors"
+                  title="Print"
+                >
+                  <i class="ph ph-printer text-base"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Document Render Frame / Stamp Paper Simulation -->
+            <div
+              class="bg-[#FBF9F5] border border-[#E8E5DF] rounded-xl p-8 min-h-[560px] shadow-inner font-serif relative overflow-hidden flex flex-col justify-between"
+            >
+              <!-- Watermark / Certified Seal -->
+              <div
+                class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-5"
+              >
+                <span
+                  class="font-cinzel text-8xl font-bold uppercase tracking-widest text-[#1B2A41]"
+                  >VERIFIED</span
+                >
+              </div>
+
+              <!-- Header Stamp Paper Banner -->
+              <div class="border-b-2 border-[#1B2A41]/20 pb-4 text-center">
+                <p
+                  class="font-cinzel text-xs tracking-widest uppercase text-[#777779]"
+                >
+                  Government of Maharashtra &bull; Registration &amp; Stamp Dept
+                </p>
+                <p class="font-serif font-bold text-lg text-[#1B2A41] mt-1">
+                  DEED OF ABSOLUTE SALE
+                </p>
+                <p class="text-[11px] font-sans text-[#777779]">
+                  Document Reg. No: HAV-3/08491/2018 &bull; Date of Reg:
+                  14/06/2018
+                </p>
+              </div>
+
+              <!-- Body Paragraphs (Realistic Legal Content) -->
+              <div
+                class="space-y-4 text-xs text-[#1B2A41] leading-relaxed pt-4"
+              >
+                <p>
+                  <strong>THIS DEED OF SALE</strong> is made and executed on
+                  this 14th day of June 2018 at Haveli Sub-Registrar Office,
+                  Pune, by and between the Vendor herein named, and Mr. Rahul
+                  Patil, hereinafter referred to as the
+                  <strong>"PURCHASER"</strong>.
+                </p>
+                <p>
+                  <strong>WHEREAS</strong> the Vendor is the absolute and lawful
+                  owner and in possession of residential Survey No. 48/2A, CTS
+                  No. 1104, situated at Village Baner, Taluka Haveli, District
+                  Pune, measuring approximately 1,450 sq. ft.
+                </p>
+                <p>
+                  <strong>AND WHEREAS</strong> the title scrutiny has been
+                  certified unencumbered under Maharashtra Land Revenue Code,
+                  1966, and registered with clean antecedent chains for thirty
+                  (30) consecutive legal audit years without prior court
+                  attachment.
+                </p>
+                <div
+                  class="p-3 bg-white/80 border border-[#E8E5DF] rounded-lg font-sans text-[11px] text-[#777779] space-y-1"
+                >
+                  <div class="flex justify-between">
+                    <span>Consideration Amount:</span>
+                    <span class="font-bold text-[#1B2A41]"
+                      >₹ 74,50,000 (INR Seventy-Four Lakhs Fifty Thousand
+                      Only)</span
+                    >
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Stamp Duty &amp; Reg. Fees:</span>
+                    <span class="font-medium text-[#1B2A41]"
+                      >Paid &amp; Endorsed via GRAS e-Challan</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Signature & Seal Endorsement -->
+              <div
+                class="pt-6 mt-4 border-t border-[#E8E5DF]/70 flex items-center justify-between text-xs"
+              >
+                <div class="flex items-center gap-2">
+                  <div
+                    class="w-8 h-8 rounded-full border border-[#B08D57] flex items-center justify-center text-[#B08D57]"
+                  >
+                    <i class="ph ph-seal-check text-lg"></i>
+                  </div>
+                  <div>
+                    <p
+                      class="font-sans font-semibold text-[11px] text-[#1B2A41]"
+                    >
+                      Haveli Sub-Registrar Stamp Endorsed
+                    </p>
+                    <p class="text-[10px] text-[#777779] font-sans">
+                      Scanned high-resolution true copy
+                    </p>
+                  </div>
+                </div>
+                <div class="text-right font-sans text-[11px] text-[#777779]">
+                  <p>Digital Legal Office Vault</p>
+                  <p class="font-semibold text-[#1B2A41]">Authenticated copy</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vault Security Indicator -->
+            <div
+              class="flex items-center justify-between text-[11px] text-[#777779] pt-1"
+            >
+              <span class="inline-flex items-center gap-1.5">
+                <i class="ph ph-lock-key text-[#1B2A41]"></i>
+                <span
+                  >Private document &bull; Accessible only to you and authorized
+                  LawConnect office members.</span
+                >
+              </span>
+              <span class="text-[#777779]">SHA-256 Hash: verified</span>
+            </div>
+          </div>
+
+          <!-- Column 2 (Right 5 Cols): Document Information & Office Notes -->
+          <div class="lg:col-span-5 space-y-5">
+            <!-- Card 1: Document Information -->
+            <div
+              class="bg-white border border-[#E8E5DF] rounded-2xl p-6 shadow-2xs space-y-4"
+            >
+              <h3 class="font-serif font-bold text-base text-[#1B2A41]">
+                Document Information
+              </h3>
+
+              <div class="space-y-3 text-xs">
+                <div
+                  class="flex justify-between pb-2 border-b border-[#E8E5DF]/60"
+                >
+                  <span class="text-[#777779]">Document Type</span>
+                  <span class="font-semibold text-[#1B2A41]"
+                    >Property Document</span
+                  >
+                </div>
+                <div
+                  class="flex justify-between pb-2 border-b border-[#E8E5DF]/60"
+                >
+                  <span class="text-[#777779]">Related Case</span>
+                  <span class="font-semibold text-[#1B2A41]"
+                    >P-204 (Property Verification)</span
+                  >
+                </div>
+                <div
+                  class="flex justify-between pb-2 border-b border-[#E8E5DF]/60"
+                >
+                  <span class="text-[#777779]">Uploaded On</span>
+                  <span class="font-medium text-[#1B2A41]"
+                    >11 September 2026 &bull; 10:45 AM</span
+                  >
+                </div>
+                <div
+                  class="flex justify-between pb-2 border-b border-[#E8E5DF]/60"
+                >
+                  <span class="text-[#777779]">Verification Status</span>
+                  <span
+                    class="font-semibold text-[#1B2A41] bg-[#FAF8F4] px-2 py-0.5 rounded border border-[#E8E5DF]"
+                  >
+                    Verified by Advocate
+                  </span>
+                </div>
+                <div
+                  class="flex justify-between pb-2 border-b border-[#E8E5DF]/60"
+                >
+                  <span class="text-[#777779]">File Size &amp; Format</span>
+                  <span class="font-medium text-[#1B2A41]"
+                    >4.2 MB &bull; PDF (18 Pages)</span
+                  >
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-[#777779]">Original Document Holder</span>
+                  <span class="font-medium text-[#1B2A41]"
+                    >Client (Rahul Patil)</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Advocate Office Note -->
+            <div
+              class="bg-white border border-[#E8E5DF] rounded-2xl p-6 shadow-2xs space-y-3"
+            >
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div
+                    class="w-7 h-7 rounded-full bg-[#FAF8F4] text-[#1B2A41] border border-[#E8E5DF] flex items-center justify-center text-sm"
+                  >
+                    <i class="ph ph-chat-centered-text"></i>
+                  </div>
+                  <h3 class="font-serif font-bold text-base text-[#1B2A41]">
+                    Office Note
+                  </h3>
+                </div>
+                <span class="text-[10px] text-[#777779]"
+                  >Today &bull; 10:45 AM</span
+                >
+              </div>
+
+              <div
+                class="p-3.5 bg-[#FAF8F4] border border-[#E8E5DF] rounded-xl text-xs text-[#1B2A41] leading-relaxed space-y-1"
+              >
+                <p class="font-medium text-[#1B2A41]">
+                  "Document reviewed and verified by the office. Sub-Registrar
+                  registration endorsement and schedule boundaries align with
+                  Baner survey records."
+                </p>
+                <p class="text-[11px] text-[#777779] pt-1">
+                  &mdash; Adv. Ashutosh Minde, High Court of Bombay &amp; Pune
+                  Chambers
+                </p>
+              </div>
+            </div>
+
+            <!-- Card 3: Replacement / Defect Context Showcase (Clean Handling of Rejected items) -->
+            <div
+              class="bg-white border border-[#E8E5DF] rounded-2xl p-6 shadow-2xs space-y-3"
+            >
+              <div class="flex items-center justify-between">
+                <h3 class="font-serif font-bold text-base text-[#1B2A41]">
+                  Document Status Guide
+                </h3>
+                <span class="text-[10px] text-[#777779]">Chamber Policy</span>
+              </div>
+
+              <div
+                class="p-3.5 bg-[#FAF8F4] border border-[#E8E5DF] rounded-xl text-xs space-y-2"
+              >
+                <div class="flex items-start gap-2 text-[#777779]">
+                  <i class="ph ph-info text-sm text-[#1B2A41] mt-0.5"></i>
+                  <p class="text-[11px] leading-relaxed">
+                    If an uploaded document is marked
+                    <strong>"Replacement Required"</strong> (e.g. missing pages
+                    or illegible scans), the chamber note will indicate the
+                    exact defect so you can upload a replacement without delay.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-2 flex items-center justify-between">
+                <a
+                  href="{{ url_for('client.messages') }}"
+                  class="text-xs font-semibold text-[#1B2A41] hover:text-[#B08D57] transition-colors inline-flex items-center gap-1"
+                >
+                  <i class="ph ph-chat-teardrop-dots"></i>
+                  <span>Need clarification? Message Office</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer
+        class="mt-auto border-t border-[#E8E5DF] bg-white py-4 px-8 text-center text-xs text-[#777779]"
+      >
+        <p>
+          &copy; 2024 LawConnect &bull; Chambers of Adv. Ashutosh Minde &bull;
+          Enrolment No: MAH/0000/2012
+        </p>
+        <p class="text-[11px] mt-0.5 text-[#777779]/80">
+          Bar Council of India Rule 36 compliant. Privileged and confidential
+          client communication portal.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

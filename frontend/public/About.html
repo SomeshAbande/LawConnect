@@ -1,0 +1,365 @@
+<!doctype html>
+
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>About | Adv. Sthirata Law Chambers</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Material Symbols -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-low": "#f5f3f5",
+            "tertiary-container": "#3b2600",
+            "on-surface": "#1b1b1d",
+            "surface-container-high": "#eae7ea",
+            "on-primary-container": "#8291ad",
+            "on-background": "#1b1b1d",
+            "inverse-on-surface": "#f2f0f2",
+            "error-container": "#ffdad6",
+            "primary-container": "#1b2a41",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#303032",
+            "primary-fixed": "#d5e3ff",
+            "secondary-fixed-dim": "#c8c6c3",
+            "on-surface-variant": "#44474d",
+            "surface-tint": "#505f79",
+            "on-secondary-fixed-variant": "#474744",
+            "on-tertiary-fixed": "#281800",
+            "on-tertiary": "#ffffff",
+            tertiary: "#201300",
+            surface: "#fbf9fb",
+            "on-primary": "#ffffff",
+            "tertiary-fixed": "#ffdeae",
+            "on-primary-fixed-variant": "#394760",
+            "surface-container-highest": "#e4e2e4",
+            "primary-fixed-dim": "#b8c7e5",
+            "on-primary-fixed": "#0c1c32",
+            primary: "#05152b",
+            outline: "#75777e",
+            "secondary-container": "#e1dfdc",
+            background: "#fbf9fb",
+            "on-tertiary-fixed-variant": "#5d4213",
+            "on-secondary-container": "#636360",
+            error: "#ba1a1a",
+            "on-secondary": "#ffffff",
+            "surface-variant": "#e4e2e4",
+            secondary: "#5e5e5c",
+            "inverse-primary": "#b8c7e5",
+            "on-error-container": "#93000a",
+            "surface-bright": "#fbf9fb",
+            "secondary-fixed": "#e4e2de",
+            "on-secondary-fixed": "#1b1c1a",
+            "tertiary-fixed-dim": "#e8c086",
+            "surface-dim": "#dbd9dc",
+            "on-tertiary-container": "#ae8b55",
+            "outline-variant": "#c5c6ce",
+            "surface-container": "#efedef",
+            "on-error": "#ffffff",
+          },
+          borderRadius: {
+            DEFAULT: "0.125rem",
+            lg: "0.25rem",
+            xl: "0.5rem",
+            full: "0.75rem",
+          },
+          spacing: {
+            "container-max": "1200px",
+            unit: "8px",
+            "margin-mobile": "20px",
+            gutter: "24px",
+            "margin-desktop": "64px",
+            "section-gap": "80px",
+          },
+          fontFamily: {
+            "headline-lg": ['"Source Serif 4"'],
+            "headline-xl": ['"Source Serif 4"'],
+            caption: ['"Source Sans 3"'],
+            "body-lg": ['"Source Sans 3"'],
+            "headline-md": ['"Source Serif 4"'],
+            "label-caps": ['"Source Sans 3"'],
+            "headline-lg-mobile": ['"Source Serif 4"'],
+            "body-md": ['"Source Sans 3"'],
+          },
+          fontSize: {
+            "headline-lg": [
+              "32px",
+              { lineHeight: "40px", fontWeight: "600" },
+            ],
+            "headline-xl": [
+              "48px",
+              {
+                lineHeight: "60px",
+                letterSpacing: "-0.02em",
+                fontWeight: "700",
+              },
+            ],
+            caption: ["12px", { lineHeight: "16px", fontWeight: "400" }],
+            "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+            "headline-md": [
+              "24px",
+              { lineHeight: "32px", fontWeight: "600" },
+            ],
+            "label-caps": [
+              "14px",
+              {
+                lineHeight: "20px",
+                letterSpacing: "0.1em",
+                fontWeight: "700",
+              },
+            ],
+            "headline-lg-mobile": [
+              "28px",
+              { lineHeight: "36px", fontWeight: "600" },
+            ],
+            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        "FILL" 0,
+        "wght" 400,
+        "GRAD" 0,
+        "opsz" 24;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    .bento-item {
+      grid-column: span 12;
+    }
+
+    @media (min-width: 768px) {
+      .bento-item-half {
+        grid-column: span 6;
+      }
+
+      .bento-item-full {
+        grid-column: span 12;
+      }
+
+      .bento-item-third {
+        grid-column: span 4;
+      }
+
+      .bento-item-two-thirds {
+        grid-column: span 8;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-surface text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+  <!-- TopAppBar -->
+  <header class="w-full top-0 sticky border-b border-outline-variant/20 bg-surface/95 backdrop-blur-sm z-50">
+    <div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-4">
+      <div class="font-headline-lg text-headline-lg text-primary italic tracking-tight">
+        Adv. Ashutosh Vasantrao Minde
+      </div>
+      <nav class="hidden md:flex gap-gutter items-center">
+        <a class="text-secondary font-medium hover:text-primary transition-colors font-body-md text-body-md"
+          href="{{ url_for('public.home') }}">Home</a>
+        <a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md"
+          href="{{ url_for('public.about') }}">About</a>
+        <a class="text-secondary font-medium hover:text-primary transition-colors font-body-md text-body-md"
+          href="{{ url_for('public.services') }}">Services</a>
+        <a class="text-secondary font-medium hover:text-primary transition-colors font-body-md text-body-md"
+          href="{{ url_for('public.resources') }}">Resources</a>
+        <a class="text-secondary font-medium hover:text-primary transition-colors font-body-md text-body-md"
+          href="{{ url_for('public.faq') }}">FAQ</a>
+        <a class="text-secondary font-medium hover:text-primary transition-colors font-body-md text-body-md"
+          href="{{ url_for('public.contact') }}">Contact</a>
+      </nav>
+      <div class="flex items-center gap-4">
+        <span class="material-symbols-outlined text-primary cursor-pointer">chat</span>
+        <span class="material-symbols-outlined text-primary cursor-pointer">language</span>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+    <!-- Hero Section: Profile -->
+    <section class="flex flex-col md:flex-row gap-section-gap items-start mb-section-gap">
+      <div
+        class="w-full md:w-1/3 aspect-[3/4] relative overflow-hidden bg-surface-container-high rounded-lg shadow-sm border border-outline-variant/20">
+        <img class="w-full h-full object-cover"
+          data-alt="A professional portrait of an Indian advocate in formal legal attire, a black blazer and white neckband, standing in a brightly lit, high-end corporate office with soft cream walls and mahogany furniture. The lighting is editorial and soft, emphasizing a trustworthy and stable persona. The style is minimalist and high-contrast, reflecting a modern corporate law chamber."
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuD99zoG-JUHmgB2kJs-7W6j52viEUF-tw7mxa0hmTVNbsLXJdD25OMIG9L3bowvuU6q0hWpTyh7wsiw7SR7IP3ejQQK3FWYLp1KnZeGPp02CDNBneGcD2VcyZJMvshc6E13P-MkkegJuUt7RGaKZHyFoAsNHMdH3dGE49fBH8e8tJp9p23JgjCJGkqYKv_CTyCmpHRwp6I6INRuBTD6gixkPXf2T4uZjjNm_XVL-lP8HU6PFu0xdGxFCtMN0pbq1O7veDqoH_5lqIg" />
+      </div>
+      <div class="flex-1 flex flex-col justify-center">
+        <span class="font-label-caps text-label-caps text-tertiary-fixed-dim mb-2 uppercase tracking-widest">Principal
+          Advocate</span>
+        <h1 class="font-headline-xl text-headline-xl text-primary mb-1">
+          Adv. Ashutosh Vasantrao Minde
+        </h1>
+        <p class="font-body-lg text-body-lg text-secondary mb-8 border-l-2 border-outline-variant pl-4 py-1">
+          Enrolment No: MAH/0000/2024
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter py-6 border-y border-outline-variant/30">
+          <div>
+            <h3 class="font-label-caps text-label-caps text-primary mb-2">
+              Education
+            </h3>
+            <p class="font-body-md text-body-md text-secondary">
+              LL.M, University of Mumbai
+            </p>
+          </div>
+          <div>
+            <h3 class="font-label-caps text-label-caps text-primary mb-2">
+              Experience
+            </h3>
+            <p class="font-body-md text-body-md text-secondary">
+              5+ Years PQE
+            </p>
+          </div>
+          <div>
+            <h3 class="font-label-caps text-label-caps text-primary mb-2">
+              Courts
+            </h3>
+            <p class="font-body-md text-body-md text-secondary">
+              Bombay High Court, District Courts
+            </p>
+          </div>
+          <div>
+            <h3 class="font-label-caps text-label-caps text-primary mb-2">
+              Languages
+            </h3>
+            <p class="font-body-md text-body-md text-secondary">
+              English, Marathi, Hindi
+            </p>
+          </div>
+        </div>
+        <div class="mt-8">
+          <button type="button" onclick="window.location.href='{{ url_for('public.contact') }}'"
+            class="px-8 py-3 border-2 border-primary text-primary font-bold rounded-lg hover:bg-primary hover:text-white transition-all duration-300 font-label-caps text-label-caps">
+            Request a consultation
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- Philosophy Section -->
+    <section class="mb-section-gap py-section-gap border-t border-outline-variant/20">
+      <div class="max-w-3xl">
+        <h2 class="font-headline-lg text-headline-lg text-primary mb-6">
+          Chamber Philosophy
+        </h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+          The practice is built upon a foundation of procedural transparency
+          and meticulous diligence in property law matters. Every case is
+          approached with a commitment to maintaining legal stability for the
+          client through thorough title verification and precise
+          documentation. We prioritize clarity over speed, ensuring that every
+          legal step complies strictly with the statutory requirements of the
+          Maharashtra Land Revenue Code and relevant property statutes.
+        </p>
+      </div>
+    </section>
+    <!-- Team Section -->
+    <section class="mb-section-gap">
+      <h2 class="font-headline-lg text-headline-lg text-primary mb-8">
+        Professional Team
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+        <!-- Associate 1 -->
+        <div
+          class="bg-surface-container-lowest p-gutter rounded-lg border border-outline-variant/20 shadow-sm flex gap-6 items-center">
+          <div class="w-24 h-24 rounded-full bg-surface-container-high overflow-hidden shrink-0">
+            <img class="w-full h-full object-cover"
+              data-alt="A professional headshot of a junior male associate in formal business attire, set against a neutral, high-key studio background. The visual style is crisp and professional, using a warm cream and navy color palette consistent with a legal firm's branding. The expression is serious yet approachable."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZhzhhL7qAM6TMXOrZrV-7-qy_6_yueEHPGWjGqohnaaw6Wwsz_WCDH_wa_HxG0-z6HdlySoC5_WZnuY4wQk3e24na9gLxhYMvMcgYXG2V-OgDOlT-tDZXOefDZHT-h3QsRlnGPFHfpN5akxT-VnBSVT34H2UPRK5YCXuoPkwgAKY30WAczJmKkDoDncqhvQEvXlz39s2m8YTFNzHBlrlz4kkpMNMTJSXoPcV-tRQGpkH8HR7OxIIDvXrHlnazd4-xQf2Kcn9gJxU" />
+          </div>
+          <div>
+            <h3 class="font-headline-md text-headline-md text-primary">
+              Associate Adv. A. Kulkarni
+            </h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              B.L.S. LL.B | 3 Years Experience
+            </p>
+            <p class="font-caption text-caption text-secondary mt-1">
+              Specialization: Title Verification &amp; RERA Compliance
+            </p>
+          </div>
+        </div>
+        <!-- Associate 2 -->
+        <div
+          class="bg-surface-container-lowest p-gutter rounded-lg border border-outline-variant/20 shadow-sm flex gap-6 items-center">
+          <div class="w-24 h-24 rounded-full bg-surface-container-high overflow-hidden shrink-0">
+            <img class="w-full h-full object-cover"
+              data-alt="A professional headshot of a junior female associate in a formal black blazer, set against a minimalist modern office background with soft natural lighting. The aesthetic is clean and editorial, using muted tones of gold and white to reflect a high-end legal environment. The lighting is soft and professional."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVodocNsF5vDzCrycdiz6oZxMrOZ9rSogKh_AtFq9vd10JZ4uZ-2KlEgywdEEBaO5916FIoY4CcAF0lvb1SIrfo3ST3ywGvOxFZGd8xQ7GpFwpaT7HsGmo6NgEgC0ryKOzwypv4ZCCzDSyjpl0xOXd_jiFI_7AGN9p6y8S_pYZWFMEnvbR1zOgjAHwdiOZ0hDI_GhUV8X5n_KRsG2gUmr8IyRXy6-Y1drsGfyQbjwSRdNPPHg4ZJE9VJrx9Z6DeOchFMYMYe_PClU" />
+          </div>
+          <div>
+            <h3 class="font-headline-md text-headline-md text-primary">
+              Associate Adv. S. Patil
+            </h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              LL.B, Pune University | 2 Years Experience
+            </p>
+            <p class="font-caption text-caption text-secondary mt-1">
+              Specialization: Litigation Support &amp; Draft Documentation
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer class="w-full bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant/30">
+    <div class="w-full py-section-gap px-margin-desktop max-w-container-max mx-auto flex flex-col gap-gutter">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div class="font-headline-md text-headline-md text-primary">
+          Adv. Chambers
+        </div>
+        <div class="flex gap-gutter">
+          <a class="text-secondary hover:text-primary transition-colors font-label-caps text-label-caps"
+            href="#">Privacy Policy</a>
+          <a class="text-secondary hover:text-primary transition-colors font-label-caps text-label-caps" href="#">Terms
+            of Service</a>
+          <a class="text-secondary hover:text-primary transition-colors font-label-caps text-label-caps"
+            href="#">Disclaimer</a>
+        </div>
+      </div>
+      <div class="pt-6 border-t border-outline-variant/20">
+        <p class="font-body-md text-body-md text-on-surface opacity-80">
+          © 2024 Adv. Chambers | Enrolment No: MAH/0000/2024. In compliance
+          with Bar Council of India Rule 36.
+        </p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // Micro-interaction for buttons
+    document.querySelectorAll("button").forEach((button) => {
+      button.addEventListener("mousedown", () => {
+        button.style.transform = "scale(0.98)";
+      });
+      button.addEventListener("mouseup", () => {
+        button.style.transform = "scale(1)";
+      });
+    });
+  </script>
+</body>
+
+</html>

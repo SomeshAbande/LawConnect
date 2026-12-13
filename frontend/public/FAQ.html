@@ -1,0 +1,661 @@
+<!doctype html>
+
+<html class="scroll-smooth" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>FAQ | Adv. Sthirata Law Chambers</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="{{ url_for('static', filename='css/styles.css') }}"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 300,
+          "GRAD" 0,
+          "opsz" 24;
+        display: inline-block;
+        line-height: 1;
+      }
+      .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.3s ease-out,
+          padding 0.3s ease;
+      }
+      .accordion-item.active .accordion-content {
+        max-height: 500px;
+        padding-bottom: 24px;
+      }
+      .accordion-item.active .chevron {
+        transform: rotate(180deg);
+      }
+      .gold-leaf-top {
+        border-top: 2px solid rgba(176, 141, 87, 0.4);
+      }
+    </style>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-low": "#f5f3f5",
+              "tertiary-container": "#3b2600",
+              "on-surface": "#1b1b1d",
+              "surface-container-high": "#eae7ea",
+              "on-primary-container": "#8291ad",
+              "on-background": "#1b1b1d",
+              "inverse-on-surface": "#f2f0f2",
+              "error-container": "#ffdad6",
+              "primary-container": "#1b2a41",
+              "surface-container-lowest": "#ffffff",
+              "inverse-surface": "#303032",
+              "primary-fixed": "#d5e3ff",
+              "secondary-fixed-dim": "#c8c6c3",
+              "on-surface-variant": "#44474d",
+              "surface-tint": "#505f79",
+              "on-secondary-fixed-variant": "#474744",
+              "on-tertiary-fixed": "#281800",
+              "on-tertiary": "#ffffff",
+              tertiary: "#201300",
+              surface: "#fbf9fb",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#ffdeae",
+              "on-primary-fixed-variant": "#394760",
+              "surface-container-highest": "#e4e2e4",
+              "primary-fixed-dim": "#b8c7e5",
+              "on-primary-fixed": "#0c1c32",
+              primary: "#05152b",
+              outline: "#75777e",
+              "secondary-container": "#e1dfdc",
+              background: "#fbf9fb",
+              "on-tertiary-fixed-variant": "#5d4213",
+              "on-secondary-container": "#636360",
+              error: "#ba1a1a",
+              "on-secondary": "#ffffff",
+              "surface-variant": "#e4e2e4",
+              secondary: "#5e5e5c",
+              "inverse-primary": "#b8c7e5",
+              "on-error-container": "#93000a",
+              "surface-bright": "#fbf9fb",
+              "secondary-fixed": "#e4e2de",
+              "on-secondary-fixed": "#1b1c1a",
+              "tertiary-fixed-dim": "#e8c086",
+              "surface-dim": "#dbd9dc",
+              "on-tertiary-container": "#ae8b55",
+              "outline-variant": "#c5c6ce",
+              "surface-container": "#efedef",
+              "on-error": "#ffffff",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              "container-max": "1200px",
+              unit: "8px",
+              "margin-mobile": "20px",
+              gutter: "24px",
+              "margin-desktop": "64px",
+              "section-gap": "80px",
+            },
+            fontFamily: {
+              "headline-lg": ["Source Serif 4"],
+              "headline-xl": ["Source Serif 4"],
+              caption: ["Source Sans 3"],
+              "body-lg": ["Source Sans 3"],
+              "headline-md": ["Source Serif 4"],
+              "label-caps": ["Source Sans 3"],
+              "headline-lg-mobile": ["Source Serif 4"],
+              "body-md": ["Source Sans 3"],
+            },
+            fontSize: {
+              "headline-lg": [
+                "32px",
+                { lineHeight: "40px", fontWeight: "600" },
+              ],
+              "headline-xl": [
+                "48px",
+                {
+                  lineHeight: "60px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              caption: ["12px", { lineHeight: "16px", fontWeight: "400" }],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+              "label-caps": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.1em",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg-mobile": [
+                "28px",
+                { lineHeight: "36px", fontWeight: "600" },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-surface text-on-surface font-body-md antialiased">
+    <!-- Top Navigation Shell -->
+    <header
+      class="w-full top-0 sticky z-50 border-b border-outline-variant/20 bg-surface/95 backdrop-blur-sm"
+    >
+      <div
+        class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-4"
+      >
+        <div
+          class="font-headline-lg text-headline-lg text-primary italic tracking-tight"
+        >
+          Adv. Ashutosh Vasantrao Minde
+        </div>
+        <nav class="hidden md:flex gap-8 items-center">
+          <a
+            class="text-secondary font-medium hover:text-primary transition-colors"
+            href="{{ url_for('public.home') }}"
+            >Home</a
+          >
+          <a
+            class="text-secondary font-medium hover:text-primary transition-colors"
+            href="{{ url_for('public.about') }}"
+            >About</a
+          >
+          <a
+            class="text-secondary font-medium hover:text-primary transition-colors"
+            href="{{ url_for('public.services') }}"
+            >Services</a
+          >
+          <a
+            class="text-secondary font-medium hover:text-primary transition-colors"
+            href="{{ url_for('public.resources') }}"
+            >Resources</a
+          >
+          <a
+            class="text-primary font-bold border-b-2 border-primary pb-1"
+            href="{{ url_for('public.faq') }}"
+            >FAQ</a
+          >
+          <a
+            class="text-secondary font-medium hover:text-primary transition-colors"
+            href="{{ url_for('public.contact') }}"
+            >Contact</a
+          >
+        </nav>
+        <div class="flex gap-4 items-center">
+          <span class="material-symbols-outlined text-primary cursor-pointer"
+            >chat</span
+          >
+          <span class="material-symbols-outlined text-primary cursor-pointer"
+            >language</span
+          >
+        </div>
+      </div>
+    </header>
+    <main
+      class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap"
+    >
+      <!-- Search & Hero -->
+      <section class="mb-section-gap max-w-3xl">
+        <h1 class="font-headline-xl text-headline-xl text-primary mb-4">
+          Legal Guidance &amp; FAQ
+        </h1>
+        <p class="text-secondary font-body-lg mb-8">
+          Clarity for your property matters in Maharashtra. We provide
+          definitive answers to common legal inquiries regarding registration,
+          duty, and chambers procedure.
+        </p>
+        <div class="relative group">
+          <span
+            class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline"
+            >search</span
+          >
+          <input
+            class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg transition-all outline-none text-body-md"
+            placeholder="Search legal topics (e.g., 'Gift Deed', 'LBT', 'Stamp Duty')"
+            type="text"
+          />
+        </div>
+      </section>
+      <!-- FAQ Categories -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+        <!-- Sidebar Navigation -->
+        <aside class="lg:col-span-3 sticky top-32 hidden lg:block">
+          <nav class="flex flex-col gap-2">
+            <a
+              class="px-4 py-3 bg-primary-container text-on-primary-container font-bold rounded-lg transition-all flex items-center justify-between"
+              href="#stamp-duty"
+            >
+              <span>Stamp Duty</span>
+              <span class="material-symbols-outlined text-sm"
+                >chevron_right</span
+              >
+            </a>
+            <a
+              class="px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all"
+              href="#registration"
+              >Registration</a
+            >
+            <a
+              class="px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all"
+              href="#general"
+              >General</a
+            >
+          </nav>
+        </aside>
+        <!-- FAQ Content Area -->
+        <div class="lg:col-span-9 space-y-16">
+          <!-- Topic: Stamp Duty -->
+          <section class="scroll-mt-32" id="stamp-duty">
+            <div class="flex items-center gap-3 mb-8">
+              <div class="w-8 h-[2px] bg-tertiary-fixed-dim"></div>
+              <h2
+                class="font-label-caps text-label-caps text-on-tertiary-container uppercase tracking-widest"
+              >
+                Stamp Duty
+              </h2>
+            </div>
+            <div class="space-y-4">
+              <!-- Accordion Item 1 -->
+              <div
+                class="accordion-item gold-leaf-top bg-surface-container-lowest border border-outline-variant/30 rounded-lg group transition-all hover:shadow-sm"
+              >
+                <button
+                  class="w-full text-left px-6 py-5 flex justify-between items-center"
+                  onclick="toggleAccordion(this)"
+                >
+                  <span
+                    class="font-headline-md text-headline-md text-primary pr-8"
+                    >How is Stamp Duty calculated for a residential property in
+                    Mumbai?</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-outline transition-transform chevron"
+                    >expand_more</span
+                  >
+                </button>
+                <div class="accordion-content px-6">
+                  <div class="font-body-md text-on-surface-variant space-y-4">
+                    <p>
+                      Stamp Duty in Mumbai is typically calculated based on the
+                      ready reckoner rates or the agreement value, whichever is
+                      higher. For residential units, the rate currently stands
+                      at 6% of the market value, which includes 5% Stamp Duty
+                      and a 1% Metro Cess for properties within the BMC limits.
+                    </p>
+                    <p>
+                      Additional local body taxes or surcharges may apply
+                      depending on specific municipal jurisdictions. We
+                      recommend checking the latest government notifications as
+                      rates are subject to periodic revisions by the state
+                      government.
+                    </p>
+                    <p class="pt-2 border-t border-outline-variant/20 italic">
+                      Need help with your specific situation?
+                      <a
+                        class="text-primary font-bold underline decoration-tertiary-fixed-dim underline-offset-4"
+                        href="{{ url_for('public.contact') }}"
+                        >Request a consultation</a
+                      >.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- Accordion Item 2 -->
+              <div
+                class="accordion-item gold-leaf-top bg-surface-container-lowest border border-outline-variant/30 rounded-lg group transition-all hover:shadow-sm"
+              >
+                <button
+                  class="w-full text-left px-6 py-5 flex justify-between items-center"
+                  onclick="toggleAccordion(this)"
+                >
+                  <span
+                    class="font-headline-md text-headline-md text-primary pr-8"
+                    >Are there any stamp duty exemptions for senior
+                    citizens?</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-outline transition-transform chevron"
+                    >expand_more</span
+                  >
+                </button>
+                <div class="accordion-content px-6">
+                  <div class="font-body-md text-on-surface-variant space-y-4">
+                    <p>
+                      While Maharashtra offers concessions for female homebuyers
+                      in certain categories, there is currently no universal
+                      statewide exemption specifically for senior citizens
+                      regarding stamp duty. However, specific housing schemes
+                      and redevelopment projects may offer nuanced benefits.
+                    </p>
+                    <p>
+                      It is crucial to examine the specific type of deed being
+                      executed, as certain family-based gift deeds or partitions
+                      may attract lower nominal rates regardless of the age of
+                      the parties involved.
+                    </p>
+                    <p class="pt-2 border-t border-outline-variant/20 italic">
+                      Need help with your specific situation?
+                      <a
+                        class="text-primary font-bold underline decoration-tertiary-fixed-dim underline-offset-4"
+                        href="{{ url_for('public.contact') }}"
+                        >Request a consultation</a
+                      >.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <!-- Topic: Registration -->
+          <section class="scroll-mt-32" id="registration">
+            <div class="flex items-center gap-3 mb-8">
+              <div class="w-8 h-[2px] bg-tertiary-fixed-dim"></div>
+              <h2
+                class="font-label-caps text-label-caps text-on-tertiary-container uppercase tracking-widest"
+              >
+                Registration
+              </h2>
+            </div>
+            <div class="space-y-4">
+              <!-- Accordion Item 3 -->
+              <div
+                class="accordion-item gold-leaf-top bg-surface-container-lowest border border-outline-variant/30 rounded-lg group transition-all hover:shadow-sm"
+              >
+                <button
+                  class="w-full text-left px-6 py-5 flex justify-between items-center"
+                  onclick="toggleAccordion(this)"
+                >
+                  <span
+                    class="font-headline-md text-headline-md text-primary pr-8"
+                    >What documents are essential for property registration in
+                    Pune?</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-outline transition-transform chevron"
+                    >expand_more</span
+                  >
+                </button>
+                <div class="accordion-content px-6">
+                  <div class="font-body-md text-on-surface-variant space-y-4">
+                    <p>
+                      Essential documents include the original Sale Agreement,
+                      PAN cards of all parties, and valid identity/address proof
+                      like Aadhaar. You must also produce the proof of payment
+                      for the full Stamp Duty amount and the Registration Fee,
+                      typically paid through the GRAS system.
+                    </p>
+                    <p>
+                      For properties under construction or within a cooperative
+                      society, a 'No Objection Certificate' (NOC) and the
+                      Occupation Certificate (OC) may be required to verify the
+                      legal standing of the structure before the sub-registrar.
+                    </p>
+                    <p class="pt-2 border-t border-outline-variant/20 italic">
+                      Need help with your specific situation?
+                      <a
+                        class="text-primary font-bold underline decoration-tertiary-fixed-dim underline-offset-4"
+                        href="{{ url_for('public.contact') }}"
+                        >Request a consultation</a
+                      >.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <!-- Topic: General -->
+          <section class="scroll-mt-32" id="general">
+            <div class="flex items-center gap-3 mb-8">
+              <div class="w-8 h-[2px] bg-tertiary-fixed-dim"></div>
+              <h2
+                class="font-label-caps text-label-caps text-on-tertiary-container uppercase tracking-widest"
+              >
+                General
+              </h2>
+            </div>
+            <div class="space-y-4">
+              <!-- Accordion Item 4 -->
+              <div
+                class="accordion-item gold-leaf-top bg-surface-container-lowest border border-outline-variant/30 rounded-lg group transition-all hover:shadow-sm"
+              >
+                <button
+                  class="w-full text-left px-6 py-5 flex justify-between items-center"
+                  onclick="toggleAccordion(this)"
+                >
+                  <span
+                    class="font-headline-md text-headline-md text-primary pr-8"
+                    >How long does the average Title Search take?</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-outline transition-transform chevron"
+                    >expand_more</span
+                  >
+                </button>
+                <div class="accordion-content px-6">
+                  <div class="font-body-md text-on-surface-variant space-y-4">
+                    <p>
+                      A comprehensive Title Search for a property in Maharashtra
+                      usually takes between 7 to 14 working days. This timeframe
+                      allows our chambers to verify records from the last 30
+                      years at the Sub-Registrar's office and check for any
+                      existing encumbrances or litigations.
+                    </p>
+                    <p>
+                      The duration may extend if historical records are not
+                      digitized or if the property has a complex chain of
+                      ownership involving multiple legal heirs or historical
+                      disputes.
+                    </p>
+                    <p class="pt-2 border-t border-outline-variant/20 italic">
+                      Need help with your specific situation?
+                      <a
+                        class="text-primary font-bold underline decoration-tertiary-fixed-dim underline-offset-4"
+                        href="{{ url_for('public.contact') }}"
+                        >Request a consultation</a
+                      >.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <!-- Featured Banner / Trust Signal -->
+      <section class="mt-section-gap">
+        <div
+          class="bg-primary-container rounded-xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 overflow-hidden relative"
+        >
+          <div class="z-10">
+            <h3
+              class="font-headline-lg text-headline-lg text-primary-fixed mb-4"
+            >
+              Still have unanswered questions?
+            </h3>
+            <p class="text-on-primary-container max-w-lg mb-8">
+              Our legal experts are available for detailed consultations
+              regarding property disputes, verification, and documentation.
+              Stability begins with legal certainty.
+            </p>
+            <button
+              type="button"
+              onclick="window.location.href='{{ url_for('public.contact') }}'"
+              class="px-8 py-4 bg-primary-fixed text-on-primary-fixed font-bold rounded shadow-lg hover:scale-[1.02] transition-transform"
+            >
+              Schedule Legal Audit
+            </button>
+          </div>
+          <div
+            class="relative w-full md:w-1/3 h-48 md:h-64 z-10 flex items-center justify-center"
+          >
+            <img
+              class="w-full h-full object-cover rounded shadow-2xl opacity-80 border border-outline/30"
+              data-alt="A sophisticated still life photography of a traditional brass lawyer scale of justice sitting on a polished dark mahogany desk. The background is a blurred library of leather-bound legal books. Lighting is soft and golden, creating a professional and historical atmosphere that conveys trust, stability, and wisdom."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrbBX8JA0XWebPqAogiYruYqTmkxMhJwPudTdobmPyLN5ZyuVbry7Z1bKCR1tq_Wiu4EGkWhhaDg4n35IKlv0HQ4MbxjmuqYLmBlx9XKrIMDaymlqda18eWh4i0XIGiuwMyULL3i9bVSFuKiAqiNQvdd0BoIZnPh_LWtGpvAGwI-jNby5oqWfWwAf3soLpdv-HIcmicxHB3_ltGyT768DQ4qMWe8-7Mrmib5KkMBfxtTbsdcBauAK4mQRb6XAAJonJ7z7fJ99ScWk"
+            />
+          </div>
+          <!-- Subtle Pattern Overlay -->
+          <div
+            class="absolute inset-0 opacity-5 pointer-events-none"
+            style="
+              background-image: radial-gradient(
+                circle at 2px 2px,
+                white 1px,
+                transparent 0
+              );
+              background-size: 24px 24px;
+            "
+          ></div>
+        </div>
+      </section>
+    </main>
+    <!-- Footer Shell -->
+    <footer
+      class="w-full relative bottom-0 bg-surface-container-highest border-t border-outline-variant/30"
+    >
+      <div
+        class="w-full py-section-gap px-margin-desktop max-w-container-max mx-auto flex flex-col gap-gutter"
+      >
+        <div
+          class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8"
+        >
+          <div>
+            <div class="font-headline-md text-headline-md text-primary mb-2">
+              Adv. Chambers
+            </div>
+            <p class="text-secondary max-w-md">
+              Specializing in Maharashtra Property Law, Registration, and Title
+              Verification with over 15 years of combined legal expertise.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-6">
+            <a
+              class="text-secondary hover:text-primary transition-colors text-label-caps uppercase"
+              href="#"
+              >Privacy Policy</a
+            >
+            <a
+              class="text-secondary hover:text-primary transition-colors text-label-caps uppercase"
+              href="#"
+              >Terms of Service</a
+            >
+            <a
+              class="text-secondary hover:text-primary transition-colors text-label-caps uppercase"
+              href="#"
+              >Disclaimer</a
+            >
+            <a
+              class="text-secondary hover:text-primary transition-colors text-label-caps uppercase"
+              href="#"
+              >Sitemap</a
+            >
+          </div>
+        </div>
+        <div
+          class="pt-8 border-t border-outline-variant/20 flex flex-col md:flex-row justify-between text-secondary text-body-md opacity-80"
+        >
+          <p>
+            © 2024 Adv. Chambers | Enrolment No: MAH/0000/2024. In compliance
+            with Bar Council of India Rule 36.
+          </p>
+          <div class="flex gap-4 mt-4 md:mt-0">
+            <span class="material-symbols-outlined">gavel</span>
+            <span class="material-symbols-outlined">account_balance</span>
+            <span class="material-symbols-outlined">verified_user</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      function toggleAccordion(button) {
+        const item = button.parentElement;
+        const isActive = item.classList.contains("active");
+
+        // Close all items in the same section for clarity
+        const allItems = item.parentElement.querySelectorAll(".accordion-item");
+        allItems.forEach((i) => i.classList.remove("active"));
+
+        if (!isActive) {
+          item.classList.add("active");
+        }
+      }
+
+      // Active State Navigation Logic
+      window.addEventListener("scroll", () => {
+        const sections = ["stamp-duty", "registration", "general"];
+        let current = "stamp-duty";
+
+        sections.forEach((id) => {
+          const section = document.getElementById(id);
+          const sectionTop = section.offsetTop;
+          if (window.pageYOffset >= sectionTop - 150) {
+            current = id;
+          }
+        });
+
+        const navLinks = document.querySelectorAll("aside nav a");
+        navLinks.forEach((link) => {
+          link.classList.remove(
+            "bg-primary-container",
+            "text-on-primary-container",
+            "font-bold",
+          );
+          link.classList.add(
+            "text-on-surface-variant",
+            "hover:bg-surface-container-highest",
+          );
+
+          // Remove the arrow from all
+          const arrow = link.querySelector(".material-symbols-outlined");
+          if (arrow) arrow.style.display = "none";
+
+          if (link.getAttribute("href").substring(1) === current) {
+            link.classList.add(
+              "bg-primary-container",
+              "text-on-primary-container",
+              "font-bold",
+            );
+            link.classList.remove(
+              "text-on-surface-variant",
+              "hover:bg-surface-container-highest",
+            );
+            if (arrow) arrow.style.display = "block";
+          }
+        });
+      });
+
+      // Initialize first arrow visibility
+      document
+        .querySelectorAll("aside nav a .material-symbols-outlined")
+        .forEach((arrow, idx) => {
+          if (idx !== 0) arrow.style.display = "none";
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,718 @@
+<!doctype html>
+
+<html class="scroll-smooth" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Resources | Adv. Ashutosh Vasantrao Bhide</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,600&amp;family=Source+Sans+3:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="{{ url_for('static', filename='css/styles.css') }}"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 300,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .scale-98-active:active {
+        transform: scale(0.98);
+      }
+      .bg-cream-gradient {
+        background: linear-gradient(180deg, #faf8f4 0%, #ffffff 100%);
+      }
+      .gold-leaf-border {
+        border-top: 2px solid #b08d57;
+      }
+      .text-justify-custom {
+        text-align: justify;
+        text-justify: inter-word;
+      }
+    </style>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-low": "#f5f3f5",
+              "tertiary-container": "#3b2600",
+              "on-surface": "#1b1b1d",
+              "surface-container-high": "#eae7ea",
+              "on-primary-container": "#8291ad",
+              "on-background": "#1b1b1d",
+              "inverse-on-surface": "#f2f0f2",
+              "error-container": "#ffdad6",
+              "primary-container": "#1b2a41",
+              "surface-container-lowest": "#ffffff",
+              "inverse-surface": "#303032",
+              "primary-fixed": "#d5e3ff",
+              "secondary-fixed-dim": "#c8c6c3",
+              "on-surface-variant": "#44474d",
+              "surface-tint": "#505f79",
+              "on-secondary-fixed-variant": "#474744",
+              "on-tertiary-fixed": "#281800",
+              "on-tertiary": "#ffffff",
+              tertiary: "#201300",
+              surface: "#fbf9fb",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#ffdeae",
+              "on-primary-fixed-variant": "#394760",
+              "surface-container-highest": "#e4e2e4",
+              "primary-fixed-dim": "#b8c7e5",
+              "on-primary-fixed": "#0c1c32",
+              primary: "#05152b",
+              outline: "#75777e",
+              "secondary-container": "#e1dfdc",
+              background: "#fbf9fb",
+              "on-tertiary-fixed-variant": "#5d4213",
+              "on-secondary-container": "#636360",
+              error: "#ba1a1a",
+              "on-secondary": "#ffffff",
+              "surface-variant": "#e4e2e4",
+              secondary: "#5e5e5c",
+              "inverse-primary": "#b8c7e5",
+              "on-error-container": "#93000a",
+              "surface-bright": "#fbf9fb",
+              "secondary-fixed": "#e4e2de",
+              "on-secondary-fixed": "#1b1c1a",
+              "tertiary-fixed-dim": "#e8c086",
+              "surface-dim": "#dbd9dc",
+              "on-tertiary-container": "#ae8b55",
+              "outline-variant": "#c5c6ce",
+              "surface-container": "#efedef",
+              "on-error": "#ffffff",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              "container-max": "1200px",
+              unit: "8px",
+              "margin-mobile": "20px",
+              gutter: "24px",
+              "margin-desktop": "64px",
+              "section-gap": "80px",
+            },
+            fontFamily: {
+              "headline-lg": ['"Source Serif 4"'],
+              "headline-xl": ['"Source Serif 4"'],
+              caption: ['"Source Sans 3"'],
+              "body-lg": ['"Source Sans 3"'],
+              "headline-md": ['"Source Serif 4"'],
+              "label-caps": ['"Source Sans 3"'],
+              "body-md": ['"Source Sans 3"'],
+            },
+            fontSize: {
+              "headline-lg": [
+                "32px",
+                { lineHeight: "40px", fontWeight: "600" },
+              ],
+              "headline-xl": [
+                "48px",
+                {
+                  lineHeight: "60px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              caption: ["12px", { lineHeight: "16px", fontWeight: "400" }],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+              "label-caps": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.1em",
+                  fontWeight: "700",
+                },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-surface font-body-md text-on-surface min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed"
+  >
+    <!-- Top Navigation Bar -->
+    <header
+      class="w-full top-0 sticky z-50 border-b border-outline-variant/20 bg-surface/95 backdrop-blur-sm"
+    >
+      <nav
+        class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-4"
+      >
+        <div
+          class="font-headline-lg text-headline-lg text-primary italic tracking-tight"
+        >
+          Adv. Ashutosh Vasantrao Minde
+        </div>
+        <div class="hidden md:flex items-center gap-gutter">
+          <a
+            class="text-secondary font-medium hover:text-primary transition-colors font-body-md text-body-md"
+            href="{{ url_for('public.home') }}"
+            >Home</a
+          >
+          <a
+            class="text-secondary font-medium hover:text-primary transition-colors font-body-md text-body-md"
+            href="{{ url_for('public.about') }}"
+            >About</a
+          >
+          <a
+            class="text-secondary font-medium hover:text-primary transition-colors font-body-md text-body-md"
+            href="{{ url_for('public.services') }}"
+            >Services</a
+          >
+          <a
+            class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md"
+            href="{{ url_for('public.resources') }}"
+            >Resources</a
+          >
+          <a
+            class="text-secondary font-medium hover:text-primary transition-colors font-body-md text-body-md"
+            href="{{ url_for('public.faq') }}"
+            >FAQ</a
+          >
+          <a
+            class="text-secondary font-medium hover:text-primary transition-colors font-body-md text-body-md"
+            href="{{ url_for('public.contact') }}"
+            >Contact</a
+          >
+        </div>
+        <div class="flex gap-4">
+          <span
+            class="material-symbols-outlined text-primary cursor-pointer hover:opacity-70 transition-opacity"
+            data-icon="chat"
+            >chat</span
+          >
+          <span
+            class="material-symbols-outlined text-primary cursor-pointer hover:opacity-70 transition-opacity"
+            data-icon="language"
+            >language</span
+          >
+        </div>
+      </nav>
+    </header>
+    <main class="max-w-container-max mx-auto px-margin-desktop py-12">
+      <!-- Search & Filter Header -->
+      <section class="mb-section-gap">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-gutter border-b border-outline-variant/20 pb-8"
+        >
+          <div class="max-w-2xl">
+            <h1 class="font-headline-xl text-headline-xl text-primary mb-4">
+              Legal Knowledge Base
+            </h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant">
+              Authored insights into Maharashtra property laws, compliance, and
+              procedural navigation.
+            </p>
+          </div>
+          <div class="w-full md:w-80">
+            <div class="relative group">
+              <span
+                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors"
+                data-icon="search"
+                >search</span
+              >
+              <input
+                class="w-full bg-white border border-outline-variant rounded-lg py-3 pl-11 pr-4 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-outline/60"
+                placeholder="Search articles..."
+                type="text"
+              />
+            </div>
+          </div>
+        </div>
+        <!-- Category Pills -->
+        <div class="flex flex-wrap gap-3 mt-8">
+          <button
+            class="px-6 py-2 rounded-full bg-primary text-white font-label-caps text-label-caps transition-all"
+          >
+            All Resources
+          </button>
+          <button
+            class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary font-label-caps text-label-caps transition-all"
+          >
+            Property Registration
+          </button>
+          <button
+            class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary font-label-caps text-label-caps transition-all"
+          >
+            Stamp Duty
+          </button>
+          <button
+            class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary font-label-caps text-label-caps transition-all"
+          >
+            RERA Compliance
+          </button>
+          <button
+            class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary font-label-caps text-label-caps transition-all"
+          >
+            Documentation
+          </button>
+        </div>
+      </section>
+      <!-- Article Bento Grid -->
+      <section
+        class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-section-gap"
+      >
+        <!-- Featured Card -->
+        <div
+          class="md:col-span-8 bg-white p-8 rounded-lg border border-outline-variant/20 shadow-sm gold-leaf-border flex flex-col justify-between group cursor-pointer"
+        >
+          <div>
+            <div class="flex items-center gap-4 mb-6">
+              <span
+                class="bg-primary-container text-on-primary-container px-3 py-1 font-label-caps text-label-caps rounded"
+                >Primary Insight</span
+              >
+              <span class="text-outline font-label-caps text-label-caps"
+                >8 min read</span
+              >
+            </div>
+            <h2
+              class="font-headline-lg text-headline-lg text-primary mb-4 group-hover:text-primary-container transition-colors"
+            >
+              Comprehensive Guide to Maharashtra's Integrated Land Records
+              System
+            </h2>
+            <p class="text-body-lg text-on-surface-variant mb-8 line-clamp-3">
+              Navigating the digital transition of land records in Maharashtra
+              requires a nuanced understanding of Mahabhulekh and the
+              implications for property title verification.
+            </p>
+          </div>
+          <div
+            class="flex items-center justify-between border-t border-outline-variant/10 pt-6"
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center"
+              >
+                <span
+                  class="material-symbols-outlined text-primary"
+                  data-icon="account_balance"
+                  >account_balance</span
+                >
+              </div>
+              <span class="font-label-caps text-label-caps text-on-surface"
+                >By Adv. Ashutosh Vasantrao Bhide</span
+              >
+            </div>
+            <span
+              class="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform"
+              data-icon="arrow_forward"
+              >arrow_forward</span
+            >
+          </div>
+        </div>
+        <!-- Small Card 1 -->
+        <article
+          class="md:col-span-4 bg-white p-6 rounded-lg border border-outline-variant/20 flex flex-col hover:shadow-md transition-shadow cursor-pointer"
+        >
+          <span
+            class="text-on-tertiary-container bg-tertiary-fixed text-[11px] font-bold tracking-widest uppercase mb-4 self-start px-2 py-0.5 rounded"
+            >RERA</span
+          >
+          <h3 class="font-headline-md text-headline-md text-primary mb-2">
+            Impact of RERA Section 13 on Advance Payments
+          </h3>
+          <p class="text-on-surface-variant line-clamp-2 mb-6">
+            Clarifying the legal ceiling for booking amounts and the developer's
+            duty to register agreements.
+          </p>
+          <div class="mt-auto flex justify-between items-center text-outline">
+            <span class="font-label-caps text-[12px]">5 min read</span>
+            <span
+              class="material-symbols-outlined text-sm"
+              data-icon="open_in_new"
+              >open_in_new</span
+            >
+          </div>
+        </article>
+        <!-- Small Card 2 -->
+        <article
+          class="md:col-span-4 bg-white p-6 rounded-lg border border-outline-variant/20 flex flex-col hover:shadow-md transition-shadow cursor-pointer"
+        >
+          <span
+            class="text-on-primary-container bg-primary-fixed text-[11px] font-bold tracking-widest uppercase mb-4 self-start px-2 py-0.5 rounded"
+            >Stamp Duty</span
+          >
+          <h3 class="font-headline-md text-headline-md text-primary mb-2">
+            Understanding Gift Deed Regulations in Maharashtra
+          </h3>
+          <p class="text-on-surface-variant line-clamp-2 mb-6">
+            A detailed analysis of Article 34 and the specific concessions for
+            close blood relatives.
+          </p>
+          <div class="mt-auto flex justify-between items-center text-outline">
+            <span class="font-label-caps text-[12px]">6 min read</span>
+            <span
+              class="material-symbols-outlined text-sm"
+              data-icon="open_in_new"
+              >open_in_new</span
+            >
+          </div>
+        </article>
+        <!-- Small Card 3 -->
+        <article
+          class="md:col-span-4 bg-white p-6 rounded-lg border border-outline-variant/20 flex flex-col hover:shadow-md transition-shadow cursor-pointer"
+        >
+          <span
+            class="text-on-tertiary-container bg-tertiary-fixed text-[11px] font-bold tracking-widest uppercase mb-4 self-start px-2 py-0.5 rounded"
+            >Documentation</span
+          >
+          <h3 class="font-headline-md text-headline-md text-primary mb-2">
+            Understanding 7/12 Extracts: A Legal Primer
+          </h3>
+          <p class="text-on-surface-variant line-clamp-2 mb-6">
+            Decoding the 'Bhitle' and 'Kul' columns to ensure clean marketable
+            title for agricultural land.
+          </p>
+          <div class="mt-auto flex justify-between items-center text-outline">
+            <span class="font-label-caps text-[12px]">4 min read</span>
+            <span
+              class="material-symbols-outlined text-sm"
+              data-icon="open_in_new"
+              >open_in_new</span
+            >
+          </div>
+        </article>
+        <!-- Small Card 4 -->
+        <article
+          class="md:col-span-4 bg-white p-6 rounded-lg border border-outline-variant/20 flex flex-col hover:shadow-md transition-shadow cursor-pointer"
+        >
+          <span
+            class="text-on-primary-container bg-primary-fixed text-[11px] font-bold tracking-widest uppercase mb-4 self-start px-2 py-0.5 rounded"
+            >Property Tax</span
+          >
+          <h3 class="font-headline-md text-headline-md text-primary mb-2">
+            Appeal Process for BMC Property Tax Assessments
+          </h3>
+          <p class="text-on-surface-variant line-clamp-2 mb-6">
+            Step-by-step procedural guide for contesting unfair valuation under
+            the Capital Value system.
+          </p>
+          <div class="mt-auto flex justify-between items-center text-outline">
+            <span class="font-label-caps text-[12px]">7 min read</span>
+            <span
+              class="material-symbols-outlined text-sm"
+              data-icon="open_in_new"
+              >open_in_new</span
+            >
+          </div>
+        </article>
+      </section>
+      <!-- Sample Article Template Section -->
+      <hr class="border-outline-variant/30 mb-section-gap" />
+      <section
+        class="max-w-4xl mx-auto bg-white rounded-xl border border-outline-variant/10 shadow-sm overflow-hidden mb-section-gap"
+      >
+        <div
+          class="h-64 relative bg-surface-container-high"
+          data-alt="A sophisticated editorial photograph of a high-end legal office in Mumbai. The setting is filled with warm, ambient lighting hitting rich wooden textures. In the foreground, a stack of formal property documents sits next to an antique inkwell. The overall style is corporate modern, using a palette of deep navy and muted gold tones to evoke an atmosphere of established trust and quiet professionalism."
+          style="
+            background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAjw2NKTKjMCyTn2EGVSOH6DLVzhX-0wE5jeoAYLopXhn1a8KMRlbb0b4BEgx2bsHIrdHBje3JsZW5rxqWwLZep4CJC1dogc98u1PVeM5kTbsgoHEIkNm3JYjxW6pja-TLEfZbsWR0hoMRoiJxuwLHt_tyfSiSTGmb7gui5h7UYKbGHKJwuOueS_Hoyk0lW4-6-3Vww3VRKKqD4J-RA2oyhCbXRKKR29tYoQCtDhv3-sf6eW16CsZPSA-k1vu1b-oPfHNNOg78rolg&quot;);
+          "
+        ></div>
+        <div class="p-12 md:p-16">
+          <div class="mb-12">
+            <span
+              class="font-label-caps text-label-caps text-on-tertiary-container bg-tertiary-fixed px-3 py-1 rounded mb-6 inline-block"
+              >Technical Resource</span
+            >
+            <h2
+              class="font-headline-xl text-headline-xl text-primary leading-tight mb-6"
+            >
+              Demystifying the Conveyance Deed Registration Process
+            </h2>
+            <div
+              class="flex items-center gap-6 text-on-surface-variant font-body-md border-y border-outline-variant/20 py-4"
+            >
+              <span class="flex items-center gap-2"
+                ><span
+                  class="material-symbols-outlined text-sm"
+                  data-icon="calendar_today"
+                  >calendar_today</span
+                >
+                Oct 24, 2024</span
+              >
+              <span class="flex items-center gap-2"
+                ><span
+                  class="material-symbols-outlined text-sm"
+                  data-icon="timer"
+                  >timer</span
+                >
+                12 min exhaustive read</span
+              >
+            </div>
+          </div>
+          <div class="prose prose-slate max-w-none text-on-surface">
+            <p
+              class="text-body-lg text-on-surface-variant mb-8 text-justify-custom italic border-l-4 border-primary pl-6"
+            >
+              Conveyance is the legal process of transferring the ownership of
+              property from the seller (or developer) to the buyer (or a
+              Co-operative Housing Society). In Maharashtra, failure to execute
+              a conveyance deed remains a primary cause of litigation in real
+              estate.
+            </p>
+            <h4 class="font-headline-md text-headline-md text-primary mb-6">
+              1. The Statutory Requirement
+            </h4>
+            <p
+              class="text-body-md text-on-surface mb-8 leading-relaxed text-justify-custom"
+            >
+              Under the Maharashtra Ownership Flats Act (MOFA), 1963, a promoter
+              is legally obligated to convey the title to the society within
+              four months of its registration. Despite this, many developers
+              delay the process to retain FSI/TDR rights, leading to the
+              necessity of 'Deemed Conveyance'.
+            </p>
+            <!-- Checklist Box -->
+            <div
+              class="bg-surface-container-low p-8 rounded-lg mb-10 border border-primary/10"
+            >
+              <h5
+                class="font-label-caps text-label-caps text-primary mb-6 flex items-center gap-2"
+              >
+                <span class="material-symbols-outlined" data-icon="checklist"
+                  >checklist</span
+                >
+                Key Documents Needed for Registration
+              </h5>
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                  <span
+                    class="material-symbols-outlined text-primary text-lg"
+                    data-icon="check_box"
+                    >check_box</span
+                  >
+                  <span class="font-body-md"
+                    >7/12 Extract or Property Card (last 3 months)</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="material-symbols-outlined text-primary text-lg"
+                    data-icon="check_box"
+                    >check_box</span
+                  >
+                  <span class="font-body-md"
+                    >Commencement Certificate &amp; Occupation Certificate
+                    (OC)</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="material-symbols-outlined text-primary text-lg"
+                    data-icon="check_box"
+                    >check_box</span
+                  >
+                  <span class="font-body-md"
+                    >Draft of the Sale/Conveyance Deed on non-judicial stamp
+                    paper</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="material-symbols-outlined text-primary text-lg"
+                    data-icon="check_box"
+                    >check_box</span
+                  >
+                  <span class="font-body-md"
+                    >Payment Proof of Stamp Duty and Registration Fees
+                    (e-Challan)</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="material-symbols-outlined text-primary text-lg"
+                    data-icon="check_box"
+                    >check_box</span
+                  >
+                  <span class="font-body-md"
+                    >Resolution passed by the Housing Society to accept
+                    Conveyance</span
+                  >
+                </li>
+              </ul>
+            </div>
+            <h4 class="font-headline-md text-headline-md text-primary mb-6">
+              2. Procedural Roadmap
+            </h4>
+            <p
+              class="text-body-md text-on-surface mb-6 leading-relaxed text-justify-custom"
+            >
+              The registration takes place at the office of the Sub-Registrar of
+              Assurances within whose jurisdiction the property is situated.
+              Both parties must be present with valid identity proofs and
+              witnesses. The modern IGR Maharashtra portal allows for
+              pre-appointment booking, which has significantly streamlined the
+              process.
+            </p>
+          </div>
+          <!-- Soft CTA -->
+          <div
+            class="mt-16 pt-12 border-t border-outline-variant/30 flex flex-col md:flex-row items-center justify-between gap-gutter"
+          >
+            <div>
+              <h6 class="font-headline-md text-headline-md text-primary mb-2">
+                Need procedural assistance?
+              </h6>
+              <p class="text-on-surface-variant font-body-md">
+                Our chambers provide end-to-end support for property
+                registration and title searches.
+              </p>
+            </div>
+            <a
+              class="px-8 py-4 bg-primary text-white rounded font-label-caps text-label-caps hover:bg-primary-container transition-all flex items-center gap-2 shrink-0"
+              href="{{ url_for('public.contact') }}"
+            >
+              Request Consultation
+              <span
+                class="material-symbols-outlined text-sm"
+                data-icon="calendar_month"
+                >calendar_month</span
+              >
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer
+      class="bg-surface-container-highest border-t border-outline-variant/30"
+    >
+      <div
+        class="w-full py-section-gap px-margin-desktop max-w-container-max mx-auto flex flex-col gap-gutter"
+      >
+        <div
+          class="flex flex-col md:flex-row justify-between items-start gap-gutter"
+        >
+          <div>
+            <div class="font-headline-md text-headline-md text-primary mb-4">
+              Adv. Chambers
+            </div>
+            <p class="max-w-sm text-secondary font-body-md">
+              Dedicated to providing precise legal counsel in the domain of
+              Maharashtra Property Law and Civil Litigation.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-16">
+            <div class="flex flex-col gap-4">
+              <span class="font-label-caps text-label-caps text-primary"
+                >Resources</span
+              >
+              <a
+                class="text-secondary hover:text-primary transition-colors font-body-md"
+                href="#"
+                >Case Studies</a
+              >
+              <a
+                class="text-secondary hover:text-primary transition-colors font-body-md"
+                href="#"
+                >Legal Updates</a
+              >
+              <a
+                class="text-secondary hover:text-primary transition-colors font-body-md"
+                href="#"
+                >Documentation Guide</a
+              >
+            </div>
+            <div class="flex flex-col gap-4">
+              <span class="font-label-caps text-label-caps text-primary"
+                >Information</span
+              >
+              <a
+                class="text-secondary hover:text-primary transition-colors font-body-md"
+                href="#"
+                >Disclaimer</a
+              >
+              <a
+                class="text-secondary hover:text-primary transition-colors font-body-md"
+                href="#"
+                >Privacy Policy</a
+              >
+              <a
+                class="text-secondary hover:text-primary transition-colors font-body-md"
+                href="{{ url_for('public.contact') }}"
+                >Contact</a
+              >
+            </div>
+          </div>
+        </div>
+        <div
+          class="border-t border-outline-variant/20 pt-8 flex flex-col md:flex-row justify-between gap-4"
+        >
+          <div class="font-body-md text-secondary opacity-80">
+            © 2024 Adv. Chambers | Enrolment No: MAH/0000/2024. In compliance
+            with Bar Council of India Rule 36.
+          </div>
+          <div class="flex gap-6">
+            <a
+              class="text-secondary hover:text-primary transition-colors"
+              href="#"
+              >Privacy Policy</a
+            >
+            <a
+              class="text-secondary hover:text-primary transition-colors"
+              href="#"
+              >Terms of Service</a
+            >
+            <a
+              class="text-secondary hover:text-primary transition-colors"
+              href="#"
+              >Disclaimer</a
+            >
+            <a
+              class="text-secondary hover:text-primary transition-colors"
+              href="#"
+              >Sitemap</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      // Micro-interaction for filter buttons
+      document.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          if (this.classList.contains("px-6")) {
+            document.querySelectorAll("button").forEach((b) => {
+              b.classList.remove("bg-primary", "text-white");
+              b.classList.add(
+                "border-outline-variant",
+                "text-on-surface-variant",
+              );
+            });
+            this.classList.remove(
+              "border-outline-variant",
+              "text-on-surface-variant",
+            );
+            this.classList.add("bg-primary", "text-white");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

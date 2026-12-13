@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documents - LawConnect (Digital Legal Office)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons & Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                navy: "#1B2A41",
+                bg: "#FAF8F4",
+                gold: "#B08D57",
+                "gold-light": "#F4EFE6",
+                neutral: "#777779",
+                border: "#E8E5DF",
+                card: "#FFFFFF",
+                sidebar: "#FFFFFF",
+                "sidebar-hover": "#F5F2EC",
+              },
+            },
+            fontFamily: {
+              serif: ['"Source Serif 4"', "Georgia", "serif"],
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+              cinzel: ['"Cinzel"', "serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #faf8f4;
+        color: #1b2a41;
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex antialiased selection:bg-[#B08D57]/20">
+    <!-- Left Sidebar (Consistent with Screen 2, 3, 4) -->
+    <aside
+      class="w-64 bg-white border-r border-[#E8E5DF] flex flex-col justify-between fixed inset-y-0 left-0 z-30"
+    >
+      <div>
+        <!-- LawConnect Brand Header -->
+        <div
+          class="h-20 flex items-center px-6 gap-3 border-b border-[#E8E5DF]/60"
+        >
+          <div
+            class="w-10 h-10 rounded-lg bg-[#1B2A41] flex items-center justify-center text-white font-serif font-bold text-xl shadow-sm tracking-wide"
+          >
+            L
+          </div>
+          <div>
+            <h1
+              class="font-serif font-bold text-[#1B2A41] text-lg tracking-tight leading-none"
+            >
+              LawConnect
+            </h1>
+            <p
+              class="text-[10px] text-[#777779] font-medium tracking-wider uppercase mt-1"
+            >
+              CLIENT PORTAL
+            </p>
+          </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="p-4 space-y-1">
+          <a
+            href="{{ url_for('client.dashboard') }}"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <i
+              class="ph ph-house text-lg text-[#777779] group-hover:text-[#1B2A41]"
+            ></i>
+            <span>Home</span>
+          </a>
+          <a
+            href="{{ url_for('client.cases') }}"
+            class="flex items-center justify-between px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <div class="flex items-center gap-3">
+              <i
+                class="ph ph-folder text-lg text-[#777779] group-hover:text-[#1B2A41]"
+              ></i>
+              <span>My Cases</span>
+            </div>
+            <span
+              class="text-xs bg-[#FAF8F4] text-[#777779] font-semibold px-2 py-0.5 rounded-full border border-[#E8E5DF]"
+              >3</span
+            >
+          </a>
+          <!-- Active Tab: Documents -->
+          <a
+            href="{{ url_for('client.documents') }}"
+            class="flex items-center justify-between px-3 py-2.5 rounded-lg bg-[#FAF8F4] text-[#1B2A41] border border-[#E8E5DF]/70 font-semibold text-sm shadow-2xs"
+          >
+            <div class="flex items-center gap-3">
+              <i class="ph-bold ph-file-text text-lg text-[#1B2A41]"></i>
+              <span>Documents</span>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-[#B08D57]"></span>
+          </a>
+          <a
+            href="{{ url_for('client.appointments') }}"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <i
+              class="ph ph-calendar text-lg text-[#777779] group-hover:text-[#1B2A41]"
+            ></i>
+            <span>Appointments</span>
+          </a>
+
+          <div class="pt-4 pb-2">
+            <div class="h-px bg-[#E8E5DF]/80 mx-2"></div>
+          </div>
+
+          <a
+            href="{{ url_for('client.messages') }}"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <i
+              class="ph ph-chat-teardrop-dots text-lg text-[#777779] group-hover:text-[#1B2A41]"
+            ></i>
+            <span>Messages</span>
+          </a>
+          <a
+            href="{{ url_for('client.payments') }}"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <i
+              class="ph ph-credit-card text-lg text-[#777779] group-hover:text-[#1B2A41]"
+            ></i>
+            <span>Payments</span>
+          </a>
+          <a
+            href="#"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <i
+              class="ph ph-user text-lg text-[#777779] group-hover:text-[#1B2A41]"
+            ></i>
+            <span>Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Logout -->
+      <div class="p-4 border-t border-[#E8E5DF]/60">
+        <a
+          href="{{ url_for('client.login') }}"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+        >
+          <i
+            class="ph ph-sign-out text-lg text-[#777779] group-hover:text-[#1B2A41]"
+          ></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Container -->
+    <div class="pl-64 flex-1 flex flex-col min-h-screen">
+      <!-- Top Header (Consistent) -->
+      <header
+        class="h-20 bg-white border-b border-[#E8E5DF] px-8 flex items-center justify-between sticky top-0 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+          <span class="text-xs text-[#777779] font-medium"
+            >Chambers of Adv. Ashutosh Minde</span
+          >
+        </div>
+
+        <div class="flex items-center gap-6">
+          <!-- Notification Bell -->
+          <button
+            class="relative p-2 text-[#777779] hover:text-[#1B2A41] rounded-full hover:bg-[#FAF8F4] transition-colors"
+          >
+            <i class="ph ph-bell text-xl"></i>
+            <span
+              class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#B08D57]"
+            ></span>
+          </button>
+
+          <!-- Vertical Divider -->
+          <div class="h-8 w-px bg-[#E8E5DF]"></div>
+
+          <!-- Client Identity Profile -->
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div class="text-sm font-semibold text-[#1B2A41] leading-none">
+                Rahul Patil
+              </div>
+              <div class="text-[11px] text-[#777779] mt-1 font-medium">
+                Client ID: P-204
+              </div>
+            </div>
+            <div
+              class="w-9 h-9 rounded-full bg-[#1B2A41] text-white flex items-center justify-center text-xs font-semibold tracking-wide shadow-2xs"
+            >
+              RP
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-8 max-w-6xl w-full mx-auto space-y-8">
+        <!-- Header & Matter Selection Bar -->
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2 border-b border-[#E8E5DF]/60"
+        >
+          <div>
+            <h2
+              class="font-serif text-3xl font-bold text-[#1B2A41] tracking-tight"
+            >
+              Documents
+            </h2>
+            <p class="text-[#777779] text-sm mt-1">
+              Securely manage documents related to your legal matters.
+            </p>
+          </div>
+
+          <!-- Case Switcher & Main Upload Action -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div
+              class="flex items-center gap-2 bg-white border border-[#E8E5DF] rounded-xl px-3.5 py-2 shadow-2xs"
+            >
+              <span class="text-xs text-[#777779] font-medium">Case:</span>
+              <select
+                class="text-xs font-semibold text-[#1B2A41] bg-transparent focus:outline-none cursor-pointer pr-2"
+              >
+                <option selected>P-204 — Property Verification</option>
+                <option>P-205 — Sale Deed</option>
+                <option>P-206 — Gift Deed</option>
+              </select>
+              <i class="ph ph-caret-down text-xs text-[#777779]"></i>
+            </div>
+
+            <a
+              href="{{ url_for('client.upload_document') }}"
+              class="inline-flex items-center gap-2 bg-[#1B2A41] hover:bg-[#1B2A41]/90 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xs transition-all"
+            >
+              <i class="ph-bold ph-plus text-sm"></i>
+              <span>Upload Document</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Action Required Banner (Missing Index II) -->
+        <div
+          class="bg-white border-l-4 border-[#B08D57] rounded-xl p-5 border-y border-r border-[#E8E5DF] shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4"
+        >
+          <div class="flex items-start gap-4">
+            <div
+              class="w-10 h-10 rounded-lg bg-[#F4EFE6] text-[#B08D57] flex items-center justify-center flex-shrink-0 text-xl font-bold mt-0.5"
+            >
+              <i class="ph ph-warning-circle"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="font-serif font-bold text-base text-[#1B2A41]">
+                  Action Required &bull; Missing Index II
+                </h3>
+                <span
+                  class="text-[11px] font-semibold text-[#B08D57] bg-[#F4EFE6] px-2 py-0.5 rounded-md"
+                  >Required by Chamber</span
+                >
+              </div>
+              <p class="text-xs text-[#777779] mt-1 leading-relaxed">
+                Your advocate's office has requested an updated Index II extract
+                from Haveli Sub-Registrar to verify encumbrance search for
+                Haveli Taluka.
+              </p>
+            </div>
+          </div>
+          <div
+            class="flex items-center gap-3 self-end md:self-center flex-shrink-0"
+          >
+            <button
+              type="button"
+              onclick="window.location.href='{{ url_for('client.upload_document') }}'"
+              class="px-4 py-2 rounded-lg bg-[#B08D57] hover:bg-[#9E7B46] text-white text-xs font-semibold transition-all shadow-2xs inline-flex items-center gap-1.5"
+            >
+              <i class="ph-bold ph-upload-simple"></i>
+              <span>Upload Index II</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Section 1: Property Documents -->
+        <section class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i class="ph-bold ph-buildings text-base text-[#1B2A41]"></i>
+              <h3 class="font-serif font-bold text-lg text-[#1B2A41]">
+                Property Documents
+              </h3>
+              <span
+                class="text-xs text-[#777779] font-medium bg-[#FAF8F4] px-2 py-0.5 rounded-full border border-[#E8E5DF]"
+                >4 items</span
+              >
+            </div>
+            <span class="text-xs text-[#777779]"
+              >Matter: Survey No. 48/2A, Baner, Haveli</span
+            >
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Doc 1: Sale Deed (Verified) -->
+            <div
+              class="bg-white border border-[#E8E5DF] rounded-xl p-5 hover:border-[#1B2A41]/30 transition-all shadow-2xs flex flex-col justify-between space-y-4"
+            >
+              <div>
+                <div class="flex items-start justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-lg bg-[#FAF8F4] border border-[#E8E5DF] text-[#1B2A41] flex items-center justify-center text-xl"
+                    >
+                      <i class="ph ph-file-text"></i>
+                    </div>
+                    <div>
+                      <h4
+                        class="font-semibold text-sm text-[#1B2A41] leading-tight"
+                      >
+                        Sale Deed
+                      </h4>
+                      <p class="text-[11px] text-[#777779] mt-0.5">
+                        Property Document &bull; 4.2 MB
+                      </p>
+                    </div>
+                  </div>
+                  <!-- Status Badge: Verified -->
+                  <span
+                    class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1B2A41] bg-[#FAF8F4] px-2.5 py-1 rounded-md border border-[#E8E5DF]"
+                  >
+                    <i class="ph-bold ph-check text-xs"></i> Verified
+                  </span>
+                </div>
+
+                <div
+                  class="mt-4 pt-3 border-t border-[#E8E5DF]/60 text-xs text-[#777779] space-y-1"
+                >
+                  <div class="flex justify-between">
+                    <span>Case ID:</span>
+                    <span class="font-medium text-[#1B2A41]">P-204</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Uploaded:</span>
+                    <span class="font-medium text-[#1B2A41]">11 Sept 2026</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 flex items-center justify-between">
+                <span
+                  class="text-[11px] text-emerald-700 font-medium inline-flex items-center gap-1"
+                >
+                  <i class="ph ph-shield-check"></i> Scrutiny Passed
+                </span>
+                <button
+                  type="button"
+                  onclick="window.location.href='{{ url_for('client.document_preview', document_id='sale-deed') }}'"
+                  class="text-xs font-semibold text-[#1B2A41] hover:text-[#B08D57] transition-colors inline-flex items-center gap-1"
+                >
+                  <span>View</span>
+                  <i class="ph ph-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Doc 2: Index II (Required / Missing) -->
+            <div
+              class="bg-white border-2 border-dashed border-[#B08D57]/60 rounded-xl p-5 hover:border-[#B08D57] transition-all shadow-2xs flex flex-col justify-between space-y-4 bg-[#F4EFE6]/10"
+            >
+              <div>
+                <div class="flex items-start justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-lg bg-[#F4EFE6] text-[#B08D57] flex items-center justify-center text-xl font-bold"
+                    >
+                      <i class="ph ph-file-plus"></i>
+                    </div>
+                    <div>
+                      <h4
+                        class="font-semibold text-sm text-[#1B2A41] leading-tight"
+                      >
+                        Index II
+                      </h4>
+                      <p class="text-[11px] text-[#777779] mt-0.5">
+                        Haveli Sub-Registrar
+                      </p>
+                    </div>
+                  </div>
+                  <!-- Status Badge: Required -->
+                  <span
+                    class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#B08D57] bg-[#F4EFE6] px-2.5 py-1 rounded-md border border-[#B08D57]/30"
+                  >
+                    <i class="ph-bold ph-clock text-xs"></i> Required
+                  </span>
+                </div>
+
+                <div
+                  class="mt-4 pt-3 border-t border-[#E8E5DF]/60 text-xs text-[#777779] space-y-1"
+                >
+                  <div class="flex justify-between">
+                    <span>Case ID:</span>
+                    <span class="font-medium text-[#1B2A41]">P-204</span>
+                  </div>
+                  <div class="flex justify-between text-[#B08D57] font-medium">
+                    <span>Status:</span>
+                    <span>Awaiting Client Upload</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 flex items-center justify-between">
+                <span class="text-[11px] text-[#777779]"
+                  >Pending office review</span
+                >
+                <button
+                  type="button"
+                  onclick="window.location.href='{{ url_for('client.upload_document') }}'"
+                  class="text-xs font-semibold bg-[#B08D57] hover:bg-[#9E7B46] text-white px-3 py-1.5 rounded-lg transition-all shadow-2xs inline-flex items-center gap-1"
+                >
+                  <i class="ph-bold ph-upload-simple"></i>
+                  <span>Upload</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Doc 3: Previous Sale Deed (Replacement Required / Rejected) -->
+            <div
+              class="bg-white border border-[#E8E5DF] rounded-xl p-5 hover:border-[#1B2A41]/30 transition-all shadow-2xs flex flex-col justify-between space-y-4"
+            >
+              <div>
+                <div class="flex items-start justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-lg bg-[#FAF8F4] border border-[#E8E5DF] text-[#777779] flex items-center justify-center text-xl"
+                    >
+                      <i class="ph ph-file-x"></i>
+                    </div>
+                    <div>
+                      <h4
+                        class="font-semibold text-sm text-[#1B2A41] leading-tight"
+                      >
+                        Previous Sale Deed
+                      </h4>
+                      <p class="text-[11px] text-[#777779] mt-0.5">
+                        Prior 2014 Deed &bull; PDF
+                      </p>
+                    </div>
+                  </div>
+                  <!-- Status Badge: Replacement Required -->
+                  <span
+                    class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#777779] bg-[#FAF8F4] px-2.5 py-1 rounded-md border border-[#E8E5DF]"
+                  >
+                    <i class="ph-bold ph-arrows-clockwise text-xs"></i>
+                    Replacement Needed
+                  </span>
+                </div>
+
+                <div
+                  class="mt-4 pt-3 border-t border-[#E8E5DF]/60 text-xs text-[#777779] space-y-1"
+                >
+                  <p
+                    class="text-[11px] text-[#777779] italic bg-[#FAF8F4] p-2 rounded border border-[#E8E5DF]/60"
+                  >
+                    "Page 7 appears to be missing. Please upload complete
+                    document."
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-2 flex items-center justify-between">
+                <button
+                  type="button"
+                  onclick="window.location.href='{{ url_for('client.document_preview', document_id='previous-sale-deed') }}'"
+                  class="text-xs font-medium text-[#777779] hover:text-[#1B2A41] transition-colors"
+                >
+                  Details
+                </button>
+                <button
+                  type="button"
+                  onclick="window.location.href='{{ url_for('client.upload_document') }}'"
+                  class="text-xs font-semibold text-[#1B2A41] hover:text-[#B08D57] transition-colors inline-flex items-center gap-1"
+                >
+                  <i class="ph-bold ph-upload-simple"></i>
+                  <span>Replace</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Doc 4: Property Tax Receipt (Under Review) -->
+            <div
+              class="bg-white border border-[#E8E5DF] rounded-xl p-5 hover:border-[#1B2A41]/30 transition-all shadow-2xs flex flex-col justify-between space-y-4"
+            >
+              <div>
+                <div class="flex items-start justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-lg bg-[#FAF8F4] border border-[#E8E5DF] text-[#1B2A41] flex items-center justify-center text-xl"
+                    >
+                      <i class="ph ph-receipt"></i>
+                    </div>
+                    <div>
+                      <h4
+                        class="font-semibold text-sm text-[#1B2A41] leading-tight"
+                      >
+                        Property Tax Receipt
+                      </h4>
+                      <p class="text-[11px] text-[#777779] mt-0.5">
+                        PMC FY 2023–24 &bull; 1.1 MB
+                      </p>
+                    </div>
+                  </div>
+                  <!-- Status Badge: Under Review -->
+                  <span
+                    class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#B08D57] bg-[#F4EFE6] px-2.5 py-1 rounded-md border border-[#B08D57]/30"
+                  >
+                    <i class="ph ph-hourglass-simple text-xs"></i> Under Review
+                  </span>
+                </div>
+
+                <div
+                  class="mt-4 pt-3 border-t border-[#E8E5DF]/60 text-xs text-[#777779] space-y-1"
+                >
+                  <div class="flex justify-between">
+                    <span>Case ID:</span>
+                    <span class="font-medium text-[#1B2A41]">P-204</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Uploaded:</span>
+                    <span class="font-medium text-[#1B2A41]">Yesterday</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 flex items-center justify-between">
+                <span class="text-[11px] text-[#777779]">Clerk examining</span>
+                <button
+                  type="button"
+                  onclick="window.location.href='{{ url_for('client.document_preview', document_id='sale-deed') }}'"
+                  class="text-xs font-semibold text-[#1B2A41] hover:text-[#B08D57] transition-colors inline-flex items-center gap-1"
+                >
+                  <span>View</span>
+                  <i class="ph ph-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Doc 5: 7/12 Extract (Verified) -->
+            <div
+              class="bg-white border border-[#E8E5DF] rounded-xl p-5 hover:border-[#1B2A41]/30 transition-all shadow-2xs flex flex-col justify-between space-y-4"
+            >
+              <div>
+                <div class="flex items-start justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-lg bg-[#FAF8F4] border border-[#E8E5DF] text-[#1B2A41] flex items-center justify-center text-xl"
+                    >
+                      <i class="ph ph-file-text"></i>
+                    </div>
+                    <div>
+                      <h4
+                        class="font-semibold text-sm text-[#1B2A41] leading-tight"
+                      >
+                        7/12 Extract (Satbara)
+                      </h4>
+                      <p class="text-[11px] text-[#777779] mt-0.5">
+                        Revenue Department &bull; Digital Copy
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1B2A41] bg-[#FAF8F4] px-2.5 py-1 rounded-md border border-[#E8E5DF]"
+                  >
+                    <i class="ph-bold ph-check text-xs"></i> Verified
+                  </span>
+                </div>
+
+                <div
+                  class="mt-4 pt-3 border-t border-[#E8E5DF]/60 text-xs text-[#777779] space-y-1"
+                >
+                  <div class="flex justify-between">
+                    <span>Case ID:</span>
+                    <span class="font-medium text-[#1B2A41]">P-204</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Uploaded:</span>
+                    <span class="font-medium text-[#1B2A41]">10 Sept 2026</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 flex items-center justify-between">
+                <span
+                  class="text-[11px] text-emerald-700 font-medium inline-flex items-center gap-1"
+                >
+                  <i class="ph ph-shield-check"></i> Mutation Cleared
+                </span>
+                <button
+                  type="button"
+                  onclick="window.location.href='{{ url_for('client.document_preview', document_id='sale-deed') }}'"
+                  class="text-xs font-semibold text-[#1B2A41] hover:text-[#B08D57] transition-colors inline-flex items-center gap-1"
+                >
+                  <span>View</span>
+                  <i class="ph ph-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Doc 6: Electricity Bill (Uploaded) -->
+            <div
+              class="bg-white border border-[#E8E5DF] rounded-xl p-5 hover:border-[#1B2A41]/30 transition-all shadow-2xs flex flex-col justify-between space-y-4"
+            >
+              <div>
+                <div class="flex items-start justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-lg bg-[#FAF8F4] border border-[#E8E5DF] text-[#1B2A41] flex items-center justify-center text-xl"
+                    >
+                      <i class="ph ph-receipt"></i>
+                    </div>
+                    <div>
+                      <h4
+                        class="font-semibold text-sm text-[#1B2A41] leading-tight"
+                      >
+                        Electricity Bill
+                      </h4>
+                      <p class="text-[11px] text-[#777779] mt-0.5">
+                        MSEDCL Baner &bull; JPG
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#777779] bg-[#FAF8F4] px-2.5 py-1 rounded-md border border-[#E8E5DF]"
+                  >
+                    <i class="ph ph-cloud-check text-xs"></i> Uploaded
+                  </span>
+                </div>
+
+                <div
+                  class="mt-4 pt-3 border-t border-[#E8E5DF]/60 text-xs text-[#777779] space-y-1"
+                >
+                  <div class="flex justify-between">
+                    <span>Case ID:</span>
+                    <span class="font-medium text-[#1B2A41]">P-204</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Uploaded:</span>
+                    <span class="font-medium text-[#1B2A41]">12 Sept 2026</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 flex items-center justify-between">
+                <span class="text-[11px] text-[#777779]">Stored in Vault</span>
+                <button
+                  type="button"
+                  onclick="window.location.href='{{ url_for('client.document_preview', document_id='sale-deed') }}'"
+                  class="text-xs font-semibold text-[#1B2A41] hover:text-[#B08D57] transition-colors inline-flex items-center gap-1"
+                >
+                  <span>View</span>
+                  <i class="ph ph-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Identity Documents -->
+        <section class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i
+                class="ph-bold ph-identification-card text-base text-[#1B2A41]"
+              ></i>
+              <h3 class="font-serif font-bold text-lg text-[#1B2A41]">
+                Identity Documents
+              </h3>
+              <span
+                class="text-xs text-[#777779] font-medium bg-[#FAF8F4] px-2 py-0.5 rounded-full border border-[#E8E5DF]"
+                >2 items</span
+              >
+            </div>
+            <span class="text-xs text-[#777779]"
+              >KYC &amp; Indian Evidence Act Certified</span
+            >
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Aadhaar Card -->
+            <div
+              class="bg-white border border-[#E8E5DF] rounded-xl p-5 hover:border-[#1B2A41]/30 transition-all shadow-2xs flex flex-col justify-between space-y-4"
+            >
+              <div>
+                <div class="flex items-start justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-lg bg-[#FAF8F4] border border-[#E8E5DF] text-[#1B2A41] flex items-center justify-center text-xl"
+                    >
+                      <i class="ph ph-identification-badge"></i>
+                    </div>
+                    <div>
+                      <h4
+                        class="font-semibold text-sm text-[#1B2A41] leading-tight"
+                      >
+                        Aadhaar Card
+                      </h4>
+                      <p class="text-[11px] text-[#777779] mt-0.5">
+                        Masked &bull; UIDAI Verified
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1B2A41] bg-[#FAF8F4] px-2.5 py-1 rounded-md border border-[#E8E5DF]"
+                  >
+                    <i class="ph-bold ph-check text-xs"></i> Verified
+                  </span>
+                </div>
+
+                <div
+                  class="mt-4 pt-3 border-t border-[#E8E5DF]/60 text-xs text-[#777779] space-y-1"
+                >
+                  <div class="flex justify-between">
+                    <span>Document No:</span>
+                    <span class="font-medium text-[#1B2A41]"
+                      >XXXX-XXXX-8921</span
+                    >
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Verified On:</span>
+                    <span class="font-medium text-[#1B2A41]">10 Sept 2026</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 flex items-center justify-between">
+                <span
+                  class="text-[11px] text-emerald-700 font-medium inline-flex items-center gap-1"
+                >
+                  <i class="ph ph-lock-key"></i> Encrypted Vault
+                </span>
+                <button
+                  type="button"
+                  onclick="window.location.href='{{ url_for('client.document_preview', document_id='sale-deed') }}'"
+                  class="text-xs font-semibold text-[#1B2A41] hover:text-[#B08D57] transition-colors inline-flex items-center gap-1"
+                >
+                  <span>View</span>
+                  <i class="ph ph-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- PAN Card -->
+            <div
+              class="bg-white border border-[#E8E5DF] rounded-xl p-5 hover:border-[#1B2A41]/30 transition-all shadow-2xs flex flex-col justify-between space-y-4"
+            >
+              <div>
+                <div class="flex items-start justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-lg bg-[#FAF8F4] border border-[#E8E5DF] text-[#1B2A41] flex items-center justify-center text-xl"
+                    >
+                      <i class="ph ph-credit-card"></i>
+                    </div>
+                    <div>
+                      <h4
+                        class="font-semibold text-sm text-[#1B2A41] leading-tight"
+                      >
+                        PAN Card
+                      </h4>
+                      <p class="text-[11px] text-[#777779] mt-0.5">
+                        Income Tax Dept &bull; Verified
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1B2A41] bg-[#FAF8F4] px-2.5 py-1 rounded-md border border-[#E8E5DF]"
+                  >
+                    <i class="ph-bold ph-check text-xs"></i> Verified
+                  </span>
+                </div>
+
+                <div
+                  class="mt-4 pt-3 border-t border-[#E8E5DF]/60 text-xs text-[#777779] space-y-1"
+                >
+                  <div class="flex justify-between">
+                    <span>PAN Reference:</span>
+                    <span class="font-medium text-[#1B2A41]">XXXXX4120X</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Verified On:</span>
+                    <span class="font-medium text-[#1B2A41]">10 Sept 2026</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 flex items-center justify-between">
+                <span
+                  class="text-[11px] text-emerald-700 font-medium inline-flex items-center gap-1"
+                >
+                  <i class="ph ph-lock-key"></i> Encrypted Vault
+                </span>
+                <button
+                  type="button"
+                  onclick="window.location.href='{{ url_for('client.document_preview', document_id='sale-deed') }}'"
+                  class="text-xs font-semibold text-[#1B2A41] hover:text-[#B08D57] transition-colors inline-flex items-center gap-1"
+                >
+                  <span>View</span>
+                  <i class="ph ph-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Legal Documents -->
+        <section class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i class="ph-bold ph-scales text-base text-[#1B2A41]"></i>
+              <h3 class="font-serif font-bold text-lg text-[#1B2A41]">
+                Legal Documents &amp; Drafts
+              </h3>
+              <span
+                class="text-xs text-[#777779] font-medium bg-[#FAF8F4] px-2 py-0.5 rounded-full border border-[#E8E5DF]"
+                >2 items</span
+              >
+            </div>
+            <span class="text-xs text-[#777779]">Chamber Work-in-Progress</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Agreement Draft (Case P-205) -->
+            <div
+              class="bg-white border border-[#E8E5DF] rounded-xl p-5 hover:border-[#1B2A41]/30 transition-all shadow-2xs flex flex-col justify-between space-y-4"
+            >
+              <div>
+                <div class="flex items-start justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-lg bg-[#FAF8F4] border border-[#E8E5DF] text-[#1B2A41] flex items-center justify-center text-xl"
+                    >
+                      <i class="ph ph-article"></i>
+                    </div>
+                    <div>
+                      <h4
+                        class="font-semibold text-sm text-[#1B2A41] leading-tight"
+                      >
+                        Draft Agreement to Sale
+                      </h4>
+                      <p class="text-[11px] text-[#777779] mt-0.5">
+                        Legal Draft &bull; V1.2
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1B2A41] bg-[#FAF8F4] px-2.5 py-1 rounded-md border border-[#E8E5DF]"
+                  >
+                    <i class="ph ph-eye text-xs"></i> Ready for Review
+                  </span>
+                </div>
+
+                <div
+                  class="mt-4 pt-3 border-t border-[#E8E5DF]/60 text-xs text-[#777779] space-y-1"
+                >
+                  <div class="flex justify-between">
+                    <span>Related Matter:</span>
+                    <span class="font-medium text-[#1B2A41]"
+                      >P-205 (Sale Deed)</span
+                    >
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Draft Prepared:</span>
+                    <span class="font-medium text-[#1B2A41]">Yesterday</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 flex items-center justify-between">
+                <span class="text-[11px] text-[#777779]"
+                  >Adv. Ashutosh Minde</span
+                >
+                <button
+                  type="button"
+                  onclick="window.location.href='{{ url_for('client.document_preview', document_id='draft-agreement-to-sale') }}'"
+                  class="text-xs font-semibold text-[#1B2A41] hover:text-[#B08D57] transition-colors inline-flex items-center gap-1"
+                >
+                  <span>View Draft</span>
+                  <i class="ph ph-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Power of Attorney -->
+            <div
+              class="bg-white border border-[#E8E5DF] rounded-xl p-5 hover:border-[#1B2A41]/30 transition-all shadow-2xs flex flex-col justify-between space-y-4"
+            >
+              <div>
+                <div class="flex items-start justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-lg bg-[#FAF8F4] border border-[#E8E5DF] text-[#777779] flex items-center justify-center text-xl"
+                    >
+                      <i class="ph ph-stamp"></i>
+                    </div>
+                    <div>
+                      <h4
+                        class="font-semibold text-sm text-[#1B2A41] leading-tight"
+                      >
+                        Special Power of Attorney
+                      </h4>
+                      <p class="text-[11px] text-[#777779] mt-0.5">
+                        Legal Document
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#777779] bg-[#FAF8F4] px-2.5 py-1 rounded-md border border-[#E8E5DF]"
+                  >
+                    Optional
+                  </span>
+                </div>
+
+                <div
+                  class="mt-4 pt-3 border-t border-[#E8E5DF]/60 text-xs text-[#777779] space-y-1"
+                >
+                  <div class="flex justify-between">
+                    <span>Case ID:</span>
+                    <span class="font-medium text-[#1B2A41]">P-204</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Status:</span>
+                    <span class="font-medium text-[#777779]"
+                      >Not requested yet</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 flex items-center justify-between">
+                <span class="text-[11px] text-[#777779]">Standby Document</span>
+                <button
+                  type="button"
+                  onclick="window.location.href='{{ url_for('client.upload_document') }}'"
+                  class="text-xs font-semibold text-[#777779] hover:text-[#1B2A41] transition-colors inline-flex items-center gap-1"
+                >
+                  <i class="ph ph-plus"></i> Upload if needed
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Document Security & Confidentiality Notice -->
+        <div
+          class="bg-white border border-[#E8E5DF] rounded-xl p-5 shadow-2xs flex items-center justify-between"
+        >
+          <div class="flex items-center gap-3 text-xs text-[#777779]">
+            <div
+              class="w-8 h-8 rounded-full bg-[#FAF8F4] border border-[#E8E5DF] flex items-center justify-center text-[#1B2A41] flex-shrink-0"
+            >
+              <i class="ph ph-lock-key text-base"></i>
+            </div>
+            <div>
+              <p class="font-medium text-[#1B2A41]">
+                Private &amp; Confidential Repository
+              </p>
+              <p class="text-[11px] text-[#777779] mt-0.5">
+                All documents are protected under Section 126 of the Indian
+                Evidence Act (Attorney-Client Privilege) and encrypted with
+                AES-256 vault standards. Accessible only to you and authorized
+                members of Adv. Ashutosh Minde's chambers.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer (Consistent with Portal) -->
+      <footer
+        class="mt-auto border-t border-[#E8E5DF] bg-white py-4 px-8 text-center text-xs text-[#777779]"
+      >
+        <p>
+          &copy; 2024 LawConnect &bull; Chambers of Adv. Ashutosh Minde &bull;
+          Enrolment No: MAH/0000/2012
+        </p>
+        <p class="text-[11px] mt-0.5 text-[#777779]/80">
+          Bar Council of India Rule 36 compliant. Privileged and confidential
+          client communication portal.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

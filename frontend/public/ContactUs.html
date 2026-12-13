@@ -1,0 +1,568 @@
+<!doctype html>
+
+<html class="scroll-smooth" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Contact | Adv. Ashutosh Vasantrao Minde</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="{{ url_for('static', filename='css/styles.css') }}"
+      rel="stylesheet"
+    />
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-low": "#f5f3f5",
+              "tertiary-container": "#3b2600",
+              "on-surface": "#1b1b1d",
+              "surface-container-high": "#eae7ea",
+              "on-primary-container": "#8291ad",
+              "on-background": "#1b1b1d",
+              "inverse-on-surface": "#f2f0f2",
+              "error-container": "#ffdad6",
+              "primary-container": "#1b2a41",
+              "surface-container-lowest": "#ffffff",
+              "inverse-surface": "#303032",
+              "primary-fixed": "#d5e3ff",
+              "secondary-fixed-dim": "#c8c6c3",
+              "on-surface-variant": "#44474d",
+              "surface-tint": "#505f79",
+              "on-secondary-fixed-variant": "#474744",
+              "on-tertiary-fixed": "#281800",
+              "on-tertiary": "#ffffff",
+              tertiary: "#201300",
+              surface: "#fbf9fb",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#ffdeae",
+              "on-primary-fixed-variant": "#394760",
+              "surface-container-highest": "#e4e2e4",
+              "primary-fixed-dim": "#b8c7e5",
+              "on-primary-fixed": "#0c1c32",
+              primary: "#05152b",
+              outline: "#75777e",
+              "secondary-container": "#e1dfdc",
+              background: "#fbf9fb",
+              "on-tertiary-fixed-variant": "#5d4213",
+              "on-secondary-container": "#636360",
+              error: "#ba1a1a",
+              "on-secondary": "#ffffff",
+              "surface-variant": "#e4e2e4",
+              secondary: "#5e5e5c",
+              "inverse-primary": "#b8c7e5",
+              "on-error-container": "#93000a",
+              "surface-bright": "#fbf9fb",
+              "secondary-fixed": "#e4e2de",
+              "on-secondary-fixed": "#1b1c1a",
+              "tertiary-fixed-dim": "#e8c086",
+              "surface-dim": "#dbd9dc",
+              "on-tertiary-container": "#ae8b55",
+              "outline-variant": "#c5c6ce",
+              "surface-container": "#efedef",
+              "on-error": "#ffffff",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              "container-max": "1200px",
+              unit: "8px",
+              "margin-mobile": "20px",
+              gutter: "24px",
+              "margin-desktop": "64px",
+              "section-gap": "80px",
+            },
+            fontFamily: {
+              "headline-lg": ["Source Serif 4"],
+              "headline-xl": ["Source Serif 4"],
+              caption: ["Source Sans 3"],
+              "body-lg": ["Source Sans 3"],
+              "headline-md": ["Source Serif 4"],
+              "label-caps": ["Source Sans 3"],
+              "headline-lg-mobile": ["Source Serif 4"],
+              "body-md": ["Source Sans 3"],
+            },
+            fontSize: {
+              "headline-lg": [
+                "32px",
+                { lineHeight: "40px", fontWeight: "600" },
+              ],
+              "headline-xl": [
+                "48px",
+                {
+                  lineHeight: "60px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              caption: ["12px", { lineHeight: "16px", fontWeight: "400" }],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+              "label-caps": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.1em",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg-mobile": [
+                "28px",
+                { lineHeight: "36px", fontWeight: "600" },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+        display: inline-block;
+        vertical-align: middle;
+      }
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 24px;
+      }
+      .bg-cream-gradient {
+        background: linear-gradient(180deg, #fbf9fb 0%, #faf8f4 100%);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed"
+  >
+    <!-- TopAppBar -->
+    <nav
+      class="w-full top-0 sticky z-50 border-b border-outline-variant/20 bg-surface/95 backdrop-blur-sm"
+    >
+      <div
+        class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-4"
+      >
+        <a
+          class="font-headline-lg text-headline-lg text-primary italic tracking-tight"
+          href="{{ url_for('public.home') }}"
+          >Adv. Ashutosh Vasantrao Minde</a
+        >
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            class="text-secondary font-medium hover:text-primary transition-colors font-body-md text-body-md"
+            href="{{ url_for('public.home') }}"
+            >Home</a
+          >
+          <a
+            class="text-secondary font-medium hover:text-primary transition-colors font-body-md text-body-md"
+            href="{{ url_for('public.about') }}"
+            >About</a
+          >
+          <a
+            class="text-secondary font-medium hover:text-primary transition-colors font-body-md text-body-md"
+            href="{{ url_for('public.services') }}"
+            >Services</a
+          >
+          <a
+            class="text-secondary font-medium hover:text-primary transition-colors font-body-md text-body-md"
+            href="{{ url_for('public.resources') }}"
+            >Resources</a
+          >
+          <a
+            class="text-secondary font-medium hover:text-primary transition-colors font-body-md text-body-md"
+            href="{{ url_for('public.faq') }}"
+            >FAQ</a
+          >
+          <a
+            class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md"
+            href="{{ url_for('public.contact') }}"
+            >Contact</a
+          >
+        </div>
+        <div class="flex items-center gap-4">
+          <button
+            class="p-2 hover:bg-surface-container rounded-full transition-colors"
+          >
+            <span class="material-symbols-outlined text-primary">chat</span>
+          </button>
+          <button
+            class="p-2 hover:bg-surface-container rounded-full transition-colors"
+          >
+            <span class="material-symbols-outlined text-primary">language</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main
+      class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap"
+    >
+      <!-- Header Section -->
+      <header class="mb-12 max-w-2xl">
+        <span
+          class="font-label-caps text-label-caps text-on-tertiary-container tracking-widest block mb-4 uppercase"
+          >Contact Our Chambers</span
+        >
+        <h1 class="font-headline-xl text-headline-xl text-primary mb-6">
+          Begin your consultation for property law matters.
+        </h1>
+        <p class="font-body-lg text-body-lg text-secondary italic">
+          "Your details are kept confidential. We maintain the highest standards
+          of professional secrecy as per the Bar Council of India guidelines."
+        </p>
+      </header>
+      <!-- Main Grid Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+        <!-- Contact Form Block -->
+        <div
+          class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant/20 rounded-xl p-8 md:p-12 shadow-sm"
+        >
+          <form class="space-y-6" onsubmit="event.preventDefault()">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <label
+                  class="font-label-caps text-label-caps text-secondary block"
+                  >Full Name</label
+                >
+                <input
+                  class="w-full bg-surface border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg p-3 outline-none transition-all"
+                  placeholder="Advait Kulkarni"
+                  type="text"
+                />
+              </div>
+              <div class="space-y-2">
+                <label
+                  class="font-label-caps text-label-caps text-secondary block"
+                  >Phone Number</label
+                >
+                <input
+                  class="w-full bg-surface border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg p-3 outline-none transition-all"
+                  placeholder="+91 98XXX XXXXX"
+                  type="tel"
+                />
+              </div>
+            </div>
+            <div class="space-y-2">
+              <label
+                class="font-label-caps text-label-caps text-secondary block"
+                >Email Address</label
+              >
+              <input
+                class="w-full bg-surface border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg p-3 outline-none transition-all"
+                placeholder="kulkarni@example.com"
+                type="email"
+              />
+            </div>
+            <div class="space-y-2">
+              <label
+                class="font-label-caps text-label-caps text-secondary block"
+                >Purpose of Inquiry</label
+              >
+              <select
+                class="w-full bg-surface border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg p-3 outline-none transition-all appearance-none"
+              >
+                <option>Property Verification (Title Search)</option>
+                <option>Sale Deed / Documentation</option>
+                <option>Real Estate Litigation</option>
+                <option>Inheritance &amp; Succession</option>
+                <option>Other Legal Assistance</option>
+              </select>
+            </div>
+            <div class="space-y-2">
+              <label
+                class="font-label-caps text-label-caps text-secondary block"
+                >Detailed Message</label
+              >
+              <textarea
+                class="w-full bg-surface border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg p-3 outline-none transition-all"
+                placeholder="Please provide brief details of your property matter..."
+                rows="5"
+              ></textarea>
+            </div>
+            <button
+              class="w-full bg-primary text-on-primary py-4 rounded-lg font-bold hover:opacity-90 transition-opacity flex justify-center items-center gap-2"
+            >
+              Schedule Initial Review
+              <span class="material-symbols-outlined text-sm"
+                >arrow_forward</span
+              >
+            </button>
+          </form>
+        </div>
+        <!-- Direct Contact & Info Column -->
+        <div class="lg:col-span-5 space-y-gutter">
+          <!-- Immediate Help Callout -->
+          <div
+            class="bg-primary-container text-on-primary-container p-8 rounded-xl border-t-2 border-on-tertiary-container"
+          >
+            <h3 class="font-headline-md text-headline-md mb-4">
+              Need immediate help?
+            </h3>
+            <p class="font-body-md text-body-md opacity-80 mb-6">
+              If your matter requires urgent intervention or you have a court
+              deadline today, please reach us directly.
+            </p>
+            <a
+              class="inline-flex items-center gap-3 bg-on-primary-container text-primary-container px-6 py-3 rounded-full font-bold hover:scale-105 active:scale-95 transition-transform"
+              href="tel:+912212345678"
+            >
+              <span class="material-symbols-outlined">call</span>
+              Call Chambers Now
+            </a>
+          </div>
+          <!-- Contact Details Card -->
+          <div
+            class="bg-surface-container-low p-8 rounded-xl border border-outline-variant/30"
+          >
+            <h4
+              class="font-label-caps text-label-caps text-on-tertiary-container mb-6"
+            >
+              Contact Channels
+            </h4>
+            <div class="space-y-6">
+              <div class="flex items-start gap-4">
+                <span
+                  class="material-symbols-outlined text-primary p-2 bg-surface rounded-lg"
+                  >phone</span
+                >
+                <div>
+                  <p class="font-label-caps text-xs text-secondary">Phone</p>
+                  <p class="font-body-md font-bold">+91 9096282875</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <span
+                  class="material-symbols-outlined text-green-600 p-2 bg-surface rounded-lg"
+                  >chat</span
+                >
+                <div>
+                  <p class="font-label-caps text-xs text-secondary">WhatsApp</p>
+                  <a
+                    class="font-body-md font-bold text-primary underline decoration-outline-variant hover:decoration-primary transition-colors"
+                    href="#"
+                    >Connect on WhatsApp</a
+                  >
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <span
+                  class="material-symbols-outlined text-primary p-2 bg-surface rounded-lg"
+                  >mail</span
+                >
+                <div>
+                  <p class="font-label-caps text-xs text-secondary">Email</p>
+                  <p class="font-body-md font-bold">nyaylegalservice92@gmail.com </p>
+                </div>
+              </div>
+              <div class="pt-4 border-t border-outline-variant/30">
+                <div class="flex items-start gap-4">
+                  <span
+                    class="material-symbols-outlined text-primary p-2 bg-surface rounded-lg"
+                    >location_on</span
+                  >
+                  <div>
+                    <p class="font-label-caps text-xs text-secondary">
+                      Office Address
+                    </p>
+                    <p class="font-body-md">
+                     Chandrashree Complex, Chakan–Shikrapur Road, Chakan, Taluka Khed, District Pune – 410 501
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Office Hours -->
+          <div
+            class="bg-surface p-8 rounded-xl border border-outline-variant/30"
+          >
+            <h4
+              class="font-label-caps text-label-caps text-on-tertiary-container mb-4"
+            >
+              Chamber Hours
+            </h4>
+            <div class="space-y-2">
+              <div class="flex justify-between font-body-md">
+                <span class="text-secondary">Mon — Fri</span>
+                <span class="font-bold">10:00 AM — 07:00 PM</span>
+              </div>
+              <div class="flex justify-between font-body-md">
+                <span class="text-secondary">Saturday</span>
+                <span class="font-bold">11:00 AM — 04:00 PM</span>
+              </div>
+              <div class="flex justify-between font-body-md italic text-error">
+                <span class="text-secondary">Sunday</span>
+                <span>Closed (By Appointment Only)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Map Section -->
+      <section class="mt-section-gap">
+        <div
+          class="w-full h-[450px] rounded-2xl overflow-hidden shadow-sm border border-outline-variant/20 relative"
+        >
+          <div
+            class="absolute inset-0 bg-surface-container-highest flex items-center justify-center"
+          >
+            <div
+              class="text-center p-8 bg-surface/90 backdrop-blur rounded-lg shadow-lg z-10 max-w-sm"
+            >
+              <span class="material-symbols-outlined text-4xl text-primary mb-4"
+                >location_on</span
+              >
+              <h4 class="font-headline-md text-headline-md mb-2">
+                Our Chambers
+              </h4>
+              <p class="font-body-md text-secondary mb-4">
+                Located in the heart of Mumbai's legal district, accessible from
+                all major local stations.
+              </p>
+              <a
+                class="text-primary font-bold hover:underline"
+                href="https://maps.google.com"
+                target="_blank"
+                >Get Directions</a
+              >
+            </div>
+            <div
+              class="w-full h-full grayscale opacity-60"
+              data-alt="A sophisticated, high-contrast overhead map of Mumbai's Nariman Point district in a minimalist editorial style. The map uses a palette of soft creams, navy lines, and gold markers to indicate a prestigious law office location. The lighting is diffused and professional, conveying a sense of stability and urban order typical of a top-tier legal establishment in India."
+              data-location="Mumbai, Maharashtra"
+              style="
+                background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBY7We6E-qagp99QxUduSJaqMQmhFF70dOwEkolq2vTu8IwV5jCAm-BbQOHymaG3xDPylZZ-9NvE7dyErImz2jpiCOou7ejtbNvMTkFxtRwjrUA1EEqIS8vCPjalsaMeCgRzmkeTmKvXpM9G9hY5GE836ON1qEKDPwPbaKD_ETtBLyTgwwmMmDBBEDea7qOE9HLeXwsDW_AspPm_aZoDUiNY3Z3wVWCgOL5r23wejjefjJHWMlKatXEWZBU4yR1-dGGbLyJPBpeXlU&quot;);
+              "
+            ></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer
+      class="bg-surface-container-highest border-t border-outline-variant/30"
+    >
+      <div
+        class="w-full py-section-gap px-margin-desktop max-w-container-max mx-auto flex flex-col gap-gutter"
+      >
+        <div
+          class="flex flex-col md:flex-row justify-between items-start gap-8"
+        >
+          <div>
+            <h2 class="font-headline-md text-headline-md text-primary mb-2">
+              Adv. Chambers
+            </h2>
+            <p class="font-body-md text-secondary max-w-xs">
+              Serving the property law needs of Maharashtra with stability,
+              integrity, and patience since 2008.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="flex flex-col gap-2">
+              <span class="font-label-caps text-label-caps text-primary mb-2"
+                >Explore</span
+              >
+              <a
+                class="text-secondary font-medium hover:text-primary transition-colors font-body-md"
+                href="{{ url_for('public.services') }}"
+                >Practice Areas</a
+              >
+              <a
+                class="text-secondary font-medium hover:text-primary transition-colors font-body-md"
+                href="#"
+                >Case Studies</a
+              >
+              <a
+                class="text-secondary font-medium hover:text-primary transition-colors font-body-md"
+                href="{{ url_for('public.resources') }}"
+                >Resources</a
+              >
+            </div>
+            <div class="flex flex-col gap-2">
+              <span class="font-label-caps text-label-caps text-primary mb-2"
+                >Legal</span
+              >
+              <a
+                class="text-secondary font-medium hover:text-primary transition-colors font-body-md"
+                href="#"
+                >Privacy Policy</a
+              >
+              <a
+                class="text-secondary font-medium hover:text-primary transition-colors font-body-md"
+                href="#"
+                >Terms of Service</a
+              >
+              <a
+                class="text-secondary font-medium hover:text-primary transition-colors font-body-md"
+                href="#"
+                >Disclaimer</a
+              >
+            </div>
+          </div>
+        </div>
+        <div
+          class="pt-8 border-t border-outline-variant/20 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left"
+        >
+          <p class="font-body-md text-secondary text-sm">
+            © 2024 Adv. Chambers | Enrolment No: MAH/0000/2024. In compliance
+            with Bar Council of India Rule 36.
+          </p>
+          <div class="flex gap-4">
+            <span class="material-symbols-outlined text-primary opacity-60"
+              >verified_user</span
+            >
+            <span class="material-symbols-outlined text-primary opacity-60"
+              >gavel</span
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      // Simple micro-interactions
+      document.querySelectorAll("input, select, textarea").forEach((el) => {
+        el.addEventListener("focus", () => {
+          el.parentElement
+            .querySelector("label")
+            .classList.replace("text-secondary", "text-primary");
+        });
+        el.addEventListener("blur", () => {
+          el.parentElement
+            .querySelector("label")
+            .classList.replace("text-primary", "text-secondary");
+        });
+      });
+
+      // Add sticky header behavior
+      window.addEventListener("scroll", () => {
+        const nav = document.querySelector("nav");
+        if (window.scrollY > 20) {
+          nav.classList.add("shadow-sm");
+        } else {
+          nav.classList.remove("shadow-sm");
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+/* Shared lightweight utility styles for LawConnect */
+.scale-98-active:active {
+  transform: scale(0.98);
+}

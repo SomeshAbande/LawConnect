@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Services | Adv. Sthirata Law Chambers</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,600&amp;family=Source+Sans+3:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f5f3f5",
+                    "tertiary-container": "#3b2600",
+                    "on-surface": "#1b1b1d",
+                    "surface-container-high": "#eae7ea",
+                    "on-primary-container": "#8291ad",
+                    "on-background": "#1b1b1d",
+                    "inverse-on-surface": "#f2f0f2",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#1b2a41",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#303032",
+                    "primary-fixed": "#d5e3ff",
+                    "secondary-fixed-dim": "#c8c6c3",
+                    "on-surface-variant": "#44474d",
+                    "surface-tint": "#505f79",
+                    "on-secondary-fixed-variant": "#474744",
+                    "on-tertiary-fixed": "#281800",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#201300",
+                    "surface": "#fbf9fb",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#ffdeae",
+                    "on-primary-fixed-variant": "#394760",
+                    "surface-container-highest": "#e4e2e4",
+                    "primary-fixed-dim": "#b8c7e5",
+                    "on-primary-fixed": "#0c1c32",
+                    "primary": "#05152b",
+                    "outline": "#75777e",
+                    "secondary-container": "#e1dfdc",
+                    "background": "#fbf9fb",
+                    "on-tertiary-fixed-variant": "#5d4213",
+                    "on-secondary-container": "#636360",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#e4e2e4",
+                    "secondary": "#5e5e5c",
+                    "inverse-primary": "#b8c7e5",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#fbf9fb",
+                    "secondary-fixed": "#e4e2de",
+                    "on-secondary-fixed": "#1b1c1a",
+                    "tertiary-fixed-dim": "#e8c086",
+                    "surface-dim": "#dbd9dc",
+                    "on-tertiary-container": "#ae8b55",
+                    "outline-variant": "#c5c6ce",
+                    "surface-container": "#efedef",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1200px",
+                    "unit": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "section-gap": "80px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Source Serif 4"],
+                    "headline-xl": ["Source Serif 4"],
+                    "caption": ["Source Sans 3"],
+                    "body-lg": ["Source Sans 3"],
+                    "headline-md": ["Source Serif 4"],
+                    "label-caps": ["Source Sans 3"],
+                    "headline-lg-mobile": ["Source Serif 4"],
+                    "body-md": ["Source Sans 3"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-caps": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .gold-border-top {
+            border-top: 2px solid #B08D57;
+        }
+        .bg-cream-brand {
+            background-color: #FAF8F4;
+        }
+        .transition-soft {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-active {
+            color: #05152b;
+            font-weight: 700;
+            border-bottom: 2px solid #05152b;
+            padding-bottom: 0.25rem;
+        }
+    </style>
+</head>
+<body class="bg-cream-brand text-on-surface font-body-md antialiased overflow-x-hidden">
+<!-- Top Navigation Shell -->
+<nav class="w-full top-0 sticky z-50 border-b border-outline-variant/20 bg-surface/95 backdrop-blur-sm">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-4">
+<div class="font-headline-lg text-headline-lg text-primary italic tracking-tight">
+                Adv. Ashutosh Vasantrao Minde
+            </div>
+<div class="hidden md:flex items-center gap-gutter">
+<a class="text-secondary font-medium hover:text-primary transition-colors" href="{{ url_for('public.home') }}">Home</a>
+<a class="text-secondary font-medium hover:text-primary transition-colors" href="{{ url_for('public.about') }}">About</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1" href="{{ url_for('public.services') }}">Services</a>
+<a class="text-secondary font-medium hover:text-primary transition-colors" href="{{ url_for('public.resources') }}">Resources</a>
+<a class="text-secondary font-medium hover:text-primary transition-colors" href="{{ url_for('public.faq') }}">FAQ</a>
+<a class="text-secondary font-medium hover:text-primary transition-colors" href="{{ url_for('public.contact') }}">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer">chat</span>
+<span class="material-symbols-outlined text-primary cursor-pointer">language</span>
+</div>
+</div>
+</nav>
+<main class="relative">
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-margin-desktop py-section-gap">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-end">
+<div class="lg:col-span-8">
+<span class="font-label-caps text-label-caps text-on-tertiary-container mb-4 block">EXPERT LEGAL SOLUTIONS</span>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-6">Navigating Property Law with Stability &amp; Precision.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                        Our chambers specialize in the complex landscape of Maharashtra property regulations. We provide meticulous documentation and consultation services grounded in legal tradition and modern clarity.
+                    </p>
+</div>
+<div class="lg:col-span-4 flex justify-end">
+<div class="p-6 bg-surface-container-low rounded-xl border border-outline-variant/20 max-w-xs">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-on-tertiary-container">verified</span>
+<span class="font-label-caps text-label-caps">BAR COUNCIL COMPLIANT</span>
+</div>
+<p class="text-caption text-secondary">Providing services in strict accordance with Bar Council of India Rule 36.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Service Filters -->
+<section class="max-w-container-max mx-auto px-margin-desktop mb-12">
+<div class="flex flex-wrap gap-4 items-center justify-center lg:justify-start border-b border-outline-variant/30 pb-6">
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary font-body-md transition-soft">All Services</button>
+<button class="px-6 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-body-md transition-soft">Property Related</button>
+<button class="px-6 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-body-md transition-soft">Documentation</button>
+<button class="px-6 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-body-md transition-soft">Civil</button>
+<button class="px-6 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-body-md transition-soft">Consultation</button>
+</div>
+</section>
+<!-- Services Grid -->
+<section class="max-w-container-max mx-auto px-margin-desktop pb-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Service Card 1: Sale Deed -->
+<div class="bg-surface-container-lowest gold-border-top p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-soft group">
+<div>
+<div class="w-12 h-12 flex items-center justify-center bg-surface-container-low text-primary mb-6 rounded-lg transition-soft group-hover:bg-primary-container group-hover:text-primary-fixed">
+<span class="material-symbols-outlined text-3xl">contract</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Sale Deed</h3>
+<p class="font-body-md text-on-surface-variant mb-8">
+                            Comprehensive drafting and registration of sale deeds for residential and commercial properties, ensuring absolute legal title transfer.
+                        </p>
+</div>
+<button type="button" onclick="window.location.href='{{ url_for('public.contact') }}'" class="w-full py-4 px-6 border border-primary text-primary font-bold hover:bg-primary hover:text-white transition-soft flex justify-between items-center">
+                        Request this service
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Service Card 2: Gift Deed -->
+<div class="bg-surface-container-lowest gold-border-top p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-soft group">
+<div>
+<div class="w-12 h-12 flex items-center justify-center bg-surface-container-low text-primary mb-6 rounded-lg transition-soft group-hover:bg-primary-container group-hover:text-primary-fixed">
+<span class="material-symbols-outlined text-3xl">card_giftcard</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Gift Deed</h3>
+<p class="font-body-md text-on-surface-variant mb-8">
+                            Legal formalization of property transfers through gift deeds among family members with careful attention to stamp duty implications.
+                        </p>
+</div>
+<button type="button" onclick="window.location.href='{{ url_for('public.contact') }}'" class="w-full py-4 px-6 border border-primary text-primary font-bold hover:bg-primary hover:text-white transition-soft flex justify-between items-center">
+                        Request this service
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Service Card 3: Title Search -->
+<div class="bg-surface-container-lowest gold-border-top p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-soft group">
+<div>
+<div class="w-12 h-12 flex items-center justify-center bg-surface-container-low text-primary mb-6 rounded-lg transition-soft group-hover:bg-primary-container group-hover:text-primary-fixed">
+<span class="material-symbols-outlined text-3xl">search_insights</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Title Search</h3>
+<p class="font-body-md text-on-surface-variant mb-8">
+                            Detailed investigation of property records for 30 years to verify ownership history and identify any existing encumbrances or litigations.
+                        </p>
+</div>
+<button type="button" onclick="window.location.href='{{ url_for('public.contact') }}'" class="w-full py-4 px-6 border border-primary text-primary font-bold hover:bg-primary hover:text-white transition-soft flex justify-between items-center">
+                        Request this service
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Service Card 4: Mutation -->
+<div class="bg-surface-container-lowest gold-border-top p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-soft group">
+<div>
+<div class="w-12 h-12 flex items-center justify-center bg-surface-container-low text-primary mb-6 rounded-lg transition-soft group-hover:bg-primary-container group-hover:text-primary-fixed">
+<span class="material-symbols-outlined text-3xl">edit_document</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Mutation</h3>
+<p class="font-body-md text-on-surface-variant mb-8">
+                            Assistance in recording the transfer of title in local municipal or revenue records to ensure accurate tax liability and ownership status.
+                        </p>
+</div>
+<button type="button" onclick="window.location.href='{{ url_for('public.contact') }}'" class="w-full py-4 px-6 border border-primary text-primary font-bold hover:bg-primary hover:text-white transition-soft flex justify-between items-center">
+                        Request this service
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Service Card 5: Leave & License -->
+<div class="bg-surface-container-lowest gold-border-top p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-soft group">
+<div>
+<div class="w-12 h-12 flex items-center justify-center bg-surface-container-low text-primary mb-6 rounded-lg transition-soft group-hover:bg-primary-container group-hover:text-primary-fixed">
+<span class="material-symbols-outlined text-3xl">vpn_key</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Leave &amp; License</h3>
+<p class="font-body-md text-on-surface-variant mb-8">
+                            Drafting and online registration of Leave and License agreements for short-term property occupancy following Maharashtra rent control norms.
+                        </p>
+</div>
+<button type="button" onclick="window.location.href='{{ url_for('public.contact') }}'" class="w-full py-4 px-6 border border-primary text-primary font-bold hover:bg-primary hover:text-white transition-soft flex justify-between items-center">
+                        Request this service
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Service Card 6: Will Drafting -->
+<div class="bg-surface-container-lowest gold-border-top p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-soft group">
+<div>
+<div class="w-12 h-12 flex items-center justify-center bg-surface-container-low text-primary mb-6 rounded-lg transition-soft group-hover:bg-primary-container group-hover:text-primary-fixed">
+<span class="material-symbols-outlined text-3xl">history_edu</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Will Drafting</h3>
+<p class="font-body-md text-on-surface-variant mb-8">
+                            Formal drafting of Last Will and Testaments to ensure seamless succession and protection of assets for your future generations.
+                        </p>
+</div>
+<button type="button" onclick="window.location.href='{{ url_for('public.contact') }}'" class="w-full py-4 px-6 border border-primary text-primary font-bold hover:bg-primary hover:text-white transition-soft flex justify-between items-center">
+                        Request this service
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- CTA / Inquiry Section -->
+<section class="bg-primary-container py-section-gap">
+<div class="max-w-container-max mx-auto px-margin-desktop text-center">
+<h2 class="font-headline-lg text-headline-lg text-primary-fixed mb-6">Need a Custom Legal Solution?</h2>
+<p class="font-body-lg text-body-lg text-primary-fixed-dim mb-10 max-w-xl mx-auto">
+                    If you require assistance with complex litigations or specific document types not listed above, our consultants are ready to assist.
+                </p>
+<a class="inline-flex items-center gap-2 px-10 py-5 bg-primary text-on-primary font-bold rounded-lg hover:scale-105 transition-soft" href="{{ url_for('public.contact') }}">
+                    Schedule a Consultation
+                    <span class="material-symbols-outlined">calendar_today</span>
+</a>
+</div>
+</section>
+<!-- Informational Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant/30">
+<div class="w-full py-section-gap px-margin-desktop max-w-container-max mx-auto flex flex-col gap-gutter">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-4">
+<div class="font-headline-md text-headline-md text-primary dark:text-inverse-primary mb-6">
+                            Adv. Ashutosh Vasantrao Minde
+                        </div>
+<p class="text-secondary dark:text-secondary-fixed mb-6">
+                            Specialized practice in Maharashtra Property Law &amp; Civil Litigation. Dedicated to providing legal stability for over 15 years.
+                        </p>
+</div>
+<div class="md:col-span-8 flex flex-wrap gap-12 justify-end">
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-label-caps text-primary">NAVIGATION</span>
+<a class="text-secondary hover:text-primary transition-colors" href="{{ url_for('public.home') }}">Home</a>
+<a class="text-secondary hover:text-primary transition-colors" href="{{ url_for('public.about') }}">About Chambers</a>
+<a class="text-primary underline" href="{{ url_for('public.services') }}">Services</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-label-caps text-primary">LEGAL</span>
+<a class="text-secondary hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-secondary hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-secondary hover:text-primary transition-colors" href="#">Disclaimer</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-label-caps text-primary">CONTACT</span>
+<p class="text-secondary">Chandrashree Complex, Chakan–Shikrapur Road</p>
+<p class="text-secondary">Chakan, Taluka Khed Pune Maharashtra, India.</p>
+<p class="text-secondary font-bold">+91 9096282875</p>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-caption text-secondary dark:text-secondary-fixed opacity-80">
+                        © 2024 Adv. Chambers | Enrolment No: MAH/0000/2024. In compliance with Bar Council of India Rule 36.
+                    </p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-secondary opacity-60">policy</span>
+<span class="material-symbols-outlined text-secondary opacity-60">gavel</span>
+</div>
+</div>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interactions for service cards
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const icon = card.querySelector('.material-symbols-outlined');
+                if(icon) {
+                    icon.style.fontVariationSettings = "'FILL' 1, 'wght' 400";
+                }
+            });
+            card.addEventListener('mouseleave', () => {
+                const icon = card.querySelector('.material-symbols-outlined');
+                if(icon) {
+                    icon.style.fontVariationSettings = "'FILL' 0, 'wght' 300";
+                }
+            });
+        });
+
+        // Filter button active state logic
+        const filterBtns = document.querySelectorAll('.rounded-full');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-on-primary');
+                    b.classList.add('bg-surface-container', 'text-on-surface');
+                });
+                btn.classList.add('bg-primary', 'text-on-primary');
+                btn.classList.remove('bg-surface-container', 'text-on-surface');
+            });
+        });
+    </script>
+</body></html>

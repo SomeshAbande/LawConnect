@@ -1,0 +1,903 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="{{ url_for('static', filename='css/styles.css') }}"
+      rel="stylesheet"
+    />
+    <style>
+      @layer base {
+        html,
+        body {
+          margin: 0;
+          padding: 0;
+        }
+        body {
+          overscroll-behavior: none;
+        }
+        main > :first-child {
+          margin-top: 0 !important;
+        }
+        main > :last-child {
+          margin-bottom: 0 !important;
+        }
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-surface": "#303032",
+              "on-surface": "#1b1b1d",
+              "error-container": "#ffdad6",
+              "on-secondary": "#ffffff",
+              error: "#ba1a1a",
+              "on-tertiary-fixed": "#281800",
+              "on-secondary-fixed": "#1b1c1a",
+              "tertiary-fixed-dim": "#e8c086",
+              "primary-container": "#1b2a41",
+              "on-error": "#ffffff",
+              "on-surface-variant": "#44474d",
+              surface: "#fbf9fb",
+              "surface-tint": "#505f79",
+              "on-error-container": "#93000a",
+              "on-background": "#1b1b1d",
+              "surface-container": "#efedef",
+              background: "#fbf9fb",
+              "on-primary-container": "#8291ad",
+              outline: "#75777e",
+              "surface-bright": "#fbf9fb",
+              "on-secondary-container": "#636360",
+              "primary-fixed": "#d5e3ff",
+              "on-primary": "#ffffff",
+              tertiary: "#201300",
+              secondary: "#5e5e5c",
+              "surface-container-high": "#eae7ea",
+              "inverse-on-surface": "#f2f0f2",
+              "surface-container-highest": "#e4e2e4",
+              "inverse-primary": "#b8c7e5",
+              "secondary-fixed-dim": "#c8c6c3",
+              "on-tertiary-fixed-variant": "#5d4213",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#b8c7e5",
+              primary: "#05152b",
+              "tertiary-fixed": "#ffdeae",
+              "surface-container-low": "#f5f3f5",
+              "secondary-container": "#e1dfdc",
+              "surface-dim": "#dbd9dc",
+              "on-primary-fixed": "#0c1c32",
+              "on-tertiary": "#ffffff",
+              "tertiary-container": "#3b2600",
+              "on-primary-fixed-variant": "#394760",
+              "outline-variant": "#c5c6ce",
+              "surface-variant": "#e4e2e4",
+              "on-tertiary-container": "#ae8b55",
+              "secondary-fixed": "#e4e2de",
+              "on-secondary-fixed-variant": "#474744",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              gutter: "24px",
+              "margin-mobile": "20px",
+              "container-max": "1200px",
+              "margin-desktop": "64px",
+              "section-gap": "80px",
+              unit: "8px",
+            },
+            fontFamily: {
+              caption: ['"Source Sans 3"'],
+              "body-lg": ['"Source Sans 3"'],
+              "headline-md": ['"Source Serif 4"'],
+              "headline-lg": ['"Source Serif 4"'],
+              "headline-xl": ['"Source Serif 4"'],
+              "headline-lg-mobile": ['"Source Serif 4"'],
+              "body-md": ['"Source Sans 3"'],
+              "label-caps": ['"Source Sans 3"'],
+            },
+            fontSize: {
+              caption: ["12px", { lineHeight: "16px", fontWeight: "400" }],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+              "headline-lg": [
+                "32px",
+                { lineHeight: "40px", fontWeight: "600" },
+              ],
+              "headline-xl": [
+                "48px",
+                {
+                  lineHeight: "60px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg-mobile": [
+                "28px",
+                { lineHeight: "36px", fontWeight: "600" },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "label-caps": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.1em",
+                  fontWeight: "700",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-surface font-body-md text-on-surface antialiased min-h-screen"
+  >
+    <aside
+      class="fixed left-0 top-0 h-screen w-[260px] bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"
+    >
+      <div class="flex flex-col flex-1 overflow-y-auto">
+        <div class="p-6 flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-headline-md text-headline-md"
+          >
+            L
+          </div>
+          <div class="flex flex-col">
+            <span
+              class="font-headline-md text-headline-md tracking-tight text-primary leading-tight"
+              >LawConnect</span
+            ><span
+              class="font-caption text-caption uppercase tracking-wider text-on-tertiary-container font-semibold"
+              >Client Portal</span
+            >
+          </div>
+        </div>
+        <nav
+          class="flex flex-col gap-1 px-4 mt-2"
+          data-active-classes="bg-primary-container text-on-primary font-semibold"
+        >
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="home"
+            href="{{ url_for('client.dashboard') }}"
+            ><span class="material-symbols-outlined text-[20px]">home</span
+            ><span>Home</span></a
+          ><a
+            class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="my-cases"
+            href="{{ url_for('client.cases') }}"
+            ><div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]">folder</span
+              ><span>My Cases</span>
+            </div>
+            <span
+              class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed text-caption font-caption font-semibold"
+              >3</span
+            ></a
+          ><a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="documents"
+            href="{{ url_for('client.documents') }}"
+            ><span class="material-symbols-outlined text-[20px]"
+              >description</span
+            ><span>Documents</span></a
+          ><a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="appointments"
+            href="{{ url_for('client.appointments') }}"
+            ><span class="material-symbols-outlined text-[20px]"
+              >calendar_today</span
+            ><span>Appointments</span></a
+          >
+          <div class="my-3 h-[1px] bg-outline-variant/30 mx-2"></div>
+          <a
+            aria-current="page"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors bg-primary-container text-on-primary font-semibold"
+            data-path="messages"
+            href="{{ url_for('client.messages') }}"
+            ><span class="material-symbols-outlined text-[20px]"
+              >chat_bubble</span
+            ><span>Messages</span></a
+          ><a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="payments"
+            href="{{ url_for('client.payments') }}"
+            ><span class="material-symbols-outlined text-[20px]"
+              >account_balance_wallet</span
+            ><span>Payments</span></a
+          ><a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="profile"
+            href="#"
+            ><span class="material-symbols-outlined text-[20px]">person</span
+            ><span>Profile</span></a
+          >
+        </nav>
+      </div>
+      <div class="p-4">
+        <div class="h-[1px] bg-outline-variant/30 mb-3 mx-2"></div>
+        <a
+          class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors font-body-md text-body-md"
+          data-path="logout"
+          href="{{ url_for('client.login') }}"
+          ><span class="material-symbols-outlined text-[20px]">logout</span
+          ><span>Logout</span></a
+        >
+      </div>
+    </aside>
+    <div class="pl-[260px] flex flex-col min-h-screen">
+      <header
+        class="fixed top-0 left-[260px] right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-8 flex items-center justify-between"
+      >
+        <div
+          class="flex items-center gap-2 text-on-surface-variant font-caption text-caption"
+        >
+          <span class="inline-block w-2 h-2 rounded-full bg-[#2F4858]"></span
+          ><span class="font-medium text-on-surface"
+            >Chambers of Adv. Ashutosh Minde</span
+          ><span class="text-outline-variant">•</span
+          ><span>High Court of Bombay &amp; Pune District Courts</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <div
+            class="relative flex items-center justify-center cursor-pointer p-1 text-on-surface-variant hover:text-on-surface"
+          >
+            <span class="material-symbols-outlined text-[22px]"
+              >notifications</span
+            ><span
+              class="absolute top-1 right-1 w-2 h-2 rounded-full bg-on-tertiary-container"
+            ></span>
+          </div>
+          <div class="h-4 w-[1px] bg-outline-variant/40"></div>
+          <div class="flex items-center gap-3">
+            <div class="flex flex-col text-right">
+              <span
+                class="font-semibold font-body-md text-caption text-on-surface leading-tight"
+                >Rahul Patil</span
+              ><span class="font-caption text-caption text-on-surface-variant"
+                >Client ID: P-204</span
+              >
+            </div>
+            <div
+              class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-caption text-caption font-bold"
+            >
+              RP
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="flex-1 pt-16 bg-surface px-8 py-8">
+        <div class="max-w-container-max mx-auto">
+          <div class="flex flex-col w-full">
+            <!-- Top Advisory & Urgent Notice Banner -->
+            <section
+              class="mb-8 relative overflow-hidden rounded-xl bg-surface-container-low p-6 shadow-sm"
+            >
+              <div
+                class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 relative z-10"
+              >
+                <div class="flex items-start gap-4">
+                  <div
+                    class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-tertiary-container shrink-0 mt-0.5"
+                  >
+                    <span class="material-symbols-outlined text-[22px]"
+                      >phone_in_talk</span
+                    >
+                  </div>
+                  <div class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                      <span
+                        class="font-body-md text-body-md font-semibold text-primary"
+                        >Need urgent courtroom or registration assistance?</span
+                      >
+                      <span
+                        class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-caption text-caption uppercase tracking-wider"
+                        >Priority Line</span
+                      >
+                    </div>
+                    <p
+                      class="font-caption text-caption text-on-surface-variant mt-1 leading-relaxed max-w-3xl"
+                    >
+                      Messages are monitored during chamber hours (10:00 AM –
+                      7:00 PM, Mon–Sat). Privileged &amp; confidential under
+                      Section 126 of the Indian Evidence Act, 1872. For
+                      immediate registry appearances, telephone our clerk desk
+                      directly.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <a
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary font-body-md text-body-md font-semibold hover:opacity-95 transition-all shadow-sm"
+                    href="tel:+912025534100"
+                  >
+                    <span class="material-symbols-outlined text-[18px]"
+                      >call</span
+                    >
+                    <span>Call Office (+91 20 2553 4100)</span>
+                  </a>
+                </div>
+              </div>
+            </section>
+            <!-- Main Grid: Conversation Stream & Legal Matter Drawer -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <!-- Primary Conversation Container (8 cols) -->
+              <div
+                class="lg:col-span-8 flex flex-col bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden"
+              >
+                <!-- Thread Header -->
+                <div
+                  class="p-6 bg-surface-container-lowest flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                >
+                  <div class="flex items-center gap-4">
+                    <div class="relative">
+                      <div
+                        class="w-12 h-12 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-headline-md text-headline-md font-semibold shadow-sm"
+                      >
+                        M
+                      </div>
+                      <span
+                        class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#2F4858] ring-2 ring-surface-container-lowest"
+                        title="Chamber active"
+                      ></span>
+                    </div>
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span
+                          class="font-headline-md text-headline-md text-primary leading-tight"
+                          >Chambers of Adv. Ashutosh Minde</span
+                        >
+                        <span
+                          class="font-caption text-caption px-2.5 py-0.5 rounded bg-surface-container-high text-on-tertiary-container font-semibold"
+                          >Senior Advocate</span
+                        >
+                      </div>
+                      <p
+                        class="font-caption text-caption text-on-surface-variant mt-0.5 flex items-center gap-1.5"
+                      >
+                        <span
+                          class="inline-block w-1.5 h-1.5 rounded-full bg-[#2F4858]"
+                        ></span>
+                        <span
+                          >Active Matter Communication • All correspondence
+                          archived to judicial matter register</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                  <!-- Matter Capsule -->
+                  <div class="sm:self-center">
+                    <div
+                      class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-primary text-caption font-caption font-semibold"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-on-tertiary-container"
+                        >folder_open</span
+                      >
+                      <span>Matter: Case P-204</span>
+                    </div>
+                  </div>
+                </div>
+                <!-- Quiet divider via tone -->
+                <div class="h-[1px] w-full bg-surface-container"></div>
+                <!-- Message History Thread -->
+                <div
+                  class="p-6 sm:p-8 flex flex-col gap-8 bg-surface-container-lowest"
+                  id="message-thread"
+                >
+                  <!-- Date Marker -->
+                  <div class="flex items-center justify-center my-1">
+                    <div
+                      class="px-4 py-1 rounded-full bg-surface-container text-on-surface-variant font-caption text-caption uppercase tracking-wider"
+                    >
+                      Today, 15 September 2026
+                    </div>
+                  </div>
+                  <!-- Message 1: Office (Left) -->
+                  <div class="flex gap-4 max-w-2xl">
+                    <div
+                      class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-body-md text-caption font-semibold shrink-0"
+                    >
+                      AM
+                    </div>
+                    <div class="flex flex-col items-start gap-1.5">
+                      <div class="flex items-center gap-2">
+                        <span
+                          class="font-body-md text-body-md font-semibold text-primary"
+                          >Chambers of Adv. Ashutosh Minde</span
+                        >
+                        <span class="font-caption text-caption text-secondary"
+                          >10:32 AM</span
+                        >
+                      </div>
+                      <div
+                        class="p-5 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md leading-relaxed shadow-sm"
+                      >
+                        <p class="mb-3">
+                          Please upload the certified
+                          <strong class="font-semibold text-primary"
+                            >Index II</strong
+                          >
+                          document for Case P-204. Our head clerk is scheduled
+                          to visit the Haveli Sub-Registrar tomorrow at 11:30 AM
+                          and requires the formal registration volume and serial
+                          number for physical inspection.
+                        </p>
+                        <div class="pt-2">
+                          <a
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-lowest text-primary hover:bg-surface-container font-caption text-caption font-semibold transition-colors shadow-sm"
+                            href="{{ url_for('client.upload_document') }}"
+                          >
+                            <span
+                              class="material-symbols-outlined text-[16px] text-on-tertiary-container"
+                              >upload_file</span
+                            >
+                            <span>Upload Document to Case Vault →</span>
+                          </a>
+                        </div>
+                      </div>
+                      <span
+                        class="font-caption text-caption text-secondary flex items-center gap-1"
+                      >
+                        <span class="material-symbols-outlined text-[14px]"
+                          >shield</span
+                        >
+                        Section 126 Privileged
+                      </span>
+                    </div>
+                  </div>
+                  <!-- Message 2: Client Rahul Patil (Right) -->
+                  <div class="flex flex-row-reverse gap-4 max-w-2xl self-end">
+                    <div
+                      class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-caption text-caption font-bold shrink-0"
+                    >
+                      RP
+                    </div>
+                    <div class="flex flex-col items-end gap-1.5">
+                      <div class="flex items-center gap-2">
+                        <span class="font-caption text-caption text-secondary"
+                          >10:40 AM</span
+                        >
+                        <span
+                          class="font-body-md text-body-md font-semibold text-primary"
+                          >You (Rahul Patil)</span
+                        >
+                      </div>
+                      <div
+                        class="p-5 rounded-xl bg-primary text-on-primary font-body-md text-body-md leading-relaxed shadow-sm"
+                      >
+                        <p>
+                          I will upload it today. I received the certified copy
+                          from the registrar this morning along with the
+                          physical challan receipts.
+                        </p>
+                      </div>
+                      <div
+                        class="flex items-center gap-1 text-secondary font-caption text-caption"
+                      >
+                        <span>Delivered to Chamber Registry</span>
+                        <span
+                          class="material-symbols-outlined text-[14px] text-on-tertiary-container"
+                          >done_all</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Message 3: Office (Left) -->
+                  <div class="flex gap-4 max-w-2xl">
+                    <div
+                      class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-body-md text-caption font-semibold shrink-0"
+                    >
+                      AM
+                    </div>
+                    <div class="flex flex-col items-start gap-1.5">
+                      <div class="flex items-center gap-2">
+                        <span
+                          class="font-body-md text-body-md font-semibold text-primary"
+                          >Chambers of Adv. Ashutosh Minde</span
+                        >
+                        <span class="font-caption text-caption text-secondary"
+                          >11:05 AM</span
+                        >
+                      </div>
+                      <div
+                        class="p-5 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md leading-relaxed shadow-sm"
+                      >
+                        <p class="mb-4">
+                          Thank you, Rahul. We will review the Index II once
+                          received and initiate the comprehensive 30-year search
+                          report across revenue registers and local
+                          sub-registrar records.
+                        </p>
+                        <!-- Legal PDF Attachment Card -->
+                        <div
+                          class="flex items-center justify-between gap-4 p-3.5 rounded-lg bg-surface-container-lowest shadow-sm hover:bg-surface transition-colors cursor-pointer w-full"
+                        >
+                          <div class="flex items-center gap-3 min-w-0">
+                            <div
+                              class="w-10 h-10 rounded bg-surface-container-high text-primary flex items-center justify-center shrink-0"
+                            >
+                              <span
+                                class="material-symbols-outlined text-[20px] text-on-tertiary-container"
+                                >picture_as_pdf</span
+                              >
+                            </div>
+                            <div class="flex flex-col truncate">
+                              <span
+                                class="font-body-md text-body-md font-semibold text-on-surface truncate"
+                                >Case_Checklist_P204.pdf</span
+                              >
+                              <span
+                                class="font-caption text-caption text-secondary"
+                                >142 KB • Official Chamber Schedule</span
+                              >
+                            </div>
+                          </div>
+                          <button
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container text-primary font-caption text-caption font-semibold hover:bg-surface-container-high transition-colors shrink-0"
+                          >
+                            <span class="material-symbols-outlined text-[16px]"
+                              >download</span
+                            >
+                            <span>Download</span>
+                          </button>
+                        </div>
+                      </div>
+                      <span
+                        class="font-caption text-caption text-secondary flex items-center gap-1"
+                      >
+                        <span class="material-symbols-outlined text-[14px]"
+                          >verified</span
+                        >
+                        Formal Chamber Directive
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <!-- Message Composer Area -->
+                <div class="p-6 bg-surface-container-low">
+                  <form
+                    class="flex flex-col gap-3"
+                    id="messageForm"
+                    onsubmit="event.preventDefault()"
+                  >
+                    <div
+                      class="relative rounded-xl bg-surface-container-lowest p-3 shadow-sm focus-within:ring-2 focus-within:ring-primary transition-all"
+                    >
+                      <label class="sr-only" for="messageInput"
+                        >Message to chamber</label
+                      >
+                      <textarea
+                        class="w-full bg-transparent border-0 resize-none outline-none font-body-md text-body-md text-on-surface placeholder:text-outline p-1"
+                        id="messageInput"
+                        placeholder="Write a message to your advocate's office..."
+                        rows="3"
+                      ></textarea>
+                      <!-- Bottom Row inside composer -->
+                      <div
+                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 mt-2"
+                      >
+                        <!-- Attachment & Case Tag Meta -->
+                        <div class="flex items-center gap-3 flex-wrap">
+                          <button
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-caption text-caption font-semibold"
+                            type="button"
+                          >
+                            <span class="material-symbols-outlined text-[18px]"
+                              >attach_file</span
+                            >
+                            <span>Attach Document</span>
+                          </button>
+                          <span
+                            class="font-caption text-caption text-secondary hidden sm:inline"
+                            >PDF, JPG, PNG (Max 15 MB)</span
+                          >
+                          <div
+                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-caption text-caption"
+                          >
+                            <span
+                              class="material-symbols-outlined text-[14px] text-on-tertiary-container"
+                              >label</span
+                            >
+                            <span>Matter: Case P-204</span>
+                          </div>
+                        </div>
+                        <!-- Primary Submit -->
+                        <div
+                          class="flex items-center gap-2 self-end sm:self-auto"
+                        >
+                          <button
+                            class="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-primary text-on-primary font-body-md text-body-md font-semibold hover:opacity-95 transition-all shadow-sm"
+                            type="submit"
+                          >
+                            <span>Send Message</span>
+                            <span class="material-symbols-outlined text-[18px]"
+                              >send</span
+                            >
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between px-1">
+                      <span
+                        class="font-caption text-caption text-on-surface-variant flex items-center gap-1"
+                      >
+                        <span class="material-symbols-outlined text-[14px]"
+                          >lock</span
+                        >
+                        Privileged advocate-client transmission with end-to-end
+                        audit logging
+                      </span>
+                      <span class="font-caption text-caption text-secondary"
+                        >Press Ctrl+Enter to send</span
+                      >
+                    </div>
+                  </form>
+                </div>
+              </div>
+              <!-- Matter Quick Context Side Column (4 cols) -->
+              <aside class="lg:col-span-4 flex flex-col gap-6">
+                <!-- Matter Summary Card -->
+                <div
+                  class="bg-surface-container-lowest p-6 rounded-xl shadow-sm"
+                >
+                  <div class="flex items-center justify-between pb-4">
+                    <div class="flex items-center gap-2">
+                      <span
+                        class="material-symbols-outlined text-[20px] text-primary"
+                        >gavel</span
+                      >
+                      <h2
+                        class="font-headline-md text-headline-md text-primary"
+                      >
+                        Matter Context
+                      </h2>
+                    </div>
+                    <span
+                      class="px-2 py-0.5 rounded bg-surface-container-high text-on-tertiary-container font-caption text-caption font-bold tracking-wider"
+                      >ACTIVE</span
+                    >
+                  </div>
+                  <div class="flex flex-col gap-4">
+                    <div>
+                      <span
+                        class="font-caption text-caption text-secondary uppercase tracking-wider block mb-1"
+                        >Subject Matter</span
+                      >
+                      <p
+                        class="font-body-md text-body-md font-semibold text-on-surface"
+                      >
+                        Case P-204: Property Title Verification
+                      </p>
+                      <p
+                        class="font-caption text-caption text-on-surface-variant"
+                      >
+                        Survey No. 48/2, Baner, Taluka Haveli, Pune District
+                      </p>
+                    </div>
+                    <div
+                      class="p-4 rounded-lg bg-surface-container-low flex flex-col gap-3"
+                    >
+                      <div class="flex items-center justify-between">
+                        <span class="font-caption text-caption text-secondary"
+                          >Assigned Advocate</span
+                        >
+                        <span
+                          class="font-body-md text-body-md font-semibold text-primary"
+                          >Adv. Ashutosh Minde</span
+                        >
+                      </div>
+                      <div class="flex items-center justify-between">
+                        <span class="font-caption text-caption text-secondary"
+                          >Chamber Junior</span
+                        >
+                        <span
+                          class="font-body-md text-body-md font-semibold text-on-surface"
+                          >Adv. Snehal Joshi</span
+                        >
+                      </div>
+                      <div class="flex items-center justify-between">
+                        <span class="font-caption text-caption text-secondary"
+                          >Current Stage</span
+                        >
+                        <span
+                          class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-highest text-primary font-caption text-caption font-bold"
+                        >
+                          <span
+                            class="w-1.5 h-1.5 rounded-full bg-[#2F4858]"
+                          ></span>
+                          Verification Started
+                        </span>
+                      </div>
+                      <div class="flex items-center justify-between">
+                        <span class="font-caption text-caption text-secondary"
+                          >Next Milestone</span
+                        >
+                        <span
+                          class="font-body-md text-body-md font-semibold text-on-surface"
+                          >Search Report Drafting</span
+                        >
+                      </div>
+                    </div>
+                    <!-- Progress Ring Representation -->
+                    <div
+                      class="p-4 rounded-lg bg-surface-container-lowest flex items-center gap-4"
+                    >
+                      <div
+                        class="relative w-14 h-14 shrink-0 flex items-center justify-center"
+                      >
+                        <svg class="w-14 h-14 -rotate-90" viewbox="0 0 36 36">
+                          <path
+                            class="text-surface-container"
+                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="3"
+                          ></path>
+                          <path
+                            class="text-primary"
+                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-dasharray="45, 100"
+                            stroke-linecap="round"
+                            stroke-width="3"
+                          ></path>
+                        </svg>
+                        <span
+                          class="absolute font-headline-md text-caption font-bold text-primary"
+                          >45%</span
+                        >
+                      </div>
+                      <div class="flex flex-col">
+                        <span
+                          class="font-body-md text-body-md font-semibold text-primary"
+                          >Search Phase 2 of 4</span
+                        >
+                        <span
+                          class="font-caption text-caption text-on-surface-variant"
+                          >Haveli Sub-Registrar inspection slated for
+                          tomorrow.</span
+                        >
+                      </div>
+                    </div>
+                    <a
+                      class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-surface-container-high text-primary hover:bg-surface-container-highest transition-colors font-body-md text-body-md font-semibold mt-2"
+                      href="{{ url_for('client.case_details', case_id='P-204') }}"
+                    >
+                      <span>Open Case Details &amp; Vault</span>
+                      <span class="material-symbols-outlined text-[18px]"
+                        >arrow_forward</span
+                      >
+                    </a>
+                  </div>
+                </div>
+                <!-- Chamber Operating Norms Card -->
+                <div
+                  class="bg-surface-container-lowest p-6 rounded-xl shadow-sm"
+                >
+                  <div class="flex items-center gap-2 mb-3">
+                    <span
+                      class="material-symbols-outlined text-[20px] text-on-tertiary-container"
+                      >balance</span
+                    >
+                    <h3 class="font-headline-md text-headline-md text-primary">
+                      Chamber Protocol
+                    </h3>
+                  </div>
+                  <p
+                    class="font-caption text-caption text-on-surface-variant leading-relaxed mb-4"
+                  >
+                    All client-counsel statements shared herein are retained
+                    under professional legal privilege. Certified copies are
+                    filed directly into your secure Case Vault upon review.
+                  </p>
+                  <!-- Trust and verification note -->
+                  <div
+                    class="p-3.5 rounded-lg bg-surface-container-low flex flex-col gap-2"
+                  >
+                    <div class="flex items-center gap-2">
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >verified_user</span
+                      >
+                      <span
+                        class="font-caption text-caption font-semibold text-primary"
+                        >Mah/Goa Bar Enrolment Active</span
+                      >
+                    </div>
+                    <span class="font-caption text-caption text-secondary"
+                      >Compliant with Bar Council of India standards for digital
+                      record maintenance.</span
+                    >
+                  </div>
+                </div>
+                <!-- Counsel Chamber Photo Card -->
+                <div
+                  class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm"
+                >
+                  <div class="relative h-36 bg-surface-container">
+                    <img
+                      class="w-full h-full object-cover"
+                      data-alt="An editorial close-up photograph of an Indian senior advocate's chamber desk in Pune, featuring leather-bound law reporters, brass scales of justice, warm atmospheric lamp lighting, and organized case briefs on cream paper."
+                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy04KXX9N3hASXlzQc56Cya9vF4cdGCKToSyRwbStdVlon_Hg0G8h_dhxndBjLEsLUS5fEk50obTejMhAwQ-xX1Piri1ATYqoPeULcoL6uGFxVD7h9-Fwt_DDWwHPUcW1jFSRTZKFYsQwMXEiz-GE2Ou8aP6gPlf4yyVDvidW-zIO2UOlxYrMqBm9090bRYrzsPlKQVoCSrslPXS64UTdZvmIhAiJ2ucANpq6GnQMBg3Z_T81kz5Ub"
+                    />
+                    <div
+                      class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/30 to-transparent"
+                    ></div>
+                    <div
+                      class="absolute bottom-3 left-4 right-4 text-on-primary"
+                    >
+                      <span
+                        class="font-caption text-caption uppercase tracking-wider text-tertiary-fixed font-semibold"
+                        >Chambers Heritage</span
+                      >
+                      <p class="font-headline-md text-caption font-medium">
+                        Serving Pune &amp; Bombay High Court since 2012
+                      </p>
+                    </div>
+                  </div>
+                  <div class="p-4 flex items-center justify-between">
+                    <span class="font-caption text-caption text-secondary"
+                      >Physical Office: FC Road, Shivajinagar</span
+                    >
+                    <a
+                      class="font-caption text-caption text-primary font-semibold hover:underline"
+                      href="{{ url_for('public.contact') }}"
+                      >Get Directions</a
+                    >
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer class="bg-surface-container-low py-8 px-8">
+        <div
+          class="max-w-container-max mx-auto flex flex-col items-center justify-center gap-1.5 text-center"
+        >
+          <p class="font-caption text-caption text-on-surface-variant">
+            © 2024 LawConnect • Chambers of Adv. Ashutosh Minde • Enrolment No:
+            MAH/0000/2012
+          </p>
+          <p class="font-caption text-caption text-secondary">
+            Bar Council of India Rule 36 compliant. Privileged and confidential
+            client communication portal.
+          </p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

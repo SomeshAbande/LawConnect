@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload Document - LawConnect</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons & Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                navy: "#1B2A41",
+                bg: "#FAF8F4",
+                gold: "#B08D57",
+                "gold-light": "#F4EFE6",
+                neutral: "#777779",
+                border: "#E8E5DF",
+                card: "#FFFFFF",
+                sidebar: "#FFFFFF",
+                "sidebar-hover": "#F5F2EC",
+              },
+            },
+            fontFamily: {
+              serif: ['"Source Serif 4"', "Georgia", "serif"],
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #faf8f4;
+        color: #1b2a41;
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex antialiased selection:bg-[#B08D57]/20">
+    <!-- Left Sidebar (Consistent with Portal) -->
+    <aside
+      class="w-64 bg-white border-r border-[#E8E5DF] flex flex-col justify-between fixed inset-y-0 left-0 z-30"
+    >
+      <div>
+        <div
+          class="h-20 flex items-center px-6 gap-3 border-b border-[#E8E5DF]/60"
+        >
+          <div
+            class="w-10 h-10 rounded-lg bg-[#1B2A41] flex items-center justify-center text-white font-serif font-bold text-xl shadow-sm tracking-wide"
+          >
+            L
+          </div>
+          <div>
+            <h1
+              class="font-serif font-bold text-[#1B2A41] text-lg tracking-tight leading-none"
+            >
+              LawConnect
+            </h1>
+            <p
+              class="text-[10px] text-[#777779] font-medium tracking-wider uppercase mt-1"
+            >
+              CLIENT PORTAL
+            </p>
+          </div>
+        </div>
+
+        <nav class="p-4 space-y-1">
+          <a
+            href="{{ url_for('client.dashboard') }}"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <i
+              class="ph ph-house text-lg text-[#777779] group-hover:text-[#1B2A41]"
+            ></i>
+            <span>Home</span>
+          </a>
+          <a
+            href="{{ url_for('client.cases') }}"
+            class="flex items-center justify-between px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <div class="flex items-center gap-3">
+              <i
+                class="ph ph-folder text-lg text-[#777779] group-hover:text-[#1B2A41]"
+              ></i>
+              <span>My Cases</span>
+            </div>
+            <span
+              class="text-xs bg-[#FAF8F4] text-[#777779] font-semibold px-2 py-0.5 rounded-full border border-[#E8E5DF]"
+              >3</span
+            >
+          </a>
+          <!-- Active Tab: Documents -->
+          <a
+            href="{{ url_for('client.documents') }}"
+            class="flex items-center justify-between px-3 py-2.5 rounded-lg bg-[#FAF8F4] text-[#1B2A41] border border-[#E8E5DF]/70 font-semibold text-sm shadow-2xs"
+          >
+            <div class="flex items-center gap-3">
+              <i class="ph-bold ph-file-text text-lg text-[#1B2A41]"></i>
+              <span>Documents</span>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-[#B08D57]"></span>
+          </a>
+          <a
+            href="{{ url_for('client.appointments') }}"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <i
+              class="ph ph-calendar text-lg text-[#777779] group-hover:text-[#1B2A41]"
+            ></i>
+            <span>Appointments</span>
+          </a>
+
+          <div class="pt-4 pb-2">
+            <div class="h-px bg-[#E8E5DF]/80 mx-2"></div>
+          </div>
+
+          <a
+            href="{{ url_for('client.messages') }}"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <i
+              class="ph ph-chat-teardrop-dots text-lg text-[#777779] group-hover:text-[#1B2A41]"
+            ></i>
+            <span>Messages</span>
+          </a>
+          <a
+            href="{{ url_for('client.payments') }}"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <i
+              class="ph ph-credit-card text-lg text-[#777779] group-hover:text-[#1B2A41]"
+            ></i>
+            <span>Payments</span>
+          </a>
+          <a
+            href="#"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+          >
+            <i
+              class="ph ph-user text-lg text-[#777779] group-hover:text-[#1B2A41]"
+            ></i>
+            <span>Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-[#E8E5DF]/60">
+        <a
+          href="{{ url_for('client.login') }}"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#777779] hover:text-[#1B2A41] hover:bg-[#FAF8F4] transition-all font-medium text-sm group"
+        >
+          <i
+            class="ph ph-sign-out text-lg text-[#777779] group-hover:text-[#1B2A41]"
+          ></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Container -->
+    <div class="pl-64 flex-1 flex flex-col min-h-screen">
+      <!-- Header -->
+      <header
+        class="h-20 bg-white border-b border-[#E8E5DF] px-8 flex items-center justify-between sticky top-0 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+          <span class="text-xs text-[#777779] font-medium"
+            >Chambers of Adv. Ashutosh Minde </span
+          >
+        </div>
+
+        <div class="flex items-center gap-6">
+          <button
+            class="relative p-2 text-[#777779] hover:text-[#1B2A41] rounded-full hover:bg-[#FAF8F4] transition-colors"
+          >
+            <i class="ph ph-bell text-xl"></i>
+            <span
+              class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#B08D57]"
+            ></span>
+          </button>
+
+          <div class="h-8 w-px bg-[#E8E5DF]"></div>
+
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div class="text-sm font-semibold text-[#1B2A41] leading-none">
+                Rahul Patil
+              </div>
+              <div class="text-[11px] text-[#777779] mt-1 font-medium">
+                Client ID: P-204
+              </div>
+            </div>
+            <div
+              class="w-9 h-9 rounded-full bg-[#1B2A41] text-white flex items-center justify-center text-xs font-semibold tracking-wide shadow-2xs"
+            >
+              RP
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content: Upload Flow -->
+      <main class="flex-1 p-8 max-w-4xl w-full mx-auto space-y-6">
+        <!-- Breadcrumb & Back Link -->
+        <div>
+          <a
+            href="{{ url_for('client.documents') }}"
+            class="inline-flex items-center gap-2 text-xs font-semibold text-[#777779] hover:text-[#1B2A41] transition-colors"
+          >
+            <i class="ph ph-arrow-left"></i>
+            <span>Back to Documents</span>
+          </a>
+        </div>
+
+        <!-- Header -->
+        <div>
+          <h2
+            class="font-serif text-3xl font-bold text-[#1B2A41] tracking-tight"
+          >
+            Upload Document
+          </h2>
+          <p class="text-[#777779] text-sm mt-1">
+            Upload a document requested by the LawConnect office for your case
+            file.
+          </p>
+        </div>
+
+        <!-- Main Upload Form Card -->
+        <div
+          class="bg-white border border-[#E8E5DF] rounded-2xl p-8 shadow-2xs space-y-6"
+        >
+          <!-- Form Fields Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Field 1: Document Type -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-semibold text-[#1B2A41]">
+                Document Type <span class="text-[#B08D57]">*</span>
+              </label>
+              <div class="relative">
+                <select
+                  class="w-full bg-[#FAF8F4] border border-[#E8E5DF] text-[#1B2A41] text-xs rounded-xl px-3.5 py-3 appearance-none focus:outline-none focus:border-[#1B2A41] font-medium transition-all"
+                >
+                  <option value="" disabled>Select Document Type</option>
+                  <option value="index2" selected>
+                    Index II (Haveli Taluka Extract)
+                  </option>
+                  <option value="sale_deed">
+                    Sale Deed (Previous / Current)
+                  </option>
+                  <option value="satbara">7/12 Extract (Satbara Utara)</option>
+                  <option value="property_tax">Property Tax Receipt</option>
+                  <option value="electricity">Electricity Bill</option>
+                  <option value="poa">Power of Attorney</option>
+                  <option value="aadhaar">Aadhaar Card (KYC)</option>
+                  <option value="pan">PAN Card</option>
+                  <option value="other">Other Legal Document</option>
+                </select>
+                <i
+                  class="ph ph-caret-down text-xs text-[#777779] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                ></i>
+              </div>
+              <p class="text-[11px] text-[#777779]">
+                Select the exact title matching the chamber checklist.
+              </p>
+            </div>
+
+            <!-- Field 2: Related Case -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-semibold text-[#1B2A41]">
+                Related Case <span class="text-[#B08D57]">*</span>
+              </label>
+              <div class="relative">
+                <select
+                  class="w-full bg-[#FAF8F4] border border-[#E8E5DF] text-[#1B2A41] text-xs rounded-xl px-3.5 py-3 appearance-none focus:outline-none focus:border-[#1B2A41] font-medium transition-all"
+                >
+                  <option selected>
+                    P-204 — Property Verification (Survey No. 48/2A)
+                  </option>
+                  <option>P-205 — Sale Deed Drafting</option>
+                  <option>P-206 — Gift Deed Registration</option>
+                </select>
+                <i
+                  class="ph ph-caret-down text-xs text-[#777779] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                ></i>
+              </div>
+              <p class="text-[11px] text-[#777779]">
+                Matter currently being scrutinized by Adv. Ashutosh Minde.
+              </p>
+            </div>
+          </div>
+
+          <!-- Optional Description -->
+          <div class="space-y-1.5">
+            <label class="block text-xs font-semibold text-[#1B2A41]">
+              Optional Description / Notes for Advocate
+            </label>
+            <textarea
+              rows="2"
+              placeholder="e.g., Certified Index II copy issued by Sub-Registrar Haveli No. 3 on 12th Sept..."
+              class="w-full bg-[#FAF8F4] border border-[#E8E5DF] text-[#1B2A41] text-xs rounded-xl p-3.5 focus:outline-none focus:border-[#1B2A41] placeholder-[#777779]/70 font-medium transition-all resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Large Drag & Drop Upload Area -->
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold text-[#1B2A41]"
+              >Document File</label
+            >
+
+            <div
+              class="border-2 border-dashed border-[#E8E5DF] hover:border-[#B08D57] transition-all rounded-2xl p-8 text-center bg-[#FAF8F4]/50 flex flex-col items-center justify-center space-y-3 cursor-pointer group"
+            >
+              <div
+                class="w-14 h-14 rounded-2xl bg-white border border-[#E8E5DF] text-[#1B2A41] group-hover:text-[#B08D57] group-hover:border-[#B08D57]/40 flex items-center justify-center text-2xl transition-colors shadow-2xs"
+              >
+                <i class="ph ph-cloud-arrow-up"></i>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-[#1B2A41]">
+                  Upload your document
+                </p>
+                <p class="text-xs text-[#777779] mt-0.5">
+                  Drag &amp; drop or choose a file from your device
+                </p>
+              </div>
+
+              <div class="flex items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  class="bg-[#1B2A41] hover:bg-[#1B2A41]/90 text-white text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-2xs inline-flex items-center gap-1.5"
+                >
+                  <i class="ph-bold ph-folder-open"></i>
+                  <span>Choose File</span>
+                </button>
+                <button
+                  type="button"
+                  class="bg-white border border-[#E8E5DF] hover:bg-[#FAF8F4] text-[#1B2A41] text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-2xs inline-flex items-center gap-1.5 md:hidden"
+                >
+                  <i class="ph-bold ph-camera"></i>
+                  <span>Scan / Camera</span>
+                </button>
+              </div>
+
+              <p class="text-[11px] text-[#777779] pt-1">
+                Supported formats:
+                <strong class="text-[#1B2A41] font-semibold"
+                  >PDF, JPG, JPEG, PNG, DOC, DOCX</strong
+                >
+                &bull; Maximum file size: 25 MB
+              </p>
+            </div>
+          </div>
+
+          <!-- Stateful Preview: Upload Complete (Simulated state) -->
+          <div
+            class="p-4 bg-[#FAF8F4] border border-[#E8E5DF] rounded-xl flex items-center justify-between"
+          >
+            <div class="flex items-center gap-3.5">
+              <div
+                class="w-10 h-10 rounded-lg bg-white border border-[#E8E5DF] text-[#1B2A41] flex items-center justify-center text-xl flex-shrink-0"
+              >
+                <i class="ph ph-file-pdf"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <p class="text-xs font-semibold text-[#1B2A41]">
+                    Index_II_Haveli_Survey48_2A.pdf
+                  </p>
+                  <span
+                    class="inline-flex items-center gap-1 text-[10px] font-semibold text-[#1B2A41] bg-white px-2 py-0.5 rounded border border-[#E8E5DF]"
+                  >
+                    <i class="ph-bold ph-check text-xs"></i> Upload Complete
+                  </span>
+                </div>
+                <p class="text-[11px] text-[#777779] mt-0.5">
+                  3.4 MB &bull; Status:
+                  <span class="font-medium text-[#B08D57]"
+                    >Waiting for advocate review</span
+                  >
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="window.location.href='{{ url_for('client.documents') }}'"
+                class="px-4 py-2 rounded-lg bg-[#1B2A41] hover:bg-[#1B2A41]/90 text-white text-xs font-semibold transition-all shadow-2xs"
+              >
+                Done
+              </button>
+              <button
+                class="p-2 text-[#777779] hover:text-[#1B2A41] transition-colors"
+                title="Remove"
+              >
+                <i class="ph ph-x text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Stateful Preview: Upload Error & Retry State (Client requirement showcase) -->
+          <div
+            class="p-4 bg-white border border-[#E8E5DF] rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-3"
+          >
+            <div class="flex items-center gap-3 text-xs">
+              <div
+                class="w-8 h-8 rounded-lg bg-[#FAF8F4] text-[#777779] border border-[#E8E5DF] flex items-center justify-center text-base flex-shrink-0"
+              >
+                <i class="ph ph-warning"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-[#1B2A41]">
+                  Unable to upload the document. Please try again.
+                </p>
+                <p class="text-[11px] text-[#777779] mt-0.5">
+                  Network timeout while transmitting to secure vault. No
+                  technical error codes shown.
+                </p>
+              </div>
+            </div>
+            <button
+              class="self-end md:self-center px-3.5 py-1.5 rounded-lg border border-[#E8E5DF] hover:bg-[#FAF8F4] text-xs font-semibold text-[#1B2A41] transition-all shadow-2xs inline-flex items-center gap-1.5"
+            >
+              <i class="ph-bold ph-arrow-clockwise"></i>
+              <span>Try Again</span>
+            </button>
+          </div>
+
+          <!-- Security & Legal Notice -->
+          <div
+            class="pt-2 border-t border-[#E8E5DF]/60 flex items-center gap-2.5 text-xs text-[#777779]"
+          >
+            <i class="ph ph-shield-check text-[#B08D57] text-base"></i>
+            <span
+              >All uploads are encrypted with AES-256 and protected by Section
+              126 of the Indian Evidence Act.</span
+            >
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer
+        class="mt-auto border-t border-[#E8E5DF] bg-white py-4 px-8 text-center text-xs text-[#777779]"
+      >
+        <p>
+          &copy; 2024 LawConnect &bull; Chambers of Adv. Ashutosh Minde &bull;
+          Enrolment No: MAH/0000/2012
+        </p>
+        <p class="text-[11px] mt-0.5 text-[#777779]/80">
+          Bar Council of India Rule 36 compliant. Privileged and confidential
+          client communication portal.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,135 @@
+<header class="w-full top-0 sticky border-b border-outline-variant/20 bg-surface/95 backdrop-blur-sm z-50">
+    <div
+        class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-4">
+
+        <!-- Advocate Branding -->
+        <a href="{{ url_for('public.home') }}"
+            class="font-headline-lg text-headline-lg text-primary italic tracking-tight whitespace-nowrap">
+            Adv. Ashutosh Vasantrao Minde
+        </a>
+
+        <!-- Main Navigation -->
+        <nav class="hidden md:flex gap-gutter items-center">
+
+            <a href="{{ url_for('public.home') }}"
+                class="{{ 'text-primary font-bold border-b-2 border-primary' if request.path == url_for('public.home') else 'text-secondary font-medium hover:text-primary' }} pb-1 font-body-md text-body-md">
+                Home
+            </a>
+
+            <a href="{{ url_for('public.about') }}"
+                class="{{ 'text-primary font-bold border-b-2 border-primary' if request.path == url_for('public.about') else 'text-secondary font-medium hover:text-primary' }} pb-1 font-body-md text-body-md">
+                About
+            </a>
+
+            <a href="{{ url_for('public.services') }}"
+                class="{{ 'text-primary font-bold border-b-2 border-primary' if request.path == url_for('public.services') else 'text-secondary font-medium hover:text-primary' }} pb-1 font-body-md text-body-md">
+                Services
+            </a>
+
+            <a href="{{ url_for('public.resources') }}"
+                class="{{ 'text-primary font-bold border-b-2 border-primary' if request.path == url_for('public.resources') else 'text-secondary font-medium hover:text-primary' }} pb-1 font-body-md text-body-md">
+                Resources
+            </a>
+
+            <a href="{{ url_for('public.faq') }}"
+                class="{{ 'text-primary font-bold border-b-2 border-primary' if request.path == url_for('public.faq') else 'text-secondary font-medium hover:text-primary' }} pb-1 font-body-md text-body-md">
+                FAQ
+            </a>
+
+            <a href="{{ url_for('public.contact') }}"
+                class="{{ 'text-primary font-bold border-b-2 border-primary' if request.path == url_for('public.contact') else 'text-secondary font-medium hover:text-primary' }} pb-1 font-body-md text-body-md">
+                Contact
+            </a>
+
+        </nav>
+
+        <!-- Right Side: Language and Login -->
+        <div class="flex items-center gap-3">
+
+            <!-- Language Selector -->
+            <details class="relative">
+                <summary class="list-none flex items-center gap-1 cursor-pointer text-primary hover:opacity-70">
+                    <span class="material-symbols-outlined">language</span>
+                    <span id="selectedLanguage" class="text-sm font-medium">EN</span>
+                    <span class="material-symbols-outlined text-sm">expand_more</span>
+                </summary>
+
+                <div
+                    class="absolute right-0 mt-3 w-36 bg-white border border-outline-variant/40 rounded-lg shadow-lg py-2 z-50">
+
+                    <button type="button" onclick="selectLanguage('EN')"
+                        class="block w-full text-left px-4 py-2 text-sm text-primary hover:bg-surface-container-low">
+                        English
+                    </button>
+
+                    <button type="button" onclick="selectLanguage('मराठी')"
+                        class="block w-full text-left px-4 py-2 text-sm text-primary hover:bg-surface-container-low">
+                        मराठी
+                    </button>
+
+                    <button type="button" onclick="selectLanguage('हिन्दी')"
+                        class="block w-full text-left px-4 py-2 text-sm text-primary hover:bg-surface-container-low">
+                        हिन्दी
+                    </button>
+
+                </div>
+            </details>
+
+            <!-- Login Dropdown -->
+            <details class="relative">
+                <summary
+                    class="list-none cursor-pointer flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg text-primary text-sm font-medium hover:bg-surface-container-low transition-colors">
+                    Login
+                    <span class="material-symbols-outlined text-sm">expand_more</span>
+                </summary>
+
+                <div
+                    class="absolute right-0 mt-3 w-48 bg-white border border-outline-variant/40 rounded-lg shadow-lg py-2 z-50">
+
+                    <a href="{{ url_for('client.login') }}"
+                        class="flex items-center gap-3 px-4 py-3 text-sm text-primary hover:bg-surface-container-low">
+                        <span class="material-symbols-outlined text-lg">person</span>
+                        Client Login
+                    </a>
+
+                    <a href="{{ url_for('advocate.login') }}"
+                        class="flex items-center gap-3 px-4 py-3 text-sm text-primary hover:bg-surface-container-low">
+                        <span class="material-symbols-outlined text-lg">work</span>
+                        Advocate Login
+                    </a>
+
+                    <div class="border-t border-outline-variant/30 my-1"></div>
+
+                    <a href="{{ url_for('auth.register') }}"
+                        class="flex items-center gap-3 px-4 py-3 text-sm text-primary hover:bg-surface-container-low">
+                        <span class="material-symbols-outlined text-lg">person_add</span>
+                        Create Account
+                    </a>
+
+                </div>
+            </details>
+
+        </div>
+    </div>
+</header>
+
+<script>
+    // Basic language selector UI.
+    // Actual website translation will be implemented separately.
+    function selectLanguage(language) {
+        document.getElementById("selectedLanguage").textContent = language;
+
+        document.querySelectorAll("header details").forEach(menu => {
+            menu.open = false;
+        });
+    }
+
+    // Close dropdowns when clicking outside.
+    document.addEventListener("click", function (event) {
+        document.querySelectorAll("header details").forEach(menu => {
+            if (!menu.contains(event.target)) {
+                menu.open = false;
+            }
+        });
+    });
+</script>
